@@ -50,7 +50,7 @@ Además se completaron (o se clasificaron como “No aplica”) las concentracio
 
 ## Conflicto pendiente
 
-`0108` (ÓXIDO DE ZINC 25 g/100 g) **no se cambió**. El compendio oficial lo ubica en `0804`; `0108` corresponde a metamizol. Queda sin verificar, con una nota visible en administración y una advertencia genérica en la ficha pública.
+`0108` (ÓXIDO DE ZINC 25 g/100 g) **no se cambió**. El compendio oficial lo ubica en `0804`; `0108` corresponde a metamizol. Queda sin verificar, con una advertencia y una nota de auditoría visibles en la ficha.
 
 | Clave del documento | Producto | Clave oficial según compendio | Observación |
 |---|---|---|---|
@@ -76,11 +76,11 @@ No se deben completar con valores genéricos: la concentración depende de la ma
 
 ## Cómo revisar en la app
 
-1. Entra como administrador → **Administración → Catálogo**.
-2. Los registros con nota muestran un icono de advertencia.
-3. Abre el registro; la nota de revisión aparece bajo el dato original.
-4. Corrige, pega la URL de la fuente oficial y marca **Verificado**.
-5. La app retira la verificación si se cambia un dato después.
+1. Abre **Catálogo** y busca por clave o nombre.
+2. Los registros con nota muestran una advertencia en la ficha.
+3. La ficha muestra fuente, referencia, estado de verificación y la nota de auditoría.
+4. Para corregir el catálogo, edita `data/catalogo-verificado.json`, añade la fuente oficial y abre un Pull Request; las pruebas de CI validan el conteo y las claves.
+5. No marques un registro como verificado sin una fuente comprobable.
 
 ## Limitaciones
 

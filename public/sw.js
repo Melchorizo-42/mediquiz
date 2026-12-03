@@ -1,6 +1,16 @@
-/* MEDIQUIZ · service worker de producción */
-const VERSION = "mediquiz-v2";
-const SHELL = ["/", "/manifest.webmanifest", "/offline.html", "/icons/icon-192.png", "/icons/icon-512.png", "/fonts/nunito-latin.woff2"];
+/* MEDIQUIZ · service worker de producción para GitHub Pages */
+const VERSION = "mediquiz-static-v3";
+const BASE = new URL("./", self.location.href).pathname;
+const SHELL = [
+  BASE,
+  `${BASE}manifest.webmanifest`,
+  `${BASE}offline.html`,
+  `${BASE}favicon.svg`,
+  `${BASE}icons/icon-192.png`,
+  `${BASE}icons/icon-512.png`,
+  `${BASE}icons/apple-touch-icon.png`,
+  `${BASE}fonts/nunito-latin.woff2`,
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -32,15 +42,15 @@ self.addEventListener("fetch", (event) => {
       fetch(request)
         .then((response) => {
           const copy = response.clone();
-          caches.open(VERSION).then((cache) => cache.put("/", copy));
+          caches.open(VERSION).then((cache) => cache.put(BASE, copy));
           return response;
         })
-        .catch(async () => (await caches.match(request)) || (await caches.match("/")) || caches.match("/offline.html")),
+        .catch(async () => (await caches.match(request)) || (await caches.match(BASE)) || caches.match(`${BASE}offline.html`)),
     );
     return;
   }
 
-  if (url.pathname.startsWith("/assets/") || url.pathname.startsWith("/fonts/") || url.pathname.startsWith("/icons/")) {
+  if (url.pathname === `${BASE}favicon.svg` || url.pathname === `${BASE}manifest.webmanifest` || url.pathname === `${BASE}offline.html` || url.pathname.startsWith(`${BASE}assets/`) || url.pathname.startsWith(`${BASE}fonts/`) || url.pathname.startsWith(`${BASE}icons/`)) {
     event.respondWith(
       caches.match(request).then((cached) => {
         if (cached) return cached;

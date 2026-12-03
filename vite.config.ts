@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
+  base: process.env.VITE_BASE_PATH || "/mediquiz/",
   server: {
     port: 5173,
     host: "127.0.0.1",
@@ -15,12 +16,6 @@ export default defineConfig({
         "**/dist/**",
         "**/dist-server/**",
       ],
-    },
-    proxy: {
-      "/api": {
-        target: "http://127.0.0.1:8787",
-        changeOrigin: false,
-      },
     },
   },
   optimizeDeps: {
