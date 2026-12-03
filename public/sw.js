@@ -1,5 +1,5 @@
 /* MEDIQUIZ · service worker de producción */
-const VERSION = "mediquiz-v1";
+const VERSION = "mediquiz-v2";
 const SHELL = ["/", "/manifest.webmanifest", "/offline.html", "/icons/icon-192.png", "/icons/icon-512.png", "/fonts/nunito-latin.woff2"];
 
 self.addEventListener("install", (event) => {
