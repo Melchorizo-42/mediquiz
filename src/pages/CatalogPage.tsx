@@ -5,13 +5,12 @@ import {
   ChevronLeft,
   ChevronRight,
   CircleHelp,
+  ExternalLink,
   Filter,
   Search,
-  Settings,
   SlidersHorizontal,
   X,
 } from "lucide-react";
-import { useAuth } from "../lib/AuthContext";
 import { useApiQuery, useDebounced } from "../lib/useApiQuery";
 import { dueLabel } from "../lib/format";
 import type { CatalogResponse, Medication } from "../lib/types";
@@ -37,7 +36,6 @@ function statusPill(status: Medication["progress"]["status"]) {
 }
 
 export function CatalogPage() {
-  const { user } = useAuth();
   const [urlParams] = useSearchParams();
   const [search, setSearch] = useState(() => urlParams.get("q") ?? "");
   const q = useDebounced(search.trim(), 280);
@@ -74,13 +72,7 @@ export function CatalogPage() {
         title="Catálogo de medicamentos"
         subtitle="Busca por clave, nombre o concentración. La clave se conserva como texto, con sus ceros iniciales."
         actions={
-          user?.role === "admin" ? (
-            <Link to="/admin?tab=catalogo">
-              <Button variant="secondary" icon={<Settings size={17} />}>Administrar catálogo</Button>
-            </Link>
-          ) : (
-            <Pill tone="blue"><BookOpen size={14} /> {data?.counts.todos ?? 63} claves</Pill>
-          )
+          <Pill tone="blue"><BookOpen size={14} /> {data?.counts.todos ?? 63} claves</Pill>
         }
       />
 
@@ -198,7 +190,7 @@ export function CatalogPage() {
       <div className="catalog-note">
         <CircleHelp size={17} />
         <p>
-          La ficha contiene únicamente clave, medicamento, concentración y presentación con cantidad. Cuando el documento original no indica un dato, se muestra como
+          La ficha muestra clave, medicamento, concentración, presentación, cantidad, fuente, referencia y estado de verificación. Cuando el documento original no indica un dato, se muestra como
           <strong> no indicado</strong>; no se inventa información.
         </p>
       </div>
@@ -249,10 +241,29 @@ export function MedicationModal({ med, onClose }: { med: Medication | null; onCl
             </div>
           </div>
           {med.warnings.length ? (
-            <p className="ficha-warning">
-              <CircleHelp size={15} /> Este registro tiene datos pendientes de revisión. Se muestran tal como están en la fuente.
-            </p>
+            <div className="ficha-warning">
+              <p><CircleHelp size={15} /> Este registro tiene datos pendientes de revisión. Se muestran tal como están en la fuente.</p>
+              <ul>
+                {med.warnings.map((warning) => <li key={`${warning.code}-${warning.label}`}>{warning.label}</li>)}
+              </ul>
+            </div>
           ) : null}
+          <div className="ficha-source">
+            <div>
+              <span>Fuente</span>
+              <strong>{med.fuente || "Documento de claves proporcionado"}</strong>
+            </div>
+            <div>
+              <span>Estado de verificación</span>
+              <strong>{med.verificado ? "Verificado" : "Pendiente de verificación"}</strong>
+            </div>
+            {med.fuenteUrl ? (
+              <a href={med.fuenteUrl} target="_blank" rel="noreferrer" className="text-link">
+                Consultar referencia <ExternalLink size={14} />
+              </a>
+            ) : null}
+          </div>
+          {med.notaDatos ? <p className="ficha-note"><strong>Nota de auditoría:</strong> {med.notaDatos}</p> : null}
           <p className="ficha-disclaimer">Información exclusivamente para aprendizaje y consulta. No se usa para prescribir ni sustituir tratamientos.</p>
         </div>
       ) : <span />}

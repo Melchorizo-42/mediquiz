@@ -28,7 +28,7 @@ export class ErrorBoundary extends Component<Props, State> {
         <LogoMark size={56} />
         <span className="eyebrow">Algo salió mal</span>
         <h1>No pudimos mostrar esta pantalla</h1>
-        <p>Tu progreso está seguro. Recarga la aplicación para continuar; si el problema persiste, avisa al administrador.</p>
+        <p>Tu progreso está seguro. Recarga la aplicación para continuar; si el problema persiste, revisa el almacenamiento local del navegador.</p>
         <button type="button" className="btn btn-primary" onClick={() => window.location.reload()}>
           <RefreshCw size={17} /> Recargar MEDIQUIZ
         </button>

@@ -176,7 +176,7 @@ export function QuizPage() {
           <div>
             <span className="eyebrow">Practicar · {expert && mode !== "daily" ? "Modo experto" : "Modo estándar"}</span>
             <h1>{mode === "daily" ? "Reto diario" : expert ? "Quiz experto" : "Quiz de opción múltiple"}</h1>
-            <p>{mode === "daily" ? "El mismo reto para todo el equipo. Una oportunidad al día." : expert ? "Solo presentación, cantidad y concentración a partir de la clave." : "Clave ↔ producto con presentación y cantidad. La forma estándar de memorizar."}</p>
+            <p>{mode === "daily" ? "Un reto distinto cada día. Una oportunidad al día." : expert ? "Solo presentación, cantidad y concentración a partir de la clave." : "Clave ↔ producto con presentación y cantidad. La forma estándar de memorizar."}</p>
           </div>
           <div className="page-actions">
             {!requestedDaily ? (
@@ -206,7 +206,7 @@ export function QuizPage() {
                 <p>
                   {daily?.completed
                     ? "Vuelve mañana para mantener tu racha. Puedes seguir practicando con el quiz normal."
-                    : "Acierta lo más posible, suma XP extra y mantén tu racha. Las preguntas son iguales para todo el equipo durante el día."}
+                    : "Acierta lo más posible, suma XP extra y mantén tu racha. Las preguntas se mantienen durante el día."}
                 </p>
                 {daily?.completed && daily.result ? (
                   <div className="daily-result-mini">

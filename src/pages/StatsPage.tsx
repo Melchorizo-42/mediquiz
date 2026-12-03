@@ -71,8 +71,8 @@ export function StatsPage() {
             </div>
           </div>
           <div className="stats-hero-side">
-            <div><strong>#{stats.ranks.week}</strong><span>Ranking semanal</span></div>
-            <div><strong>#{stats.ranks.all}</strong><span>Ranking general</span></div>
+            <div><strong>{m.bestTimeAttack}</strong><span>Mejor contrarreloj</span></div>
+            <div><strong>{m.mastered}</strong><span>Claves dominadas</span></div>
             <div><strong>{m.xpWeek}</strong><span>XP esta semana</span></div>
           </div>
         </div>

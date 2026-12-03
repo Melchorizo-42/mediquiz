@@ -70,7 +70,7 @@ const games = [
   {
     to: "/quiz?mode=daily",
     title: "Reto diario",
-    description: "Cinco preguntas iguales para todo el equipo. Una oportunidad al día.",
+    description: "Cinco preguntas nuevas cada día. Una oportunidad al día.",
     icon: Sparkles,
     tone: "green",
     meta: "1 al día",
