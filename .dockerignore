@@ -7,6 +7,8 @@ dist-server
 data/*.db
 data/*.db-shm
 data/*.db-wal
+data/pglite*
+data/test-pglite*
 data/test-*.db*
 screenshots2
 docs/capturas
