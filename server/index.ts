@@ -59,7 +59,12 @@ app.use(express.json({ limit: "4mb" }));
 app.use(express.urlencoded({ extended: false, limit: "1mb" }));
 
 app.get("/api/health", (_req, res) => {
-  res.json({ ok: true, app: "MEDIQUIZ", time: new Date().toISOString() });
+  try {
+    const medications = one<{ n: number }>("SELECT COUNT(*) AS n FROM medications")?.n ?? 0;
+    res.json({ ok: true, app: "MEDIQUIZ", medications, time: new Date().toISOString() });
+  } catch {
+    res.status(503).json({ ok: false, app: "MEDIQUIZ", error: "DB_UNAVAILABLE", time: new Date().toISOString() });
+  }
 });
 
 app.use("/api", requireJson, attachUser);

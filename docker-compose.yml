@@ -9,6 +9,7 @@ services:
       PORT: 8080
       DB_PATH: /app/data/mediquiz.db
       COOKIE_SECURE: "false"
+      TRUST_PROXY: "false"
       ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@mediquiz.mx}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Define ADMIN_PASSWORD en .env}
       ADMIN_NAME: ${ADMIN_NAME:-Administrador}

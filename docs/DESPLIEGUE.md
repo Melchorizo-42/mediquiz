@@ -40,6 +40,15 @@ git push -u origin main
 
 Si Git pide credenciales, usa un **Personal Access Token** con permiso `repo` como contraseña, no tu contraseña normal.
 
+También puedes usar GitHub CLI:
+
+```bash
+gh auth login --hostname github.com --git-protocol https --web --scopes repo
+powershell -ExecutionPolicy Bypass -File scripts/publish-github.ps1
+```
+
+El script crea el repositorio privado `mediquiz`, configura `origin` y hace push. No imprime ni almacena tu contraseña.
+
 Verifica antes de subir:
 
 ```bash
@@ -121,6 +130,7 @@ Si se elige esta ruta, el trabajo pendiente es adaptar `server/db.ts` y todas la
 | `PORT` | `8080` en Docker/Render; `8787` en local |
 | `DB_PATH` | `/app/data/mediquiz.db` en producción |
 | `COOKIE_SECURE` | `true` con HTTPS |
+| `TRUST_PROXY` | `true` detrás de Render, Caddy, Nginx o Traefik |
 | `ADMIN_EMAIL` | Correo del administrador inicial |
 | `ADMIN_PASSWORD` | Contraseña inicial; cámbiala después |
 | `ADMIN_NAME` | Nombre visible |
