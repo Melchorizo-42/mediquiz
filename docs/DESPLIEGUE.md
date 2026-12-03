@@ -1,151 +1,120 @@
-# Despliegue de MEDIQUIZ
+# Despliegue en GitHub Pages
 
-## Arquitectura elegida
+## Requisitos
 
-- **Render Free**: ejecuta la app Node/Express en un contenedor.
-- **Neon PostgreSQL**: guarda todos los datos (usuarios, invitaciones, catálogo, progreso, intentos, juegos).
-- **GitHub**: origen del código y auto-deploy.
-- **Sin disco persistente** en Render: no hace falta, porque la base vive en Neon.
-- **PGlite**: PostgreSQL embebido para desarrollo local y pruebas; no se usa en producción si `DATABASE_URL` está definido.
+- Repositorio `Melchorizo-42/mediquiz`.
+- Rama `main` con la versión estática fusionada.
+- GitHub Pages habilitado.
+- Node 24 y pnpm 12.25.1 (los configura el workflow).
 
-## 1. Crear la base en Neon
+No se necesitan Render, Neon, PostgreSQL, PGlite, secretos ni tarjetas.
 
-1. Entra a **https://neon.tech** y crea una cuenta gratuita.
-2. Crea un proyecto, por ejemplo `mediquiz`, en la región más cercana.
-3. En **Connection Details**, copia la cadena **pooled** con SSL. Debe verse así:
+## 1. Revisar y fusionar la rama
 
-   `postgresql://usuario:password@ep-xxxx-pooler.us-east-2.aws.neon.tech/neondb?sslmode=require`
+La conversión vive en `static-pages`. Primero revisa el Pull Request hacia `main`; no se fusiona automáticamente.
 
-4. Guarda esa cadena; será `DATABASE_URL`. No la subas al repositorio.
+Después de fusionar, el workflow **Deploy GitHub Pages** se ejecuta con el push a `main`.
 
-Neon crea la base vacía. La app crea las tablas y siembra el catálogo en el primer arranque, solo si están vacías.
+## 2. Activar GitHub Pages
 
-## 2. Migrar la base SQLite actual (opcional pero recomendado)
+1. Abre **Settings → Pages** en el repositorio.
+2. En **Build and deployment**, selecciona **Source: GitHub Actions**.
+3. No elijas “Deploy from a branch”; el workflow genera y sube `dist`.
+4. Si es la primera vez, ejecuta manualmente **Actions → Deploy GitHub Pages → Run workflow**.
 
-Si quieres conservar usuarios, invitaciones y progreso de la base anterior:
+URL esperada:
+
+```text
+https://melchorizo-42.github.io/mediquiz/
+```
+
+## 3. Workflow
+
+[`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml):
+
+- checkout;
+- pnpm 12.25.1;
+- Node 24;
+- `pnpm install --frozen-lockfile`;
+- `pnpm test`;
+- `pnpm build:static` con `VITE_BASE_PATH=/mediquiz/`;
+- `actions/configure-pages`;
+- `actions/upload-pages-artifact` con `dist`;
+- `actions/deploy-pages`.
+
+Permisos:
+
+```yaml
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+```
+
+## 4. Base y rutas
+
+`vite.config.ts` usa:
+
+```ts
+base: process.env.VITE_BASE_PATH || "/mediquiz/"
+```
+
+La app usa `HashRouter`, por lo que las secciones quedan así:
+
+```text
+https://melchorizo-42.github.io/mediquiz/#/catalogo
+https://melchorizo-42.github.io/mediquiz/#/quiz
+https://melchorizo-42.github.io/mediquiz/#/juegos
+```
+
+No se necesita un `404.html` especial ni reescrituras del servidor.
+
+### Dominio propio
+
+Si usas un dominio en la raíz:
 
 ```bash
-# Desde la carpeta del proyecto
-DATABASE_URL="postgresql://...neon.tech/neondb?sslmode=require" npm run migrate:sqlite
+VITE_BASE_PATH=/ pnpm build:static
 ```
 
-En PowerShell:
+Configura el dominio en **Settings → Pages → Custom domain** y crea el registro DNS correspondiente.
 
-```powershell
-$env:DATABASE_URL="postgresql://...neon.tech/neondb?sslmode=require"
-npm run migrate:sqlite
-```
+## 5. Verificación posterior
 
-El migrador:
+1. Abre la URL publicada.
+2. Comprueba catálogo, buscador y ficha.
+3. Completa un quiz y un reto diario.
+4. Abre cada juego y completa una partida.
+5. Exporta el progreso desde Ajustes e impórtalo.
+6. Recarga la página y confirma que el progreso sigue.
+7. Con el sitio ya cargado, activa modo avión y recarga una sección.
+8. Revisa la consola: no debe haber peticiones a `/api/*` ni errores.
 
-- lee `DB_PATH` (por defecto `data/mediquiz.db`);
-- crea el esquema PostgreSQL si falta;
-- copia usuarios, sesiones, invitaciones, medicamentos, tarjetas SRS, intentos, actividad, quiz, resultados diarios, insignias, importaciones y partidas;
-- usa `ON CONFLICT DO NOTHING`, así que no borra datos del destino;
-- ajusta las secuencias de IDs.
+## 6. PWA
 
-Está pensado para una base destino vacía. Si el destino ya tiene datos, revisa posibles conflictos de correo/clave antes de ejecutarlo.
+- El manifest y el service worker se publican desde `public/`.
+- El registro se hace en `main.tsx` con la base de Pages.
+- La instalación y el modo offline requieren HTTPS (GitHub Pages lo proporciona).
+- Si cambias el service worker, incrementa `VERSION` en `public/sw.js` para invalidar cachés antiguas.
 
-## 3. Crear el servicio en Render Free
+## 7. Problemas frecuentes
 
-1. Entra a **https://render.com** y conecta tu cuenta de GitHub.
-2. **New → Blueprint**.
-3. Selecciona el repositorio `Melchorizo-42/mediquiz`.
-4. Render detecta `render.yaml` y propone el plan **Free**.
-5. Configura las variables:
+### La página abre en blanco
 
-| Variable | Valor |
-|---|---|
-| `DATABASE_URL` | Cadena pooled de Neon |
-| `ADMIN_EMAIL` | Tu correo de administrador |
-| `ADMIN_PASSWORD` | Contraseña inicial fuerte |
-| `ADMIN_NAME` | Tu nombre |
-| `APP_URL` | URL HTTPS de Render, por ejemplo `https://mediquiz.onrender.com` |
+Revisa que el workflow haya usado `VITE_BASE_PATH=/mediquiz/` y que `dist/index.html` apunte a `/mediquiz/assets/`.
 
-`HOST`, `PORT`, `NODE_ENV`, `COOKIE_SECURE` y `TRUST_PROXY` ya están definidos en `render.yaml`.
+### 404 al recargar una ruta
 
-6. Deploy.
+La app usa `HashRouter`; las rutas deben incluir `#/`. Si se cambia a `BrowserRouter`, hace falta un fallback `404.html`.
 
-El contenedor ejecuta `setup.js` antes de arrancar:
+### El progreso no aparece
 
-- crea tablas e índices si faltan;
-- siembra las 63 claves solo si `medications` está vacía;
-- crea el administrador solo si su correo no existe;
-- crea una invitación inicial solo si no hay ninguna.
+El progreso es local. Revisa que no estés en una ventana privada, que no hayas borrado los datos del sitio y que el navegador permita `localStorage`.
 
-No borra datos existentes.
+### El service worker sirve una versión anterior
 
-## 4. Verificar
+Incrementa `VERSION` en `public/sw.js`, vuelve a desplegar y recarga sin caché.
 
-Abre:
+### El workflow no publica
 
-- `https://TU-URL.onrender.com/api/health` → debe responder `ok: true`, `medications: 63`, `database: "postgres"`.
-- `https://TU-URL.onrender.com/login` → inicia sesión con `ADMIN_EMAIL`/`ADMIN_PASSWORD`.
-- **Administración → Invitaciones** → crea un código y copia el enlace.
-- El enlace tiene la forma `https://TU-URL.onrender.com/registro?invite=CODIGO`.
-
-Render Free puede tardar en despertar tras unos minutos de inactividad. Neon no se apaga y conserva los datos.
-
-## 5. Variables
-
-| Variable | Uso |
-|---|---|
-| `DATABASE_URL` | PostgreSQL de Neon; obligatoria en producción |
-| `PGLITE_PATH` | Solo desarrollo local sin PostgreSQL |
-| `HOST` | `0.0.0.0` en contenedor |
-| `PORT` | `8080` en Render |
-| `NODE_ENV` | `production` |
-| `COOKIE_SECURE` | `true` con HTTPS |
-| `TRUST_PROXY` | `true` detrás de Render/proxy |
-| `ADMIN_EMAIL` | Administrador inicial |
-| `ADMIN_PASSWORD` | Contraseña inicial; cámbiala después |
-| `ADMIN_NAME` | Nombre visible |
-| `APP_URL` | URL pública exacta |
-
-## 6. Alternativas
-
-### Docker/VPS
-
-```bash
-docker compose up -d --build
-```
-
-Sin `DATABASE_URL`, usa un volumen PGlite local. Con `DATABASE_URL`, usa Neon y el volumen no es necesario.
-
-### Railway / Fly.io
-
-También aceptan el Dockerfile. Configura `DATABASE_URL` de Neon y las variables de administrador; no necesitas volumen si usas Neon.
-
-### Vercel/Cloudflare
-
-El backend es Express con `pg`; se puede adaptar a funciones serverless, pero requiere trabajo adicional. La combinación recomendada y ya soportada es **Render Free + Neon**.
-
-## 7. Respaldos
-
-Neon permite restaurar desde su consola y crear ramas de base de datos. Para un respaldo lógico:
-
-```bash
-pg_dump "$DATABASE_URL" --no-owner --no-privileges -f mediquiz-backup.sql
-```
-
-Guarda el archivo fuera de Neon y del repositorio.
-
-## 8. Seguridad
-
-- No subas `.env`, `DATABASE_URL` ni contraseñas al repositorio.
-- Cambia `ADMIN_PASSWORD` después del primer acceso.
-- Usa HTTPS; `COOKIE_SECURE=true`.
-- Mantén `TRUST_PROXY=true` solo detrás de un proxy de confianza.
-- Revoca las API keys de Render/GitHub cuando termines de configurar.
-- Las invitaciones son códigos de acceso: no las publiques abiertamente.
-
-## 9. Problemas comunes
-
-| Síntoma | Revisión |
-|---|---|
-| `DB_UNAVAILABLE` | `DATABASE_URL` incorrecta, sin `sslmode=require` o Neon pausado |
-| `password authentication failed` | Usuario/contraseña de Neon; vuelve a copiar la cadena |
-| Health check falla | Revisa logs de Render; el contenedor ejecuta `setup` y luego `index` |
-| El servicio tarda en abrir | Render Free se durmió; la primera visita lo despierta |
-| Invitación no funciona | Código vencido, agotado o revocado |
-| Enlace de invitación apunta a localhost | Crea/copia la invitación desde la URL pública, no desde `127.0.0.1` |
+Comprueba **Settings → Pages → Source: GitHub Actions** y que el repositorio permita Pages. Revisa los permisos del workflow y la rama (`main`).

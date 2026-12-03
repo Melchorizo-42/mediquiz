@@ -7,22 +7,17 @@ import {
   Gamepad2,
   Home,
   Layers,
-  LogOut,
   Menu,
   MoreHorizontal,
   Settings,
   ShieldCheck,
   Sparkles,
-  Trophy,
-  UserRound,
   Volume2,
   VolumeX,
   Zap,
   FlaskConical,
 } from "lucide-react";
-import { useAuth } from "../lib/AuthContext";
 import { useSound } from "../lib/SoundContext";
-import { Avatar, LevelPill } from "./ui";
 import { Logo } from "./Logo";
 
 const primaryNav = [
@@ -36,7 +31,7 @@ const primaryNav = [
 
 const progressNav = [
   { to: "/estadisticas", label: "Estadísticas", icon: BarChart3 },
-  { to: "/comunidad", label: "Comunidad", icon: Trophy },
+  { to: "/ajustes", label: "Ajustes", icon: Settings },
 ];
 
 function NavItem({
@@ -67,7 +62,6 @@ function NavItem({
 }
 
 export function AppLayout() {
-  const { user, logout } = useAuth();
   const { enabled, toggle } = useSound();
   const location = useLocation();
 
@@ -75,8 +69,7 @@ export function AppLayout() {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [location.pathname]);
 
-  if (!user) return null;
-  const moreActive = ["/juegos", "/experto", "/estadisticas", "/comunidad", "/perfil", "/admin"].some((path) =>
+  const moreActive = ["/juegos", "/experto", "/estadisticas", "/ajustes"].some((path) =>
     location.pathname.startsWith(path),
   );
 
@@ -96,9 +89,6 @@ export function AppLayout() {
             {progressNav.map((item) => (
               <NavItem key={item.to} {...item} />
             ))}
-            {user.role === "admin" ? (
-              <NavItem to="/admin" label="Administración" icon={Settings} />
-            ) : null}
           </nav>
 
           <Link to="/quiz?mode=daily" className="sidebar-daily">
@@ -118,32 +108,17 @@ export function AppLayout() {
             {enabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
             <span>{enabled ? "Sonido activo" : "Sonido apagado"}</span>
           </button>
-          <div className="sidebar-user">
-            <Link to="/perfil" className="sidebar-user-link">
-              <Avatar name={user.name} size={38} />
-              <span>
-                <strong>{user.name}</strong>
-                <small>
-                  <LevelPill level={user.level} compact />
-                </small>
-              </span>
-            </Link>
-            <button type="button" className="icon-btn" onClick={() => void logout()} aria-label="Cerrar sesión" title="Cerrar sesión">
-              <LogOut size={17} />
-            </button>
+          <div className="sidebar-local-note">
+            <ShieldCheck size={15} />
+            <span>Progreso guardado solo en este navegador</span>
           </div>
         </div>
       </aside>
 
       <div className="app-main">
         <header className="mobile-topbar">
-          <Link to="/" aria-label="Inicio">
-            <Logo compact />
-          </Link>
+          <Logo compact />
           <div className="mobile-top-actions">
-            <Link to="/perfil" className="mobile-user">
-              <Avatar name={user.name} size={34} />
-            </Link>
             <Link to="/mas" className="icon-btn" aria-label="Más opciones">
               <Menu size={20} />
             </Link>
@@ -161,7 +136,7 @@ export function AppLayout() {
           <p>
             Material de estudio y consulta. No sustituye guías clínicas, prescripciones ni la valoración de un profesional de la salud.
           </p>
-          <span className="footer-source">Catálogo inicial: documento de claves proporcionado (63 registros).</span>
+          <span className="footer-source">Catálogo: 63 registros · 57 verificados.</span>
         </footer>
       </div>
 
@@ -192,17 +167,12 @@ export function AppLayout() {
 }
 
 export function MorePage() {
-  const { user } = useAuth();
   const links = [
     { to: "/juegos", label: "Juegos", detail: "Contrarreloj y reto diario", icon: Gamepad2, tone: "amber" },
     { to: "/experto", label: "Modo experto", detail: "Presentaciones y concentraciones", icon: FlaskConical, tone: "violet" },
     { to: "/estadisticas", label: "Estadísticas", detail: "Tu progreso, errores e insignias", icon: BarChart3, tone: "blue" },
-    { to: "/comunidad", label: "Comunidad", detail: "Clasificación y reto semanal", icon: Trophy, tone: "green" },
-    { to: "/perfil", label: "Mi perfil", detail: "Cuenta, sonido y seguridad", icon: UserRound, tone: "violet" },
+    { to: "/ajustes", label: "Ajustes", detail: "Tu progreso local, exportar e importar", icon: Settings, tone: "green" },
   ];
-  if (user?.role === "admin") {
-    links.push({ to: "/admin", label: "Administración", detail: "Catálogo, importación e invitaciones", icon: Settings, tone: "rose" });
-  }
   return (
     <div className="more-page">
       <div className="page-head">

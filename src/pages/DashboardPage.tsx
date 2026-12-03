@@ -14,14 +14,12 @@ import {
   Trophy,
   Zap,
 } from "lucide-react";
-import { useAuth } from "../lib/AuthContext";
 import { useApiQuery } from "../lib/useApiQuery";
 import { firstName, greeting, percent, plural, todayLong } from "../lib/format";
 import type { DailyStatus, Stats } from "../lib/types";
-import { Avatar, BadgeMedallion, Button, Card, ErrorState, LevelPill, PageSkeleton, Pill, ProgressBar, Ring, SectionTitle, StatCard } from "../components/ui";
+import { BadgeMedallion, Button, Card, ErrorState, LevelPill, PageSkeleton, Pill, ProgressBar, Ring, SectionTitle, StatCard } from "../components/ui";
 
 export function DashboardPage() {
-  const { user } = useAuth();
   const statsQuery = useApiQuery<Stats>("/api/stats");
   const dailyQuery = useApiQuery<DailyStatus>("/api/quiz/daily-status");
   const stats = statsQuery.data;
@@ -43,7 +41,7 @@ export function DashboardPage() {
         <div>
           <span className="eyebrow">{todayLong()}</span>
           <h1>
-            {greeting()}, {firstName(user?.name ?? "")} <span className="wave">👋</span>
+            {greeting()}, {firstName(stats.user.name || "Estudiante")} <span className="wave">👋</span>
           </h1>
           <p>Un repaso corto hoy es una clave más segura mañana.</p>
         </div>
@@ -83,7 +81,7 @@ export function DashboardPage() {
           <div className="hero-meta">
             <span><Target size={15} /> {m.accuracy}% de aciertos</span>
             <span><Flame size={15} /> {m.reviews} respuestas registradas</span>
-            <span><Trophy size={15} /> #{stats.ranks.week} esta semana</span>
+            <span><Trophy size={15} /> {m.xpWeek} XP esta semana</span>
           </div>
         </div>
         <div className="hero-progress">
@@ -104,7 +102,7 @@ export function DashboardPage() {
       </section>
 
       <div className="stats-grid">
-        <StatCard icon={<BookOpen size={21} />} label="Claves disponibles" value={m.totalMeds} hint="Catálogo inicial" tone="blue" />
+        <StatCard icon={<BookOpen size={21} />} label="Claves disponibles" value={m.totalMeds} hint="63 registros" tone="blue" />
         <StatCard icon={<Brain size={21} />} label="Medicamentos dominados" value={m.mastered} hint={`${masteryPercent}% del total`} tone="green" />
         <StatCard icon={<Target size={21} />} label="Por dominar" value={pending} hint={`${plural(m.due, "pendiente", "pendientes")} de repaso hoy`} tone="amber" />
         <StatCard icon={<Flame size={21} />} label="Racha de estudio" value={`${m.streak} d`} hint={`Récord: ${plural(m.longestStreak, "día", "días")}`} tone="rose" />
@@ -160,7 +158,7 @@ export function DashboardPage() {
           ) : (
             <>
               <h2>5 preguntas. Una sola oportunidad.</h2>
-              <p>El mismo reto para todo el equipo. Acierta, gana XP y defiende tu lugar en la clasificación.</p>
+              <p>Un reto nuevo cada día. Acierta, gana XP y mantén tu racha personal.</p>
               <div className="daily-perks">
                 <span><Zap size={14} /> +25 XP extra</span>
                 <span><Flame size={14} /> Cuenta para la racha</span>
@@ -211,8 +209,8 @@ export function DashboardPage() {
           </div>
           <div className="rank-mini">
             <span className="rank-mini-icon"><Trophy size={18} /></span>
-            <div><strong>#{stats.ranks.week} en la clasificación semanal</strong><small>Compite de forma amistosa con tu equipo</small></div>
-            <Link to="/comunidad" aria-label="Ir a comunidad"><ChevronRight size={17} /></Link>
+            <div><strong>{m.xpWeek} XP esta semana</strong><small>Tu récord personal, sin comparaciones</small></div>
+            <Link to="/estadisticas" aria-label="Ver estadísticas"><ChevronRight size={17} /></Link>
           </div>
         </Card>
       </div>
