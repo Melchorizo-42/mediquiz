@@ -79,8 +79,11 @@ const odd = catalog.data.items.find((m) => m.clave === "4308.01");
 ok(Boolean(odd), "clave 4308.01 se conserva como texto");
 const enriched = catalog.data.items.find((m) => m.clave === "4241");
 ok(enriched?.concentracion === "8 mg" && enriched?.notaDatos === "", "compendio completa concentración de dexametasona");
-const conflict = catalog.data.items.find((m) => m.clave === "1007");
-ok(conflict?.notaDatos.includes("1207") && conflict?.verificado === false, "conflicto de clave conservado y notificado");
+const conflict = catalog.data.items.find((m) => m.clave === "0108");
+ok(conflict?.notaDatos.includes("0804") && conflict?.verificado === false, "conflicto de clave conservado y notificado");
+ok(conflict?.warnings.some((w) => w.code === "CLAVE_EN_REVISION"), "conflicto visible como advertencia pública");
+const corrected = catalog.data.items.find((m) => m.clave === "1207");
+ok(corrected?.verificado === true && corrected?.notaDatos.includes("corregida de 1007"), "clave 1007 corregida a 1207");
 const pending = catalog.data.items.find((m) => m.clave === "2714");
 ok(pending && !pending.concentracion && pending.notaDatos.length > 0, "dato no localizado queda pendiente, sin inventar");
 const search = await admin.get("/api/medications?q=paracetamol&pageSize=100");
@@ -110,7 +113,8 @@ ok(pdfHartmann?.nombre === "SOLUCION HARTMANN", "PDF corrige nombre con forma al
 const xlsxParse = await upload(admin, resolve("data/fuente/prueba-claves.xlsx"), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
 ok(xlsxParse.status === 200 && xlsxParse.data.rows.length === 63, "XLSX extrae 63 filas");
 ok(xlsxParse.data.rows.every((r) => /^\d{4}(?:\.\d{1,2})?$/.test(r.clave)), "XLSX conserva ceros iniciales");
-ok(xlsxParse.data.stats.existingRecords === 63, "XLSX detecta 63 claves existentes");
+ok(xlsxParse.data.stats.existingRecords === 62, "XLSX detecta 62 claves existentes");
+ok(xlsxParse.data.stats.newRecords === 1 && xlsxParse.data.rows.some((r) => r.clave === "1007"), "XLSX deja visible la clave 1007 del documento original");
 
 console.log("\nImportación: confirmación y duplicados");
 const importRows = [

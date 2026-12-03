@@ -391,7 +391,7 @@
   },
   {
     "fila": 25,
-    "clave": "1007",
+    "clave": "1207",
     "nombre": "HIOSCINA",
     "presentacionOriginal": "AMPOLLETA 1 ML",
     "concentracion": "20 mg/1 ml",
@@ -404,10 +404,10 @@
         "severity": "warning"
       }
     ],
-    "fuente": "Compendio de Medicamentos V23092026 (coincidencia por nombre)",
-    "verificado": false,
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
     "fuenteUrl": "",
-    "notaDatos": "Clave conservada del documento (1007). El compendio oficial ubica hioscina 20 mg/1 ml en la clave 1207; 1007 corresponde a levotiroxina. Requiere revisión humana antes de usarla como clave oficial."
+    "notaDatos": "Clave corregida de 1007 a 1207 según el compendio oficial (hioscina 20 mg/1 ml). El documento original usaba 1007; se conserva el dato original para auditoría."
   },
   {
     "fila": 26,

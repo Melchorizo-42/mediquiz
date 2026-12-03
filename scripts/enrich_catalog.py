@@ -1,6 +1,7 @@
 """Cruza el catálogo del documento con el Compendio V23092026 y genera
-data/catalogo-verificado.json. Conserva las claves del documento; las
-discrepancias quedan registradas en notaDatos y sin marcar como verificadas.
+data/catalogo-verificado.json. Conserva las claves del documento salvo la
+reclasificación documentada de 1007 → 1207; las demás discrepancias quedan
+registradas en notaDatos.
 """
 import json
 from pathlib import Path
@@ -10,6 +11,9 @@ SOURCE = ROOT / "data" / "catalogo-inicial.json"
 OUT = ROOT / "data" / "catalogo-verificado.json"
 
 rows = json.loads(SOURCE.read_text(encoding="utf-8"))
+
+# Reclasificación aprobada: la clave oficial de hioscina 20 mg/1 ml es 1207.
+KEY_REMAP = {"1007": "1207"}
 
 # Correcciones y enriquecimiento revisados contra el compendio (V23092026).
 OVERRIDES = {
@@ -59,11 +63,11 @@ VERIFIED = {
     "2626", "2628", "1937", "0429", "0439", "0233", "0234", "4308.01", "1759",
     "1760", "6129", "6130", "1224", "5165", "2188", "3422", "5501", "1973",
     "4251", "2144", "3616", "3615", "3610", "3609", "3608", "3627", "3626",
-    "3613", "3612",
+    "3613", "3612", "1207",
 }
 
 NOTES = {
-    "1007": "Clave conservada del documento (1007). El compendio oficial ubica hioscina 20 mg/1 ml en la clave 1207; 1007 corresponde a levotiroxina. Requiere revisión humana antes de usarla como clave oficial.",
+    "1207": "Clave corregida de 1007 a 1207 según el compendio oficial (hioscina 20 mg/1 ml). El documento original usaba 1007; se conserva el dato original para auditoría.",
     "0108": "Clave conservada del documento (0108). El compendio oficial ubica óxido de zinc 25 g/100 g en la clave 0804; 0108 corresponde a metamizol. Requiere revisión humana antes de usarla como clave oficial.",
     "0103": "Concentración corregida de 500 mg a 300 mg según el compendio oficial.",
     "1206": "Cantidad corregida de 20 a 10 tabletas según el compendio oficial.",
@@ -81,9 +85,12 @@ NOTES = {
 }
 
 for row in rows:
-    key = row["clave"]
-    row.update(OVERRIDES.get(key, {}))
-    if key in {"1007", "0108"}:
+    source_key = row["clave"]
+    row.update(OVERRIDES.get(source_key, {}))
+    key = KEY_REMAP.get(source_key, source_key)
+    if key != source_key:
+        row["clave"] = key
+    if key == "0108":
         row["fuente"] = "Compendio de Medicamentos V23092026 (coincidencia por nombre)"
         row["verificado"] = False
     elif key in VERIFIED:

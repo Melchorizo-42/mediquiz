@@ -70,6 +70,9 @@ function warningsFor(row: MedicationRow): DataIssue[] {
   if (!row.cantidad.trim()) {
     issues.push({ code: "SIN_CANTIDAD", label: "Cantidad por envase no indicada", severity: "warning" });
   }
+  if (row.nota_datos.includes("Requiere revisión humana")) {
+    issues.push({ code: "CLAVE_EN_REVISION", label: "Clave en revisión: no coincide con el compendio oficial", severity: "warning" });
+  }
   return issues;
 }
 

@@ -4,6 +4,7 @@ export type DataIssueCode =
   | "SIN_CANTIDAD"
   | "SIN_PRESENTACION"
   | "SIN_NOMBRE"
+  | "CLAVE_EN_REVISION"
   | "TEXTO_NO_RECONOCIDO";
 
 export interface DataIssue {

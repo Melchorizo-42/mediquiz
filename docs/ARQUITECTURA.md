@@ -206,7 +206,7 @@ El repositorio aún no está publicado porque no hay credenciales de GitHub/host
 ## 10. Pruebas
 
 - `npm test`: parser, SRS y utilidades (9 pruebas).
-- `npm run test:api`: 109 verificaciones de API sobre una BD aislada; cubre autenticación, catálogo, importación, CRUD, invitaciones, flashcards estándar/expertas, quiz estándar/experto, reto diario, contrarreloj, supervivencia, juegos, estadísticas, comunidad y exportación.
+- `npm run test:api`: 112 verificaciones de API sobre una BD aislada; cubre autenticación, catálogo, importación, CRUD, invitaciones, flashcards estándar/expertas, quiz estándar/experto, reto diario, contrarreloj, supervivencia, juegos, estadísticas, comunidad y exportación.
 - Verificación visual en escritorio y móvil con capturas en `docs/capturas/`.
 
 ## 11. Limitaciones conocidas
@@ -214,5 +214,5 @@ El repositorio aún no está publicado porque no hay credenciales de GitHub/host
 - SQLite es un archivo único; no escala a múltiples instancias sin migración.
 - Los juegos registran el resultado reportado por el cliente; no son anti-trampa.
 - El catálogo proviene de un documento y un compendio entregados; no es una base clínica certificada.
-- Las claves `1007` y `0108` tienen conflicto documentado con el compendio y siguen sin migrar.
+- La clave `0108` sigue en conflicto documentado con el compendio y sin migrar; `1007` ya se corrigió a `1207` con nota de auditoría.
 - PWA offline completa requiere HTTPS.

@@ -116,13 +116,13 @@ Las preguntas de concentración solo usan registros con concentración válida. 
 
 El catálogo parte de `data/fuente/CLAVES DE COMERCIALIZADORA ASERCA.docx` (63 filas) y se contrastó con `COMPENDIO_MEDICAMENTOS_V23092026.xlsm`.
 
-- Se conservan las claves exactamente como texto, incluida `4308.01`.
+- Las claves se conservan como **texto**, incluida `4308.01`. Solo se reclasificó `1007 → 1207` con nota de auditoría; las demás se mantuvieron.
 - **63 registros** en total.
-- **56 registros verificados** contra el compendio.
+- **57 registros verificados** contra el compendio.
 - **58 registros** con concentración válida para preguntas.
 - **3 registros** sin concentración localizada (no se inventó): `1098`, `0022`, `2714`.
 - **2 registros** con concentración “No aplica” por ser líquidos volátiles: `0233`, `0234`.
-- **7 registros sin verificar**: los 3 pendientes, los 2 ácidos fólicos que no aparecen en el compendio y los 2 conflictos de clave.
+- **6 registros sin verificar**: los 3 pendientes, los 2 ácidos fólicos que no aparecen en el compendio y el conflicto de clave `0108`.
 
 ### Correcciones aplicadas
 
@@ -133,17 +133,18 @@ El catálogo parte de `data/fuente/CLAVES DE COMERCIALIZADORA ASERCA.docx` (63 f
 | `5720` | Ampolleta 500 ml → frasco 50 ml |
 | `5721` | Ampolleta → frasco de 100 ml |
 | `0429` | Cantidad completada: 200 dosis |
+| `1007` → `1207` | Clave de hioscina 20 mg/1 ml corregida a la clave oficial 1207 |
 | `1759`, `1760` | Nombre corregido a METOTREXATO |
 | `2188` | Nombre corregido a IPRATROPIO |
 
-### Conflictos de clave (requieren decisión humana)
+### Clave corregida y conflicto pendiente
 
-| Clave del documento | Producto | Observación |
-|---|---|---|
-| `1007` | HIOSCINA 20 mg/1 ml | El compendio oficial ubica hioscina en `1207`; `1007` corresponde a levotiroxina. Se conservó la clave del documento y se marcó la nota. |
-| `0108` | ÓXIDO DE ZINC 25 g/100 g | El compendio oficial ubica óxido de zinc en `0804`; `0108` corresponde a metamizol. Se conservó la clave del documento y se marcó la nota. |
+| Clave original | Clave actual | Producto | Observación |
+|---|---|---|---|
+| `1007` | `1207` | HIOSCINA 20 mg/1 ml | Corregida según el compendio; el cambio quedó registrado con la clave original. |
+| `0108` | `0108` (sin cambiar) | ÓXIDO DE ZINC 25 g/100 g | El compendio oficial ubica óxido de zinc en `0804`; `0108` corresponde a metamizol. Se conservó y se marcó con advertencia. |
 
-No se cambió ninguna clave de forma silenciosa. Los detalles completos están en [docs/DATOS.md](docs/DATOS.md).
+No se cambió ninguna clave de forma silenciosa. La reclasificación `1007 → 1207` es explícita y auditable; el detalle completo está en [docs/DATOS.md](docs/DATOS.md).
 
 ### Enriquecimiento reproducible
 
@@ -187,7 +188,7 @@ npm test           # pruebas unitarias
 npm run test:api   # integración contra una BD aislada
 ```
 
-Resultado actual: **9 pruebas unitarias** y **109 verificaciones de API** correctas.
+Resultado actual: **9 pruebas unitarias** y **112 verificaciones de API** correctas.
 
 ---
 

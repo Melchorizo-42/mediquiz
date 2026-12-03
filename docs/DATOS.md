@@ -9,14 +9,15 @@ Fuente de contraste: `COMPENDIO_MEDICAMENTOS_V23092026.xlsm`, hoja `Claves Total
 | Métrica | Valor |
 |---|---:|
 | Registros del documento | 63 |
-| Claves conservadas sin cambios | 63 |
-| Registros verificados contra el compendio | 56 |
+| Claves finales | 63 (una reclasificada: 1007 → 1207) |
+| Registros verificados contra el compendio | 57 |
+| Registros sin verificar | 6 |
 | Registros con concentración válida para preguntas | 58 |
 | Registros con concentración “No aplica” | 2 |
 | Registros sin concentración localizada | 3 |
 | Registros con nota de revisión | 15 |
 
-La app **no inventa** concentraciones ni presentaciones. Los registros sin dato quedan marcados y no se usan para preguntas de concentración. Las claves del documento se conservaron exactamente, incluidas las dos que no coinciden con la clave oficial del compendio.
+La app **no inventa** concentraciones ni presentaciones. Los registros sin dato quedan marcados y no se usan para preguntas de concentración. La única clave reclasificada es `1007 → 1207` (hioscina), con nota de auditoría; el resto se conservó como texto.
 
 ## Cómo se cruzó
 
@@ -37,21 +38,23 @@ El script reproducible es `scripts/enrich_catalog.py`; genera `data/catalogo-ver
 | `5720` | Ampolleta 500 ml | Frasco 50 ml | El compendio indica 500 mg/50 ml en frasco. |
 | `5721` | Ampolleta 100 ml | Frasco 100 ml | El compendio indica frasco de 100 ml. |
 | `0429` | Sin cantidad | 200 dosis | El compendio indica inhalador con 200 dosis de 100 µg. |
+| `1007` | HIOSCINA amp 1 ml | Clave `1207` | Reclasificación explícita a la clave oficial; se conserva la clave original en la nota. |
 | `1759`, `1760` | METROTEXATO | METOTREXATO | Corrección ortográfica del nombre oficial. |
 | `2188` | IPATROPIO | IPRATROPIO | Corrección ortográfica del nombre oficial. |
 
 Además se completaron (o se clasificaron como “No aplica”) las concentraciones que faltaban en 28 registros: por ejemplo dexametasona 8 mg, metoclopramida 4 mg/ml, ibuprofeno 20 mg/ml, cloruro de sodio 0.9%, Hartmann, electrolitos orales y soluciones glucosadas. El detalle campo por campo está en `data/catalogo-verificado.json`.
 
-## Conflictos de clave
+## Clave corregida
 
-Estos dos registros **no se cambiaron** porque la clave es un identificador de estudio y la instrucción original fue conservarla. Quedan sin verificar y con una nota visible en administración.
+`1007` (HIOSCINA 20 mg/1 ml) se reclasificó a **`1207`**, que es la clave oficial del compendio. El documento original queda registrado en `notaDatos` y en la clave anterior de la nota. La app ya usa `1207` en el catálogo, las preguntas y los juegos.
 
-| Clave del documento | Producto del documento | Clave oficial según compendio | Observación |
+## Conflicto pendiente
+
+`0108` (ÓXIDO DE ZINC 25 g/100 g) **no se cambió**. El compendio oficial lo ubica en `0804`; `0108` corresponde a metamizol. Queda sin verificar, con una nota visible en administración y una advertencia genérica en la ficha pública.
+
+| Clave del documento | Producto | Clave oficial según compendio | Observación |
 |---|---|---|---|
-| `1007` | HIOSCINA 20 mg/1 ml | `1207` | `1007` corresponde a levotiroxina en el compendio. |
 | `0108` | ÓXIDO DE ZINC 25 g/100 g | `0804` | `0108` corresponde a metamizol en el compendio. |
-
-Si se decide migrar a las claves oficiales, hay que hacerlo con un cambio explícito y avisar a los usuarios; no debe ser silencioso.
 
 ## Registros sin concentración
 
@@ -83,5 +86,5 @@ No se deben completar con valores genéricos: la concentración depende de la ma
 
 - El compendio es un archivo entregado por el usuario; no se consultó una API oficial en vivo.
 - La coincidencia por nombre puede fallar con medicamentos homónimos; por eso las correcciones se revisaron una a una.
-- Las claves `1007` y `0108` siguen siendo un riesgo de estudio hasta que se decida migrarlas.
+- La clave `0108` sigue siendo un riesgo de estudio hasta que se decida migrarla a `0804`.
 - Este catálogo es material de estudio, no una base clínica certificada.
