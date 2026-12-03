@@ -114,20 +114,22 @@ const BASE_SELECT = `
     LEFT JOIN card_states cs ON cs.medication_id = m.id AND cs.user_id = ?
 `;
 
-export function getAllMedications(userId: string): MedicationDTO[] {
-  return all<CatalogRow>(BASE_SELECT + " ORDER BY m.nombre COLLATE NOCASE, m.clave", userId, userId).map(toMedicationDTO);
+export async function getAllMedications(userId: string): Promise<MedicationDTO[]> {
+  return (
+    await all<CatalogRow>(BASE_SELECT + " ORDER BY LOWER(m.nombre), m.clave", userId, userId)
+  ).map(toMedicationDTO);
 }
 
-export function getMedication(userId: string, id: number): MedicationDTO | undefined {
-  const row = one<CatalogRow>(BASE_SELECT + " WHERE m.id = ?", userId, userId, id);
+export async function getMedication(userId: string, id: number): Promise<MedicationDTO | undefined> {
+  const row = await one<CatalogRow>(BASE_SELECT + " WHERE m.id = ?", userId, userId, id);
   return row ? toMedicationDTO(row) : undefined;
 }
 
-export function getRawMedication(id: number): MedicationRow | undefined {
+export async function getRawMedication(id: number): Promise<MedicationRow | undefined> {
   return one<MedicationRow>("SELECT * FROM medications WHERE id = ?", id);
 }
 
-export function getMedicationByClave(clave: string): MedicationRow | undefined {
+export async function getMedicationByClave(clave: string): Promise<MedicationRow | undefined> {
   return one<MedicationRow>("SELECT * FROM medications WHERE clave = ?", clave);
 }
 
@@ -150,15 +152,15 @@ export interface CatalogQuery {
   pageSize?: number;
 }
 
-export function queryCatalog(userId: string, query: CatalogQuery): {
+export async function queryCatalog(userId: string, query: CatalogQuery): Promise<{
   items: MedicationDTO[];
   total: number;
   page: number;
   pageSize: number;
   pages: number;
   counts: Record<string, number>;
-} {
-  const allMeds = getAllMedications(userId);
+}> {
+  const allMeds = await getAllMedications(userId);
   const counts = {
     todos: allMeds.length,
     dominado: allMeds.filter((m) => m.progress.status === "dominado").length,
@@ -202,8 +204,8 @@ export function parsePresentationFields(raw: string): ReturnType<typeof splitPre
   return splitPresentation(raw);
 }
 
-export function uniqueNameMedications(userId: string): MedicationDTO[] {
-  const allMeds = getAllMedications(userId);
+export async function uniqueNameMedications(userId: string): Promise<MedicationDTO[]> {
+  const allMeds = await getAllMedications(userId);
   const nameCounts = new Map<string, number>();
   for (const med of allMeds) nameCounts.set(med.nombre, (nameCounts.get(med.nombre) ?? 0) + 1);
   return allMeds.filter((m) => nameCounts.get(m.nombre) === 1);

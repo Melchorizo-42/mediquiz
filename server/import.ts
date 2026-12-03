@@ -377,9 +377,9 @@ async function recordsFromSheet(buffer: Buffer): Promise<SheetResult> {
   return { records: best.records, sheet: best.sheet, warning };
 }
 
-function rowsFromRecords(records: RawRecord[], userId: string): ImportRow[] {
+async function rowsFromRecords(records: RawRecord[], userId: string): Promise<ImportRow[]> {
   const existingByName = new Map<string, MedicationDTO>();
-  for (const med of getAllMedications(userId)) existingByName.set(med.clave, med);
+  for (const med of await getAllMedications(userId)) existingByName.set(med.clave, med);
   const counts = new Map<string, number>();
   for (const record of records) counts.set(record.clave, (counts.get(record.clave) ?? 0) + 1);
 
@@ -480,7 +480,7 @@ export async function parseImportFile(buffer: Buffer, filename: string, userId: 
   if (!records.length) {
     warnings.push("No se detectaron claves de 4 dígitos con el formato esperado. Revisa el texto de vista previa y edita manualmente si hace falta.");
   }
-  const rows = rowsFromRecords(records, userId);
+  const rows = await rowsFromRecords(records, userId);
   const stats = computeStats(rows);
   if (rows.some((r) => /^\d{1,3}$/.test(r.clave))) {
     warnings.push("Hay claves de menos de 4 dígitos. Si el archivo venía de Excel, revisa si se perdieron ceros iniciales antes de confirmar.");
@@ -520,12 +520,12 @@ export interface CommitResult {
   total: number;
 }
 
-export function commitImport(
+export async function commitImport(
   userId: string,
   filename: string,
   rows: CommitRowInput[],
   updateExisting: boolean,
-): CommitResult {
+): Promise<CommitResult> {
   if (!rows.length) throw new ApiError(400, "No hay filas para importar.", "EMPTY_IMPORT");
   const prepared = rows.map((row, index) => {
     const clave = normalizeKey(row.clave ?? "");
@@ -563,15 +563,15 @@ export function commitImport(
   let created = 0;
   let updated = 0;
   let skipped = 0;
-  transaction(() => {
+  await transaction(async () => {
     for (const row of prepared) {
-      const current = one<{ id: number }>("SELECT id FROM medications WHERE clave = ?", row.clave);
+      const current = await one<{ id: number }>("SELECT id FROM medications WHERE clave = ?", row.clave);
       if (current) {
         if (!updateExisting) {
           skipped++;
           continue;
         }
-        run(
+        await run(
           `UPDATE medications SET nombre = ?, concentracion = ?, presentacion = ?, cantidad = ?,
              presentacion_original = ?, fuente = ?, fuente_url = '', verificado = 0, nota_datos = '', updated_at = ?
            WHERE clave = ?`,
@@ -586,7 +586,7 @@ export function commitImport(
         );
         updated++;
       } else {
-        run(
+        await run(
           `INSERT INTO medications
              (clave, nombre, concentracion, presentacion, cantidad, presentacion_original, fuente, fuente_url, verificado, created_at, updated_at)
            VALUES (?, ?, ?, ?, ?, ?, ?, '', 0, ?, ?)`,
@@ -603,7 +603,7 @@ export function commitImport(
         created++;
       }
     }
-    run(
+    await run(
       "INSERT INTO imports (user_id, filename, kind, total, created, updated, skipped, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
       userId,
       filename.slice(0, 200),
@@ -618,10 +618,10 @@ export function commitImport(
   return { created, updated, skipped, total: prepared.length };
 }
 
-export function countIncompleteMedications(): number {
+export async function countIncompleteMedications(): Promise<number> {
   return (
-    one<{ n: number }>(
+    (await one<{ n: number }>(
       "SELECT COUNT(*) AS n FROM medications WHERE concentracion = '' OR presentacion = '' OR cantidad = ''",
-    )?.n ?? 0
+    ))?.n ?? 0
   );
 }

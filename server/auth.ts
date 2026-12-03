@@ -74,11 +74,11 @@ export function sha256(value: string): string {
   return createHash("sha256").update(value).digest("hex");
 }
 
-export function createSession(userId: string): string {
+export async function createSession(userId: string): Promise<string> {
   const token = newSessionToken();
   const now = new Date();
   const expires = new Date(now.getTime() + config.sessionDays * 86_400_000);
-  run(
+  await run(
     "INSERT INTO sessions (id, user_id, token_hash, created_at, expires_at) VALUES (?, ?, ?, ?, ?)",
     randomUUID(),
     userId,
@@ -86,12 +86,12 @@ export function createSession(userId: string): string {
     now.toISOString(),
     expires.toISOString(),
   );
-  run("DELETE FROM sessions WHERE expires_at < ?", now.toISOString());
+  await run("DELETE FROM sessions WHERE expires_at < ?", now.toISOString());
   return token;
 }
 
-export function revokeSession(sessionId: string): void {
-  run("DELETE FROM sessions WHERE id = ?", sessionId);
+export async function revokeSession(sessionId: string): Promise<void> {
+  await run("DELETE FROM sessions WHERE id = ?", sessionId);
 }
 
 function readCookie(header: string | undefined, name: string): string | undefined {
@@ -109,23 +109,25 @@ interface SessionRow extends UserRow {
 }
 
 export function attachUser(req: Request, _res: Response, next: NextFunction): void {
-  const token = readCookie(req.headers.cookie, SESSION_COOKIE);
-  if (!token) {
+  void (async () => {
+    const token = readCookie(req.headers.cookie, SESSION_COOKIE);
+    if (!token) {
+      next();
+      return;
+    }
+    const row = await one<SessionRow>(
+      `SELECT u.*, s.id AS session_id, s.expires_at
+         FROM sessions s JOIN users u ON u.id = s.user_id
+        WHERE s.token_hash = ?`,
+      sha256(token),
+    );
+    if (!row || new Date(row.expires_at).getTime() < Date.now()) {
+      next();
+      return;
+    }
+    req.user = { ...toPublicUser(row), sessionId: row.session_id };
     next();
-    return;
-  }
-  const row = one<SessionRow>(
-    `SELECT u.*, s.id AS session_id, s.expires_at
-       FROM sessions s JOIN users u ON u.id = s.user_id
-      WHERE s.token_hash = ?`,
-    sha256(token),
-  );
-  if (!row || new Date(row.expires_at).getTime() < Date.now()) {
-    next();
-    return;
-  }
-  req.user = { ...toPublicUser(row), sessionId: row.session_id };
-  next();
+  })().catch(next);
 }
 
 export function requireAuth(req: Request, res: Response, next: NextFunction): void {
@@ -156,28 +158,28 @@ export function endSession(res: Response): void {
   clearSessionCookie(res);
 }
 
-export function addXp(userId: string, xp: number): void {
+export async function addXp(userId: string, xp: number): Promise<void> {
   if (xp <= 0) return;
-  run("UPDATE users SET xp = xp + ? WHERE id = ?", xp, userId);
+  await run("UPDATE users SET xp = xp + ? WHERE id = ?", xp, userId);
 }
 
-export function findUserByEmail(email: string): UserRow | undefined {
+export async function findUserByEmail(email: string): Promise<UserRow | undefined> {
   return one<UserRow>("SELECT * FROM users WHERE email = ?", email.toLowerCase());
 }
 
-export function findUserById(id: string): UserRow | undefined {
+export async function findUserById(id: string): Promise<UserRow | undefined> {
   return one<UserRow>("SELECT * FROM users WHERE id = ?", id);
 }
 
-export function createUser(input: {
+export async function createUser(input: {
   email: string;
   name: string;
   passwordHash: string;
   role?: "admin" | "user";
-}): UserRow {
+}): Promise<UserRow> {
   const id = randomUUID();
   const createdAt = nowIso();
-  run(
+  await run(
     "INSERT INTO users (id, email, name, password_hash, role, xp, created_at) VALUES (?, ?, ?, ?, ?, 0, ?)",
     id,
     input.email.toLowerCase(),
@@ -186,5 +188,5 @@ export function createUser(input: {
     input.role ?? "user",
     createdAt,
   );
-  return findUserById(id)!;
+  return (await findUserById(id))!;
 }

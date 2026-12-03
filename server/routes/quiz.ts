@@ -21,7 +21,7 @@ quizRouter.post(
   "/start",
   asyncRoute(async (req, res) => {
     const { mode, expert } = parseBody(startSchema, req);
-    const result = startQuiz(req.user!.id, mode as QuizMode, expert);
+    const result = await startQuiz(req.user!.id, mode as QuizMode, expert);
     res.json(result);
   }),
 );
@@ -30,7 +30,7 @@ quizRouter.post(
   "/answer",
   asyncRoute(async (req, res) => {
     const body = parseBody(answerSchema, req);
-    const result = answerQuiz(req.user!.id, body.sessionId, body.idx, body.selected, body.responseMs);
+    const result = await answerQuiz(req.user!.id, body.sessionId, body.idx, body.selected, body.responseMs);
     res.json(result);
   }),
 );
@@ -39,13 +39,13 @@ quizRouter.post(
   "/finish",
   asyncRoute(async (req, res) => {
     const body = parseBody(finishSchema, req);
-    res.json({ result: finishQuiz(req.user!.id, body.sessionId) });
+    res.json({ result: await finishQuiz(req.user!.id, body.sessionId) });
   }),
 );
 
-quizRouter.get("/daily-status", (req, res) => {
-  res.json(getDailyStatus(req.user!.id));
-});
+quizRouter.get("/daily-status", asyncRoute(async (req, res) => {
+  res.json(await getDailyStatus(req.user!.id));
+}));
 
 quizRouter.get("/:id", (req, res) => {
   void req;

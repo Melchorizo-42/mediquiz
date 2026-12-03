@@ -57,13 +57,13 @@ export interface StatsResponse {
   weeklyChallenge: { target: number; progress: number; weekStart: string };
 }
 
-export function getRank(userId: string, range: "week" | "all"): number {
+export async function getRank(userId: string, range: "week" | "all"): Promise<number> {
   if (range === "all") {
-    const mine = one<{ xp: number }>("SELECT xp FROM users WHERE id = ?", userId)?.xp ?? 0;
-    return (one<{ n: number }>("SELECT COUNT(*) + 1 AS n FROM users WHERE xp > ?", mine)?.n ?? 1);
+    const mine = (await one<{ xp: number }>("SELECT xp FROM users WHERE id = ?", userId))?.xp ?? 0;
+    return (await one<{ n: number }>("SELECT COUNT(*) + 1 AS n FROM users WHERE xp > ?", mine))?.n ?? 1;
   }
   const start = startOfWeek(mexicoDay());
-  const row = one<{ rank: number }>(
+  const row = await one<{ rank: number }>(
     `WITH scores AS (
        SELECT u.id, COALESCE(SUM(a.xp), 0) AS xp
          FROM users u
@@ -77,14 +77,14 @@ export function getRank(userId: string, range: "week" | "all"): number {
   return row?.rank ?? 1;
 }
 
-export function buildStats(userId: string): StatsResponse {
-  const row = findUserById(userId);
+export async function buildStats(userId: string): Promise<StatsResponse> {
+  const row = await findUserById(userId);
   if (!row) throw new Error("Usuario no encontrado");
   const user = toPublicUser(row);
-  const m = getMetrics(userId);
+  const m = await getMetrics(userId);
   const today = mexicoDay();
   const days = lastNDays(7, today);
-  const activity = all<{ day: string; reviews: number; correct: number; total: number; xp: number; seconds: number }>(
+  const activity = await all<{ day: string; reviews: number; correct: number; total: number; xp: number; seconds: number }>(
     `SELECT day, reviews, correct, total, xp, seconds FROM daily_activity
       WHERE user_id = ? AND day >= ? ORDER BY day`,
     userId,
@@ -102,17 +102,17 @@ export function buildStats(userId: string): StatsResponse {
       seconds: a?.seconds ?? 0,
     };
   });
-  const due = one<{ n: number }>(
+  const due = (await one<{ n: number }>(
     "SELECT COUNT(*) AS n FROM card_states WHERE user_id = ? AND due_at <= ?",
     userId,
     new Date().toISOString(),
-  )?.n ?? 0;
-  const reviewedToday = one<{ reviews: number }>(
+  ))?.n ?? 0;
+  const reviewedToday = (await one<{ reviews: number }>(
     "SELECT reviews FROM daily_activity WHERE user_id = ? AND day = ?",
     userId,
     today,
-  )?.reviews ?? 0;
-  const errors = all<ErrorRow>(
+  ))?.reviews ?? 0;
+  const errors = await all<ErrorRow>(
     `SELECT m.id AS medicationId, m.clave, m.nombre, m.concentracion, m.presentacion, m.cantidad,
             COUNT(*) AS errors, MAX(a.created_at) AS lastError
        FROM attempts a JOIN medications m ON m.id = a.medication_id
@@ -124,7 +124,9 @@ export function buildStats(userId: string): StatsResponse {
   );
   const weekStart = startOfWeek(today);
   const weeklyChallengeProgress =
-    one<{ n: number }>("SELECT COUNT(*) AS n FROM daily_results WHERE user_id = ? AND day >= ?", userId, weekStart)?.n ?? 0;
+    (await one<{ n: number }>("SELECT COUNT(*) AS n FROM daily_results WHERE user_id = ? AND day >= ?", userId, weekStart))?.n ?? 0;
+  const badges = await getBadges(userId);
+  const ranks = { week: await getRank(userId, "week"), all: await getRank(userId, "all") };
 
   return {
     user,
@@ -153,8 +155,8 @@ export function buildStats(userId: string): StatsResponse {
     },
     weekly,
     errors,
-    badges: getBadges(userId),
-    ranks: { week: getRank(userId, "week"), all: getRank(userId, "all") },
+    badges,
+    ranks,
     weeklyChallenge: { target: 5, progress: weeklyChallengeProgress, weekStart },
   };
 }

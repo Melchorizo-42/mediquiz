@@ -13,12 +13,12 @@ import { communityRouter } from "./routes/community.js";
 import { gamesRouter } from "./routes/games.js";
 import { adminRouter } from "./routes/admin.js";
 
-initDb();
-if ((one<{ n: number }>("SELECT COUNT(*) AS n FROM medications")?.n ?? 0) === 0) {
-  const seeded = seedCatalog();
+await initDb();
+if (((await one<{ n: number }>("SELECT COUNT(*) AS n FROM medications"))?.n ?? 0) === 0) {
+  const seeded = await seedCatalog();
   console.log(`[mediquiz] catálogo inicial sembrado: ${seeded.total} claves.`);
 }
-if ((one<{ n: number }>("SELECT COUNT(*) AS n FROM users")?.n ?? 0) === 0) {
+if (((await one<{ n: number }>("SELECT COUNT(*) AS n FROM users"))?.n ?? 0) === 0) {
   console.warn("[mediquiz] No hay usuarios. Ejecuta `npm run setup` para crear el administrador.");
 }
 
@@ -58,10 +58,10 @@ app.use((req, res, next) => {
 app.use(express.json({ limit: "4mb" }));
 app.use(express.urlencoded({ extended: false, limit: "1mb" }));
 
-app.get("/api/health", (_req, res) => {
+app.get("/api/health", async (_req, res) => {
   try {
-    const medications = one<{ n: number }>("SELECT COUNT(*) AS n FROM medications")?.n ?? 0;
-    res.json({ ok: true, app: "MEDIQUIZ", medications, time: new Date().toISOString() });
+    const medications = (await one<{ n: number }>("SELECT COUNT(*) AS n FROM medications"))?.n ?? 0;
+    res.json({ ok: true, app: "MEDIQUIZ", medications, database: config.databaseUrl ? "postgres" : "pglite", time: new Date().toISOString() });
   } catch {
     res.status(503).json({ ok: false, app: "MEDIQUIZ", error: "DB_UNAVAILABLE", time: new Date().toISOString() });
   }
@@ -105,7 +105,7 @@ if (existsSync(resolve(distPath, "index.html"))) {
 const server = app.listen(config.port, config.host, () => {
   const host = config.host === "0.0.0.0" ? "localhost" : config.host;
   console.log(`[mediquiz] escuchando en http://${host}:${config.port}`);
-  console.log(`[mediquiz] base de datos: ${config.dbPath}`);
+  console.log(`[mediquiz] base de datos: ${config.databaseUrl ? "PostgreSQL (DATABASE_URL)" : `PGlite local (${config.pglitePath})`}`);
 });
 
 server.on("error", (error: NodeJS.ErrnoException) => {
@@ -119,8 +119,7 @@ server.on("error", (error: NodeJS.ErrnoException) => {
 
 function shutdown(): void {
   server.close(() => {
-    closeDb();
-    process.exit(0);
+    void closeDb().finally(() => process.exit(0));
   });
 }
 

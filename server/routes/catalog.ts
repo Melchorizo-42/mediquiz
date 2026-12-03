@@ -22,7 +22,7 @@ catalogRouter.get(
   asyncRoute(async (req, res) => {
     const parsed = querySchema.safeParse(req.query);
     if (!parsed.success) throw new ApiError(400, "Parámetros de búsqueda no válidos.", "INVALID_QUERY");
-    const result = queryCatalog(req.user!.id, {
+    const result = await queryCatalog(req.user!.id, {
       q: parsed.data.q,
       filter: parsed.data.filter as CatalogFilter,
       sort: parsed.data.sort as CatalogSort,
@@ -38,7 +38,7 @@ catalogRouter.get(
   asyncRoute(async (req, res) => {
     const id = Number(req.params.id);
     if (!Number.isInteger(id)) throw new ApiError(400, "Identificador no válido.", "INVALID_ID");
-    const med = getMedication(req.user!.id, id);
+    const med = await getMedication(req.user!.id, id);
     if (!med) throw new ApiError(404, "Medicamento no encontrado.", "NOT_FOUND");
     res.json({ medication: med });
   }),
@@ -55,7 +55,7 @@ catalogRouter.get(
   asyncRoute(async (req, res) => {
     const parsed = deckSchema.safeParse(req.query);
     if (!parsed.success) throw new ApiError(400, "Configuración de repaso no válida.", "INVALID_QUERY");
-    const deck = buildDeck(req.user!.id, {
+    const deck = await buildDeck(req.user!.id, {
       mode: parsed.data.mode,
       source: parsed.data.source as DeckSource,
       limit: parsed.data.limit,
@@ -74,7 +74,7 @@ catalogRouter.post(
   "/study/review",
   asyncRoute(async (req, res) => {
     const body = parseBody(reviewSchema, req);
-    const result = reviewCard(req.user!.id, body.medicationId, body.grade as Grade, body.mode as CardMode);
+    const result = await reviewCard(req.user!.id, body.medicationId, body.grade as Grade, body.mode as CardMode);
     res.json(result);
   }),
 );
@@ -85,7 +85,7 @@ catalogRouter.post(
   "/activity/time",
   asyncRoute(async (req, res) => {
     const body = parseBody(timeSchema, req);
-    recordActivity(req.user!.id, { seconds: body.seconds });
+    await recordActivity(req.user!.id, { seconds: body.seconds });
     res.json({ ok: true });
   }),
 );
@@ -93,6 +93,6 @@ catalogRouter.post(
 catalogRouter.get(
   "/stats",
   asyncRoute(async (req, res) => {
-    res.json(buildStats(req.user!.id));
+    res.json(await buildStats(req.user!.id));
   }),
 );

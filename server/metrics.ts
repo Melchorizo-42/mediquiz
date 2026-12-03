@@ -38,10 +38,12 @@ interface StateAgg {
   mastered: number;
 }
 
-export function getActivityDays(userId: string): string[] {
-  return all<{ day: string }>(
-    "SELECT day FROM daily_activity WHERE user_id = ? AND (reviews > 0 OR seconds > 0) ORDER BY day",
-    userId,
+export async function getActivityDays(userId: string): Promise<string[]> {
+  return (
+    await all<{ day: string }>(
+      "SELECT day FROM daily_activity WHERE user_id = ? AND (reviews > 0 OR seconds > 0) ORDER BY day",
+      userId,
+    )
   ).map((r) => r.day);
 }
 
@@ -66,45 +68,45 @@ export function computeStreaks(days: string[]): { current: number; longest: numb
   return { current, longest };
 }
 
-export function getMetrics(userId: string): Metrics {
-  const totalMeds = one<CountRow>("SELECT COUNT(*) AS n FROM medications")?.n ?? 0;
+export async function getMetrics(userId: string): Promise<Metrics> {
+  const totalMeds = (await one<CountRow>("SELECT COUNT(*) AS n FROM medications"))?.n ?? 0;
   const states =
-    one<StateAgg>(
+    (await one<StateAgg>(
       `SELECT COUNT(*) AS started,
               COALESCE(SUM(CASE WHEN interval_days >= 7 AND reps >= 3 THEN 1 ELSE 0 END), 0) AS mastered
          FROM card_states WHERE user_id = ?`,
       userId,
-    ) ?? { started: 0, mastered: 0 };
+    )) ?? { started: 0, mastered: 0 };
   const attempts =
-    one<AttemptAgg>(
+    (await one<AttemptAgg>(
       `SELECT COUNT(*) AS total,
               COALESCE(SUM(correct), 0) AS correct,
               COUNT(DISTINCT medication_id) AS distinct_meds
          FROM attempts WHERE user_id = ?`,
       userId,
-    ) ?? { total: 0, correct: 0, distinct_meds: 0 };
-  const activity = one<{ seconds: number; reviews: number }>(
+    )) ?? { total: 0, correct: 0, distinct_meds: 0 };
+  const activity = (await one<{ seconds: number; reviews: number }>(
     "SELECT COALESCE(SUM(seconds), 0) AS seconds, COALESCE(SUM(reviews), 0) AS reviews FROM daily_activity WHERE user_id = ?",
     userId,
-  ) ?? { seconds: 0, reviews: 0 };
-  const days = getActivityDays(userId);
+  )) ?? { seconds: 0, reviews: 0 };
+  const days = await getActivityDays(userId);
   const streaks = computeStreaks(days);
-  const dailyResults = one<CountRow>("SELECT COUNT(*) AS n FROM daily_results WHERE user_id = ?", userId)?.n ?? 0;
+  const dailyResults = (await one<CountRow>("SELECT COUNT(*) AS n FROM daily_results WHERE user_id = ?", userId))?.n ?? 0;
   const bestTimeAttack =
-    one<{ best: number | null }>(
+    (await one<{ best: number | null }>(
       "SELECT MAX(score) AS best FROM quiz_sessions WHERE user_id = ? AND mode = 'timeattack' AND completed_at IS NOT NULL",
       userId,
-    )?.best ?? 0;
+    ))?.best ?? 0;
   const perfectQuiz = Boolean(
-    one<CountRow>(
+    await one<CountRow>(
       "SELECT 1 AS n FROM quiz_sessions WHERE user_id = ? AND mode = 'quiz' AND completed_at IS NOT NULL AND total >= 10 AND score = total LIMIT 1",
       userId,
     ),
   );
   const weekStart = startOfWeek(mexicoDay());
   const xpWeek =
-    one<CountRow>("SELECT COALESCE(SUM(xp), 0) AS n FROM daily_activity WHERE user_id = ? AND day >= ?", userId, weekStart)?.n ?? 0;
-  const xpTotal = one<{ xp: number }>("SELECT xp FROM users WHERE id = ?", userId)?.xp ?? 0;
+    (await one<CountRow>("SELECT COALESCE(SUM(xp), 0) AS n FROM daily_activity WHERE user_id = ? AND day >= ?", userId, weekStart))?.n ?? 0;
+  const xpTotal = (await one<{ xp: number }>("SELECT xp FROM users WHERE id = ?", userId))?.xp ?? 0;
 
   return {
     totalMeds,

@@ -37,6 +37,8 @@ export const config = {
   port: int(process.env.PORT, 8787),
   host: process.env.HOST || "127.0.0.1",
   appUrl,
+  databaseUrl: process.env.DATABASE_URL || "",
+  pglitePath: resolve(process.cwd(), process.env.PGLITE_PATH || "data/pglite"),
   dbPath: resolve(process.cwd(), process.env.DB_PATH || "data/mediquiz.db"),
   sessionDays: int(process.env.SESSION_DAYS, 30),
   cookieSecure:

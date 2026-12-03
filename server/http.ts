@@ -102,8 +102,16 @@ export function errorHandler(error: unknown, _req: Request, res: Response, _next
     res.status(400).json({ error: "El contenido enviado no es válido o es demasiado grande.", code: "BODY_ERROR" });
     return;
   }
-  if (err.code === "SQLITE_CONSTRAINT_UNIQUE" || (err.code === "ERR_SQLITE_ERROR" && /UNIQUE constraint/i.test(err.message ?? ""))) {
+  if (
+    err.code === "23505" ||
+    err.code === "SQLITE_CONSTRAINT_UNIQUE" ||
+    (err.code === "ERR_SQLITE_ERROR" && /UNIQUE constraint/i.test(err.message ?? ""))
+  ) {
     res.status(409).json({ error: "El registro ya existe o entra en conflicto con otro.", code: "CONFLICT" });
+    return;
+  }
+  if (err.code === "23503") {
+    res.status(409).json({ error: "El registro está relacionado con otros datos y no se puede completar la operación.", code: "CONFLICT" });
     return;
   }
   console.error("[mediquiz] error no controlado:", error);

@@ -130,8 +130,8 @@ export interface EarnedBadge extends Omit<BadgeDefinition, "test"> {
   earnedAt: string | null;
 }
 
-export function getBadges(userId: string): EarnedBadge[] {
-  const rows = all<{ badge_id: string; earned_at: string }>(
+export async function getBadges(userId: string): Promise<EarnedBadge[]> {
+  const rows = await all<{ badge_id: string; earned_at: string }>(
     "SELECT badge_id, earned_at FROM user_badges WHERE user_id = ?",
     userId,
   );
@@ -139,17 +139,17 @@ export function getBadges(userId: string): EarnedBadge[] {
   return BADGES.map(({ test: _test, ...badge }) => ({ ...badge, earnedAt: map.get(badge.id) ?? null }));
 }
 
-export function evaluateBadges(userId: string, metrics?: Metrics): EarnedBadge[] {
-  const m = metrics ?? getMetrics(userId);
+export async function evaluateBadges(userId: string, metrics?: Metrics): Promise<EarnedBadge[]> {
+  const m = metrics ?? (await getMetrics(userId));
   const earned = new Set(
-    all<{ badge_id: string }>("SELECT badge_id FROM user_badges WHERE user_id = ?", userId).map((r) => r.badge_id),
+    (await all<{ badge_id: string }>("SELECT badge_id FROM user_badges WHERE user_id = ?", userId)).map((r) => r.badge_id),
   );
   const awarded: EarnedBadge[] = [];
   const at = nowIso();
   for (const badge of BADGES) {
     if (earned.has(badge.id) || !badge.test(m)) continue;
-    const result = run(
-      "INSERT OR IGNORE INTO user_badges (user_id, badge_id, earned_at) VALUES (?, ?, ?)",
+    const result = await run(
+      "INSERT INTO user_badges (user_id, badge_id, earned_at) VALUES (?, ?, ?) ON CONFLICT DO NOTHING",
       userId,
       badge.id,
       at,

@@ -17,7 +17,7 @@ gamesRouter.post(
   asyncRoute(async (req, res) => {
     const body = parseBody(attemptSchema, req);
     assertGame(body.game);
-    const result = recordGameAttempt(req.user!.id, body.game as GameId, body.medicationId, body.correct, body.responseMs);
+    const result = await recordGameAttempt(req.user!.id, body.game as GameId, body.medicationId, body.correct, body.responseMs);
     res.json(result);
   }),
 );
@@ -35,11 +35,11 @@ gamesRouter.post(
     const body = parseBody(completeSchema, req);
     assertGame(body.game);
     if (body.score > body.total) throw new ApiError(400, "El puntaje no puede superar el total.", "INVALID_SCORE");
-    const result = completeGame(req.user!.id, body.game as GameId, body.score, body.total, body.seconds);
+    const result = await completeGame(req.user!.id, body.game as GameId, body.score, body.total, body.seconds);
     res.json(result);
   }),
 );
 
-gamesRouter.get("/bests", (req, res) => {
-  res.json({ bests: gameBests(req.user!.id) });
-});
+gamesRouter.get("/bests", asyncRoute(async (req, res) => {
+  res.json({ bests: await gameBests(req.user!.id) });
+}));

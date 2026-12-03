@@ -1,18 +1,202 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import { mkdirSync } from "node:fs";
-import { dirname } from "node:path";
-import { DatabaseSync, type StatementSync } from "node:sqlite";
+import pg from "pg";
+import type { PGlite } from "@electric-sql/pglite";
 import { config } from "./config.js";
 
-mkdirSync(dirname(config.dbPath), { recursive: true });
+const { Pool, types } = pg;
+types.setTypeParser(20, (value: string) => Number(value));
 
-export const db = new DatabaseSync(config.dbPath);
+export interface QueryResult<T = Record<string, unknown>> {
+  rows: T[];
+  rowCount: number;
+}
 
-db.exec(`
-  PRAGMA journal_mode = WAL;
-  PRAGMA foreign_keys = ON;
-  PRAGMA busy_timeout = 5000;
-  PRAGMA synchronous = NORMAL;
-`);
+interface Executor {
+  query(sql: string, params?: unknown[]): Promise<QueryResult>;
+}
+
+const transactionContext = new AsyncLocalStorage<Executor>();
+const pgliteTransactionContext = new AsyncLocalStorage<boolean>();
+
+let pool: pg.Pool | null = null;
+let pglite: PGlite | null = null;
+let rootPromise: Promise<Executor> | null = null;
+let initPromise: Promise<void> | null = null;
+
+function pgExecutor(target: pg.Pool | pg.PoolClient): Executor {
+  return {
+    async query(sql: string, params: unknown[] = []): Promise<QueryResult> {
+      const result = await target.query(toPostgresPlaceholders(sql), params);
+      return { rows: result.rows as Record<string, unknown>[], rowCount: result.rowCount ?? result.rows.length };
+    },
+  };
+}
+
+function pgliteExecutor(target: PGlite, transaction = false): Executor {
+  return {
+    async query(sql: string, params: unknown[] = []): Promise<QueryResult> {
+      if (!transaction && !pgliteTransactionContext.getStore()) {
+        return pgliteQueue(async () => {
+          const result = await target.query(toPostgresPlaceholders(sql), params);
+          return { rows: result.rows as Record<string, unknown>[], rowCount: result.rowCount ?? result.affectedRows ?? result.rows.length };
+        });
+      }
+      const result = await target.query(toPostgresPlaceholders(sql), params);
+      return { rows: result.rows as Record<string, unknown>[], rowCount: result.rowCount ?? result.affectedRows ?? result.rows.length };
+    },
+  };
+}
+
+let pgliteTail: Promise<unknown> = Promise.resolve();
+function pgliteQueue<T>(fn: () => Promise<T>): Promise<T> {
+  const run = pgliteTail.then(fn, fn);
+  pgliteTail = run.then(
+    () => undefined,
+    () => undefined,
+  );
+  return run;
+}
+
+async function root(): Promise<Executor> {
+  if (rootPromise) return rootPromise;
+  rootPromise = (async () => {
+    if (config.databaseUrl) {
+      pool = new Pool({
+        connectionString: config.databaseUrl,
+        max: 10,
+        ssl: config.databaseUrl.includes("sslmode=disable") ? false : { rejectUnauthorized: false },
+      });
+      pool.on("error", (error) => console.error("[mediquiz] PostgreSQL pool error", error.message));
+      return pgExecutor(pool);
+    }
+    mkdirSync(config.pglitePath, { recursive: true });
+    const { PGlite } = await import("@electric-sql/pglite");
+    pglite = new PGlite(config.pglitePath);
+    await pglite.waitReady;
+    if (config.env === "production") {
+      console.warn("[mediquiz] DATABASE_URL no está configurada en producción. PGlite es efímero en un contenedor; configura Neon para conservar datos.");
+    } else {
+      console.log("[mediquiz] DATABASE_URL no definido: usando PostgreSQL embebido PGlite para desarrollo local.");
+    }
+    return pgliteExecutor(pglite);
+  })();
+  return rootPromise;
+}
+
+async function currentExecutor(): Promise<Executor> {
+  return transactionContext.getStore() ?? root();
+}
+
+export function toPostgresPlaceholders(sql: string): string {
+  let out = "";
+  let index = 0;
+  let single = false;
+  let double = false;
+  for (let i = 0; i < sql.length; i++) {
+    const char = sql[i];
+    if (char === "'" && !double) {
+      if (single && sql[i + 1] === "'") {
+        out += "''";
+        i++;
+        continue;
+      }
+      single = !single;
+      out += char;
+      continue;
+    }
+    if (char === '"' && !single) {
+      double = !double;
+      out += char;
+      continue;
+    }
+    if (char === "?" && !single && !double) {
+      index++;
+      out += `$${index}`;
+      continue;
+    }
+    out += char;
+  }
+  return out;
+}
+
+type Param = string | number | boolean | bigint | null | undefined;
+
+export async function initDb(): Promise<void> {
+  if (initPromise) return initPromise;
+  initPromise = (async () => {
+    const db = await root();
+    if (pglite) {
+      await pglite.exec(SCHEMA);
+      await pglite.exec("ALTER TABLE medications ADD COLUMN IF NOT EXISTS nota_datos TEXT NOT NULL DEFAULT ''");
+    } else {
+      await db.query(SCHEMA);
+      await db.query("ALTER TABLE medications ADD COLUMN IF NOT EXISTS nota_datos TEXT NOT NULL DEFAULT ''");
+    }
+  })();
+  return initPromise;
+}
+
+export async function all<T>(sql: string, ...params: Param[]): Promise<T[]> {
+  const db = await currentExecutor();
+  const result = await db.query(sql, params);
+  return result.rows as T[];
+}
+
+export async function one<T>(sql: string, ...params: Param[]): Promise<T | undefined> {
+  const db = await currentExecutor();
+  const result = await db.query(sql, params);
+  return result.rows[0] as T | undefined;
+}
+
+export async function run(
+  sql: string,
+  ...params: Param[]
+): Promise<{ changes: number; lastInsertRowid: number; rows: Record<string, unknown>[] }> {
+  const db = await currentExecutor();
+  const result = await db.query(sql, params);
+  return {
+    changes: result.rowCount,
+    lastInsertRowid: Number(result.rows[0]?.id ?? 0),
+    rows: result.rows,
+  };
+}
+
+export async function transaction<T>(fn: () => Promise<T>): Promise<T> {
+  const db = await root();
+  if (pglite) {
+    return pgliteQueue(() =>
+      pglite!.transaction(async (tx) => {
+        const executor = pgliteExecutor(tx as unknown as PGlite, true);
+        return pgliteTransactionContext.run(true, () => transactionContext.run(executor, fn));
+      }),
+    );
+  }
+  const client = await (pool as pg.Pool).connect();
+  try {
+    await client.query("BEGIN");
+    const result = await transactionContext.run(pgExecutor(client), fn);
+    await client.query("COMMIT");
+    return result;
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
+export async function closeDb(): Promise<void> {
+  if (pglite) {
+    await pglite.close();
+    pglite = null;
+  }
+  if (pool) {
+    await pool.end();
+    pool = null;
+  }
+  rootPromise = null;
+}
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS users (
@@ -46,7 +230,7 @@ CREATE TABLE IF NOT EXISTS invites (
 );
 
 CREATE TABLE IF NOT EXISTS medications (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  id SERIAL PRIMARY KEY,
   clave TEXT NOT NULL UNIQUE,
   nombre TEXT NOT NULL,
   concentracion TEXT NOT NULL DEFAULT '',
@@ -65,8 +249,8 @@ CREATE INDEX IF NOT EXISTS idx_medications_nombre ON medications(nombre);
 CREATE TABLE IF NOT EXISTS card_states (
   user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   medication_id INTEGER NOT NULL REFERENCES medications(id) ON DELETE CASCADE,
-  ease REAL NOT NULL DEFAULT 2.5,
-  interval_days REAL NOT NULL DEFAULT 0,
+  ease DOUBLE PRECISION NOT NULL DEFAULT 2.5,
+  interval_days DOUBLE PRECISION NOT NULL DEFAULT 0,
   reps INTEGER NOT NULL DEFAULT 0,
   lapses INTEGER NOT NULL DEFAULT 0,
   due_at TEXT NOT NULL,
@@ -78,7 +262,7 @@ CREATE TABLE IF NOT EXISTS card_states (
 CREATE INDEX IF NOT EXISTS idx_cards_due ON card_states(user_id, due_at);
 
 CREATE TABLE IF NOT EXISTS attempts (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  id BIGSERIAL PRIMARY KEY,
   user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   medication_id INTEGER NOT NULL REFERENCES medications(id) ON DELETE CASCADE,
   mode TEXT NOT NULL,
@@ -136,7 +320,7 @@ CREATE TABLE IF NOT EXISTS user_badges (
 );
 
 CREATE TABLE IF NOT EXISTS imports (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  id SERIAL PRIMARY KEY,
   user_id TEXT NOT NULL,
   filename TEXT NOT NULL,
   kind TEXT NOT NULL,
@@ -160,50 +344,3 @@ CREATE TABLE IF NOT EXISTS game_results (
 );
 CREATE INDEX IF NOT EXISTS idx_game_results_user ON game_results(user_id, game, completed_at);
 `;
-
-let initialized = false;
-
-export function initDb(): void {
-  if (initialized) return;
-  db.exec(SCHEMA);
-  const columns = all<{ name: string }>("PRAGMA table_info(medications)");
-  if (!columns.some((column) => column.name === "nota_datos")) {
-    db.exec("ALTER TABLE medications ADD COLUMN nota_datos TEXT NOT NULL DEFAULT ''");
-  }
-  initialized = true;
-}
-
-type Param = string | number | bigint | null | Uint8Array;
-
-export function all<T>(sql: string, ...params: Param[]): T[] {
-  return db.prepare(sql).all(...params) as unknown as T[];
-}
-
-export function one<T>(sql: string, ...params: Param[]): T | undefined {
-  return db.prepare(sql).get(...params) as unknown as T | undefined;
-}
-
-export function run(sql: string, ...params: Param[]): { changes: number; lastInsertRowid: number } {
-  const result = db.prepare(sql).run(...params);
-  return { changes: Number(result.changes), lastInsertRowid: Number(result.lastInsertRowid) };
-}
-
-export function statement(sql: string): StatementSync {
-  return db.prepare(sql);
-}
-
-export function transaction<T>(fn: () => T): T {
-  db.exec("BEGIN IMMEDIATE");
-  try {
-    const result = fn();
-    db.exec("COMMIT");
-    return result;
-  } catch (error) {
-    db.exec("ROLLBACK");
-    throw error;
-  }
-}
-
-export function closeDb(): void {
-  db.close();
-}

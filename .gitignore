@@ -5,6 +5,8 @@ dist-server/
 data/*.db
 data/*.db-shm
 data/*.db-wal
+data/pglite*/
+data/test-pglite*/
 data/test-*.db
 data/test-*.db-shm
 data/test-*.db-wal

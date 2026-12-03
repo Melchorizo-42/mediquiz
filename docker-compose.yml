@@ -7,7 +7,8 @@ services:
     environment:
       HOST: 0.0.0.0
       PORT: 8080
-      DB_PATH: /app/data/mediquiz.db
+      DATABASE_URL: ${DATABASE_URL:-}
+      PGLITE_PATH: /app/data/pglite
       COOKIE_SECURE: "false"
       TRUST_PROXY: "false"
       ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@mediquiz.mx}

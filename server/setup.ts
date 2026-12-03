@@ -20,8 +20,14 @@ if (!existsSync(envPath)) {
 PORT=8787
 HOST=127.0.0.1
 APP_URL=http://127.0.0.1:8787
+# Para Neon: pega la cadena de conexión y descomenta.
+# DATABASE_URL=postgresql://usuario:password@ep-xxxx.us-east-2.aws.neon.tech/neondb?sslmode=require
+# Sin DATABASE_URL, la app usa PostgreSQL embebido (PGlite) en desarrollo local.
+PGLITE_PATH=data/pglite
+# Ruta del SQLite anterior, solo para el migrador.
 DB_PATH=data/mediquiz.db
 COOKIE_SECURE=false
+TRUST_PROXY=false
 
 ADMIN_NAME=Administrador MEDIQUIZ
 ADMIN_EMAIL=admin@mediquiz.mx
@@ -46,19 +52,20 @@ const { initDb, one } = await import("./db.js");
 const { seedCatalog, ensureAdmin, ensureInitialInvite } = await import("./seed.js");
 const { findUserByEmail } = await import("./auth.js");
 
-initDb();
-const seeded = seedCatalog();
+await initDb();
+const seeded = await seedCatalog();
 const adminResult = await ensureAdmin();
-const admin = adminResult.user ?? findUserByEmail(config.adminEmail);
-const invite = ensureInitialInvite(admin?.id);
+const admin = adminResult.user ?? (await findUserByEmail(config.adminEmail));
+const invite = await ensureInitialInvite(admin?.id);
 
-const totalUsers = one<{ n: number }>("SELECT COUNT(*) AS n FROM users")?.n ?? 0;
+const totalUsers = (await one<{ n: number }>("SELECT COUNT(*) AS n FROM users"))?.n ?? 0;
+const databaseLabel = config.databaseUrl ? "PostgreSQL remoto (DATABASE_URL)" : `PostgreSQL embebido PGlite (${config.pglitePath})`;
 const lines = [
   "",
-  "  MEDIQUIZ · instalación local",
+  "  MEDIQUIZ · instalación",
   "  ─────────────────────────────────────────────",
   `  Catálogo: ${seeded.total} claves (${seeded.inserted} nuevas en esta ejecución)`,
-  `  Base de datos: ${config.dbPath}`,
+  `  Base de datos: ${databaseLabel}`,
   `  Usuarios: ${totalUsers}`,
   "",
   "  Acceso administrador",

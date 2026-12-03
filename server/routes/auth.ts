@@ -45,7 +45,7 @@ interface InviteRow {
   revoked: number;
 }
 
-function validInvite(code: string): InviteRow | undefined {
+async function validInvite(code: string): Promise<InviteRow | undefined> {
   return one<InviteRow>("SELECT * FROM invites WHERE code = ?", code.trim().toUpperCase());
 }
 
@@ -61,7 +61,7 @@ authRouter.get(
   "/invite/:code",
   rateLimit("invite-check", 60, 15 * 60_000),
   asyncRoute(async (req, res) => {
-    const invite = validInvite(String(req.params.code ?? ""));
+    const invite = await validInvite(String(req.params.code ?? ""));
     const problem = inviteProblem(invite);
     res.json({
       valid: !problem,
@@ -77,11 +77,11 @@ authRouter.post(
   rateLimit("login", 40, 15 * 60_000),
   asyncRoute(async (req, res) => {
     const { email, password } = parseBody(loginSchema, req);
-    const user = findUserByEmail(email);
+    const user = await findUserByEmail(email);
     if (!user || !(await verifyPassword(password, user.password_hash))) {
       throw new ApiError(401, "Correo o contraseña incorrectos.", "BAD_CREDENTIALS");
     }
-    const token = createSession(user.id);
+    const token = await createSession(user.id);
     sendSession(res, token);
     res.json({ user: toPublicUser(user) });
   }),
@@ -92,45 +92,45 @@ authRouter.post(
   rateLimit("register", 20, 60 * 60_000),
   asyncRoute(async (req, res) => {
     const { code, name, email, password } = parseBody(registerSchema, req);
-    const invite = validInvite(code);
+    const invite = await validInvite(code);
     const problem = inviteProblem(invite);
     if (problem) throw new ApiError(400, problem, "INVITE_INVALID");
-    if (findUserByEmail(email)) throw new ApiError(409, "Ese correo ya tiene una cuenta.", "EMAIL_TAKEN");
+    if (await findUserByEmail(email)) throw new ApiError(409, "Ese correo ya tiene una cuenta.", "EMAIL_TAKEN");
     const passwordHash = await hashPassword(password);
     let user: UserRow;
     try {
-      user = transaction(() => {
-        const freshInvite = validInvite(code);
+      user = await transaction(async () => {
+        const freshInvite = await validInvite(code);
         const freshProblem = inviteProblem(freshInvite);
         if (freshProblem) throw new ApiError(400, freshProblem, "INVITE_INVALID");
-        const created = createUser({ email, name, passwordHash, role: "user" });
-        run("UPDATE invites SET uses = uses + 1 WHERE code = ?", freshInvite!.code);
+        const created = await createUser({ email, name, passwordHash, role: "user" });
+        await run("UPDATE invites SET uses = uses + 1 WHERE code = ?", freshInvite!.code);
         return created;
       });
     } catch (error) {
       if (error instanceof ApiError) throw error;
       throw new ApiError(409, "No se pudo crear la cuenta. Intenta de nuevo.", "REGISTER_FAILED");
     }
-    const token = createSession(user.id);
+    const token = await createSession(user.id);
     sendSession(res, token);
     res.status(201).json({ user: toPublicUser(user) });
   }),
 );
 
-authRouter.get("/me", requireAuth, (req, res) => {
-  const user = findUserById(req.user!.id);
+authRouter.get("/me", requireAuth, asyncRoute(async (req, res) => {
+  const user = await findUserById(req.user!.id);
   if (!user) {
     res.status(401).json({ error: "Sesión no válida.", code: "NO_AUTH" });
     return;
   }
   res.json({ user: toPublicUser(user) });
-});
+}));
 
-authRouter.post("/logout", requireAuth, (req, res) => {
-  revokeSession(req.user!.sessionId);
+authRouter.post("/logout", requireAuth, asyncRoute(async (req, res) => {
+  await revokeSession(req.user!.sessionId);
   endSession(res);
   res.json({ ok: true });
-});
+}));
 
 authRouter.patch(
   "/profile",
@@ -139,17 +139,17 @@ authRouter.patch(
     if (!req.user) throw new ApiError(401, "Inicia sesión para continuar.", "NO_AUTH");
     const body = parseBody(profileSchema, req);
     if (!body.name && !body.newPassword) throw new ApiError(400, "No hay cambios para guardar.", "EMPTY");
-    const user = findUserById(req.user.id);
+    const user = await findUserById(req.user.id);
     if (!user) throw new ApiError(404, "Usuario no encontrado.", "NOT_FOUND");
     if (body.newPassword) {
       if (!body.currentPassword) throw new ApiError(400, "Escribe tu contraseña actual.", "PASSWORD_REQUIRED");
       const valid = await verifyPassword(body.currentPassword, user.password_hash);
       if (!valid) throw new ApiError(400, "La contraseña actual no es correcta.", "BAD_PASSWORD");
       const hash = await hashPassword(body.newPassword);
-      run("UPDATE users SET password_hash = ? WHERE id = ?", hash, user.id);
+      await run("UPDATE users SET password_hash = ? WHERE id = ?", hash, user.id);
     }
-    if (body.name) run("UPDATE users SET name = ? WHERE id = ?", body.name, user.id);
-    const updated = findUserById(user.id)!;
+    if (body.name) await run("UPDATE users SET name = ? WHERE id = ?", body.name, user.id);
+    const updated = (await findUserById(user.id))!;
     res.json({ user: toPublicUser(updated) });
   }),
 );

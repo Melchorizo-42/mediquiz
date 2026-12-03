@@ -1,5 +1,5 @@
-/* Pruebas de integración de MEDIQUIZ contra un servidor aislado.
-   Requiere: DB_PATH=data/test-mediquiz.db, PORT=8788, admin de prueba.
+/* Pruebas de integración de MEDIQUIZ contra un servidor aislado con PGlite.
+   Normalmente se ejecutan con `npm run test:api`, que inicia el servidor.
 */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -62,6 +62,7 @@ const anon = new Session();
 console.log("\nSalud y autenticación");
 const health = await anon.get("/api/health");
 ok(health.status === 200 && health.data.app === "MEDIQUIZ", "health responde");
+ok(health.data.database === "pglite" || health.data.database === "postgres", "health identifica PostgreSQL");
 const noAuth = await anon.get("/api/stats");
 ok(noAuth.status === 401, "sin sesión /api/stats devuelve 401");
 const badLogin = await anon.post("/api/auth/login", { email: adminEmail, password: "incorrecta" });

@@ -18,19 +18,20 @@ interface SeedRow {
   notaDatos?: string;
 }
 
-export function seedCatalog(): { inserted: number; total: number } {
+export async function seedCatalog(): Promise<{ inserted: number; total: number }> {
   const verifiedPath = resolve(process.cwd(), "data/catalogo-verificado.json");
   const initialPath = resolve(process.cwd(), "data/catalogo-inicial.json");
   const path = existsSync(verifiedPath) ? verifiedPath : initialPath;
   const rows = JSON.parse(readFileSync(path, "utf8")) as SeedRow[];
   const now = nowIso();
   let inserted = 0;
-  transaction(() => {
+  await transaction(async () => {
     for (const row of rows) {
-      const result = run(
-        `INSERT OR IGNORE INTO medications
+      const result = await run(
+        `INSERT INTO medications
            (clave, nombre, concentracion, presentacion, cantidad, presentacion_original, fuente, fuente_url, verificado, nota_datos, created_at, updated_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT (clave) DO NOTHING`,
         row.clave,
         row.nombre,
         row.concentracion,
@@ -47,15 +48,15 @@ export function seedCatalog(): { inserted: number; total: number } {
       if (result.changes > 0) inserted++;
     }
   });
-  const total = one<{ n: number }>("SELECT COUNT(*) AS n FROM medications")?.n ?? 0;
+  const total = (await one<{ n: number }>("SELECT COUNT(*) AS n FROM medications"))?.n ?? 0;
   return { inserted, total };
 }
 
 export async function ensureAdmin(): Promise<{ user?: UserRow; created: boolean; promoted: boolean }> {
-  const existing = findUserByEmail(config.adminEmail);
+  const existing = await findUserByEmail(config.adminEmail);
   if (existing) {
     if (existing.role !== "admin") {
-      run("UPDATE users SET role = 'admin' WHERE id = ?", existing.id);
+      await run("UPDATE users SET role = 'admin' WHERE id = ?", existing.id);
       return { user: { ...existing, role: "admin" }, created: false, promoted: true };
     }
     return { user: existing, created: false, promoted: false };
@@ -64,7 +65,7 @@ export async function ensureAdmin(): Promise<{ user?: UserRow; created: boolean;
     return { created: false, promoted: false };
   }
   const passwordHash = await hashPassword(config.adminPassword);
-  const user = createUser({
+  const user = await createUser({
     email: config.adminEmail,
     name: config.adminName,
     passwordHash,
@@ -73,14 +74,14 @@ export async function ensureAdmin(): Promise<{ user?: UserRow; created: boolean;
   return { user, created: true, promoted: false };
 }
 
-export function ensureInitialInvite(createdBy?: string): { code: string; created: boolean } {
-  const count = one<{ n: number }>("SELECT COUNT(*) AS n FROM invites")?.n ?? 0;
+export async function ensureInitialInvite(createdBy?: string): Promise<{ code: string; created: boolean }> {
+  const count = (await one<{ n: number }>("SELECT COUNT(*) AS n FROM invites"))?.n ?? 0;
   if (count > 0) return { code: "", created: false };
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let suffix = "";
   for (let i = 0; i < 6; i++) suffix += alphabet[Math.floor(Math.random() * alphabet.length)];
   const code = `MEDIQUIZ-${suffix}`;
-  run(
+  await run(
     "INSERT INTO invites (code, created_by, note, max_uses, uses, expires_at, revoked, created_at) VALUES (?, ?, ?, ?, 0, ?, 0, ?)",
     code,
     createdBy ?? null,

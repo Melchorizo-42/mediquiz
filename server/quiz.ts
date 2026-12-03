@@ -304,18 +304,18 @@ function weightedOrder(meds: MedicationDTO[], rng: () => number, weighted: boole
   return result;
 }
 
-export function buildQuestionsForUser(
+export async function buildQuestionsForUser(
   userId: string,
   mode: QuizMode,
   expert = false,
-): { questions: QuizQuestion[]; seconds: number } {
+): Promise<{ questions: QuizQuestion[]; seconds: number }> {
   const count = mode === "daily" ? 5 : mode === "timeattack" || mode === "survival" ? 30 : 10;
   const daily = mode === "daily";
   const isExpert = daily ? false : expert;
   const today = mexicoDay();
   const seed = daily ? hashSeed(`mediquiz-daily-${today}`) : Math.floor(Math.random() * 2 ** 32);
   const rng = daily ? mulberry32(seed) : Math.random;
-  const meds = getAllMedications(userId).sort((a, b) => a.id - b.id);
+  const meds = (await getAllMedications(userId)).sort((a, b) => a.id - b.id);
   if (meds.length < 4) return { questions: [], seconds: mode === "timeattack" ? 60 : 0 };
   const pools = buildPools(meds);
   const ordered = daily
@@ -353,7 +353,7 @@ function parseAnswers(row: QuizSessionRow): Record<string, number> {
   return JSON.parse(row.answers) as Record<string, number>;
 }
 
-export function findSession(userId: string, sessionId: string): QuizSessionRow | undefined {
+export async function findSession(userId: string, sessionId: string): Promise<QuizSessionRow | undefined> {
   return one<QuizSessionRow>("SELECT * FROM quiz_sessions WHERE id = ? AND user_id = ?", sessionId, userId);
 }
 
@@ -372,17 +372,17 @@ function startResponse(row: QuizSessionRow, resumed: boolean): StartQuizResponse
   };
 }
 
-export function getDailyStatus(userId: string): DailyStatus {
+export async function getDailyStatus(userId: string): Promise<DailyStatus> {
   const today = mexicoDay();
   const nextDay = shiftDay(today, 1);
-  const result = one<{ session_id: string | null; score: number; total: number; xp: number }>(
+  const result = await one<{ session_id: string | null; score: number; total: number; xp: number }>(
     "SELECT session_id, score, total, xp FROM daily_results WHERE user_id = ? AND day = ?",
     userId,
     today,
   );
   if (result) {
-    const row = result.session_id ? findSession(userId, result.session_id) : undefined;
-    if (row) return { completed: true, result: buildResult(row, []), nextDay };
+    const row = result.session_id ? await findSession(userId, result.session_id) : undefined;
+    if (row) return { completed: true, result: await buildResult(row, []), nextDay };
     return {
       completed: true,
       nextDay,
@@ -403,13 +403,13 @@ export function getDailyStatus(userId: string): DailyStatus {
   return { completed: false, nextDay };
 }
 
-export function startQuiz(userId: string, mode: QuizMode, expert = false): StartQuizResponse | DailyStatus {
+export async function startQuiz(userId: string, mode: QuizMode, expert = false): Promise<StartQuizResponse | DailyStatus> {
   const today = mexicoDay();
   const isExpert = mode === "daily" ? false : expert;
   if (mode === "daily") {
-    const status = getDailyStatus(userId);
+    const status = await getDailyStatus(userId);
     if (status.completed) return status;
-    const active = one<QuizSessionRow>(
+    const active = await one<QuizSessionRow>(
       `SELECT * FROM quiz_sessions
         WHERE user_id = ? AND mode = 'daily' AND completed_at IS NULL AND expires_at > ?
         ORDER BY created_at DESC LIMIT 1`,
@@ -419,8 +419,8 @@ export function startQuiz(userId: string, mode: QuizMode, expert = false): Start
     if (active && parsePayload(active).day === today) return startResponse(active, true);
   }
 
-  run("DELETE FROM quiz_sessions WHERE completed_at IS NULL AND expires_at < ?", nowIso());
-  const { questions, seconds } = buildQuestionsForUser(userId, mode, isExpert);
+  await run("DELETE FROM quiz_sessions WHERE completed_at IS NULL AND expires_at < ?", nowIso());
+  const { questions, seconds } = await buildQuestionsForUser(userId, mode, isExpert);
   if (questions.length < 4) {
     throw new ApiError(409, "El catálogo aún no tiene suficientes medicamentos para generar preguntas.", "CATALOG_SHORT");
   }
@@ -428,7 +428,7 @@ export function startQuiz(userId: string, mode: QuizMode, expert = false): Start
   const created = new Date();
   const payload: StoredPayload = { questions, seconds, day: today, expert: isExpert };
   const expires = new Date(created.getTime() + 4 * 3_600_000);
-  run(
+  await run(
     `INSERT INTO quiz_sessions (id, user_id, mode, payload, answers, score, total, xp, completed_at, created_at, expires_at)
      VALUES (?, ?, ?, ?, '{}', 0, ?, 0, NULL, ?, ?)`,
     id,
@@ -439,7 +439,7 @@ export function startQuiz(userId: string, mode: QuizMode, expert = false): Start
     created.toISOString(),
     expires.toISOString(),
   );
-  const row = findSession(userId, id)!;
+  const row = (await findSession(userId, id))!;
   return startResponse(row, false);
 }
 
@@ -460,14 +460,14 @@ export interface AnswerResponse {
   sessionCompleted: boolean;
 }
 
-export function answerQuiz(
+export async function answerQuiz(
   userId: string,
   sessionId: string,
   idx: number,
   selected: number,
   responseMs: number,
-): AnswerResponse {
-  const row = findSession(userId, sessionId);
+): Promise<AnswerResponse> {
+  const row = await findSession(userId, sessionId);
   if (!row) throw new ApiError(404, "Sesión no encontrada.", "QUIZ_NOT_FOUND");
   if (row.completed_at) throw new ApiError(409, "Esta sesión ya terminó.", "QUIZ_COMPLETED");
   if (new Date(row.expires_at).getTime() < Date.now()) {
@@ -489,14 +489,14 @@ export function answerQuiz(
   answers[String(idx)] = selected;
   const xpGained = correct ? CORRECT_XP[row.mode] : WRONG_XP[row.mode];
   const score = row.score + (correct ? 1 : 0);
-  run(
+  await run(
     "UPDATE quiz_sessions SET answers = ?, score = ?, xp = xp + ? WHERE id = ?",
     JSON.stringify(answers),
     score,
     xpGained,
     row.id,
   );
-  run(
+  await run(
     "INSERT INTO attempts (user_id, medication_id, mode, question_type, correct, response_ms, created_at, day) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
     userId,
     question.medId,
@@ -507,14 +507,14 @@ export function answerQuiz(
     nowIso(),
     mexicoDay(),
   );
-  recordActivity(userId, { reviews: 1, total: 1, correct: correct ? 1 : 0, xp: xpGained });
-  scheduleCard(userId, question.medId, correct ? 2 : 1);
-  const newBadges = evaluateBadges(userId);
+  await recordActivity(userId, { reviews: 1, total: 1, correct: correct ? 1 : 0, xp: xpGained });
+  await scheduleCard(userId, question.medId, correct ? 2 : 1);
+  const newBadges = await evaluateBadges(userId);
   const answeredCount = Object.keys(answers).length;
   let sessionCompleted = false;
   if (answeredCount >= payload.questions.length) {
-    const fresh = findSession(userId, sessionId)!;
-    completeSession(fresh, userId);
+    const fresh = (await findSession(userId, sessionId))!;
+    await completeSession(fresh, userId);
     sessionCompleted = true;
   }
   return {
@@ -526,26 +526,28 @@ export function answerQuiz(
     total: payload.questions.length,
     score,
     xpGained,
-    medication: getMedication(userId, question.medId) ?? null,
+    medication: (await getMedication(userId, question.medId)) ?? null,
     newBadges,
     sessionCompleted,
   };
 }
 
-function buildResult(row: QuizSessionRow, newBadges: EarnedBadge[]): QuizResult {
+async function buildResult(row: QuizSessionRow, newBadges: EarnedBadge[]): Promise<QuizResult> {
   const payload = parsePayload(row);
   const answers = parseAnswers(row);
-  const review: ReviewQuestion[] = payload.questions.map((q) => {
-    const selected = answers[String(q.idx)] ?? null;
-    return {
-      ...publicQuestion(q),
-      selected,
-      correctIndex: q.correct,
-      isCorrect: selected === q.correct,
-      explanation: q.explanation,
-      medication: getMedication(row.user_id, q.medId) ?? null,
-    };
-  });
+  const review: ReviewQuestion[] = await Promise.all(
+    payload.questions.map(async (q) => {
+      const selected = answers[String(q.idx)] ?? null;
+      return {
+        ...publicQuestion(q),
+        selected,
+        correctIndex: q.correct,
+        isCorrect: selected === q.correct,
+        explanation: q.explanation,
+        medication: (await getMedication(row.user_id, q.medId)) ?? null,
+      };
+    }),
+  );
   const answered = Object.keys(answers).length;
   const percent = row.total ? Math.round((row.score / row.total) * 100) : 0;
   return {
@@ -560,16 +562,16 @@ function buildResult(row: QuizSessionRow, newBadges: EarnedBadge[]): QuizResult 
     newBadges,
     bestTimeAttack:
       row.mode === "timeattack"
-        ? one<{ best: number | null }>(
+        ? (await one<{ best: number | null }>(
             "SELECT MAX(score) AS best FROM quiz_sessions WHERE user_id = ? AND mode = 'timeattack' AND completed_at IS NOT NULL",
             row.user_id,
-          )?.best ?? row.score
+          ))?.best ?? row.score
         : undefined,
     completedAt: row.completed_at ?? nowIso(),
   };
 }
 
-function completeSession(row: QuizSessionRow, userId: string): QuizResult {
+async function completeSession(row: QuizSessionRow, userId: string): Promise<QuizResult> {
   if (row.completed_at) return buildResult(row, []);
   const payload = parsePayload(row);
   const answers = parseAnswers(row);
@@ -579,7 +581,7 @@ function completeSession(row: QuizSessionRow, userId: string): QuizResult {
   );
   const percent = row.total ? Math.round((score / row.total) * 100) : 0;
   const alreadyDaily = Boolean(
-    one<{ n: number }>("SELECT 1 AS n FROM daily_results WHERE user_id = ? AND day = ?", userId, payload.day),
+    await one<{ n: number }>("SELECT 1 AS n FROM daily_results WHERE user_id = ? AND day = ?", userId, payload.day),
   );
   let bonus = 0;
   if (!alreadyDaily) {
@@ -587,7 +589,7 @@ function completeSession(row: QuizSessionRow, userId: string): QuizResult {
     else if ((row.mode === "quiz" || row.mode === "survival") && percent >= 80) bonus = 20;
   }
   const completedAt = nowIso();
-  run(
+  await run(
     "UPDATE quiz_sessions SET score = ?, completed_at = ?, xp = xp + ? WHERE id = ?",
     score,
     completedAt,
@@ -595,8 +597,8 @@ function completeSession(row: QuizSessionRow, userId: string): QuizResult {
     row.id,
   );
   if (row.mode === "daily" && !alreadyDaily) {
-    run(
-      "INSERT OR IGNORE INTO daily_results (user_id, day, session_id, score, total, xp, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    await run(
+      "INSERT INTO daily_results (user_id, day, session_id, score, total, xp, created_at) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING",
       userId,
       payload.day,
       row.id,
@@ -606,26 +608,26 @@ function completeSession(row: QuizSessionRow, userId: string): QuizResult {
       completedAt,
     );
   }
-  if (bonus > 0) recordActivity(userId, { day: payload.day, xp: bonus, total: 0, correct: 0, reviews: 0 });
-  const newBadges = evaluateBadges(userId);
+  if (bonus > 0) await recordActivity(userId, { day: payload.day, xp: bonus, total: 0, correct: 0, reviews: 0 });
+  const newBadges = await evaluateBadges(userId);
   const updated: QuizSessionRow = {
     ...row,
     score,
     xp: row.xp + bonus,
     completed_at: completedAt,
   };
-  const result = buildResult(updated, newBadges);
+  const result = await buildResult(updated, newBadges);
   result.bonus = bonus;
   return result;
 }
 
-export function finishQuiz(userId: string, sessionId: string): QuizResult {
-  const row = findSession(userId, sessionId);
+export async function finishQuiz(userId: string, sessionId: string): Promise<QuizResult> {
+  const row = await findSession(userId, sessionId);
   if (!row) throw new ApiError(404, "Sesión no encontrada.", "QUIZ_NOT_FOUND");
   return row.completed_at ? buildResult(row, []) : completeSession(row, userId);
 }
 
-export function getDailyRetryInfo(userId: string): { completed: boolean; nextDay: string } {
-  const status = getDailyStatus(userId);
+export async function getDailyRetryInfo(userId: string): Promise<{ completed: boolean; nextDay: string }> {
+  const status = await getDailyStatus(userId);
   return { completed: status.completed, nextDay: status.nextDay };
 }

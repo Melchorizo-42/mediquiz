@@ -5,7 +5,9 @@
 | Necesidad | Decisión | Motivo |
 |---|---|---|
 | App privada por invitación | Sesiones opacas en BD + cookie HttpOnly + roles | Simple, seguro y sin proveedor externo |
-| Datos compartidos | SQLite en el servidor (`node:sqlite`) | Cero costo, transacciones ACID, respaldo por archivo |
+| Datos compartidos | PostgreSQL (Neon) y PGlite local | Persistencia sin disco, transacciones ACID y desarrollo sin instalar PostgreSQL |
+| Capa de datos | `pg` en producción, PGlite en local/tests | Mismo dialecto PostgreSQL en ambos entornos |
+| Consultas | Asíncronas con `AsyncLocalStorage` para transacciones | Compatible con Neon serverless y sin propagar el cliente por todas las funciones |
 | Frontend moderno | React 19 + TypeScript + Vite | Componentes, tipado y build rápido |
 | Una sola URL de producción | Express sirve `dist/` y `/api` | Menos infraestructura y sin CORS |
 | Importación revisable | Parseo en memoria → vista previa → commit transaccional | Evita cargas automáticas dudosas |
@@ -13,6 +15,17 @@
 | PWA | Manifest + service worker propio | Offline shell e instalación sin dependencias |
 
 No se usa ORM ni servicio de autenticación. El esquema es explícito y las consultas están en módulos de dominio.
+
+### Capa de datos
+
+- `server/db.ts` expone `all`, `one`, `run`, `transaction`, `initDb` y `closeDb`, todos asíncronos.
+- Si existe `DATABASE_URL`, usa `pg.Pool` con SSL para Neon/PostgreSQL.
+- Si no existe, usa `PGlite` en `PGLITE_PATH` (por defecto `data/pglite`) para desarrollo local y pruebas.
+- Los placeholders `?` de las consultas se traducen a `$1, $2…`; las consultas se mantienen legibles y compatibles.
+- `transaction` usa un cliente dedicado en PostgreSQL y `AsyncLocalStorage`, de modo que las funciones de dominio no necesitan recibir el cliente.
+- `initDb` solo crea tablas e índices si faltan y agrega `nota_datos` con `ADD COLUMN IF NOT EXISTS`; no borra datos.
+- El seed usa `ON CONFLICT DO NOTHING`; `setup` es idempotente.
+- `scripts/migrate-sqlite-to-postgres.ts` copia la base anterior sin eliminar el destino.
 
 ## 2. Modelo de datos
 
@@ -33,7 +46,7 @@ users 1───n invites (created_by)
 | `users` | id, email único, name, password_hash, role, xp, created_at | Cuenta y rol |
 | `sessions` | id, user_id, token_hash, expires_at | Sesión revocable |
 | `invites` | code, max_uses, uses, expires_at, revoked | Acceso privado |
-| `medications` | clave TEXT única, nombre, concentracion, presentacion, cantidad, presentacion_original, fuente, fuente_url, verificado, nota_datos | Catálogo |
+| `medications` | id SERIAL, clave TEXT única, nombre, concentracion, presentacion, cantidad, presentacion_original, fuente, fuente_url, verificado, nota_datos | Catálogo |
 | `card_states` | user_id, medication_id, ease, interval_days, reps, lapses, due_at | SRS por usuario |
 | `attempts` | user_id, medication_id, mode, question_type, correct, response_ms, day | Historial y estadísticas |
 | `daily_activity` | user_id, day, seconds, reviews, correct, total, xp | Rachas, tiempo y ranking |
@@ -43,7 +56,7 @@ users 1───n invites (created_by)
 | `user_badges` | user_id, badge_id, earned_at | Insignias permanentes |
 | `imports` | filename, kind, total, created, updated, skipped | Auditoría de importaciones |
 
-La clave es **TEXT** en todas las capas (SQLite, JSON, formularios). Nunca se convierte a número; `0104` y `4308.01` se conservan.
+La clave es **TEXT** en todas las capas (PostgreSQL, JSON, formularios). Nunca se convierte a número; `0104` y `4308.01` se conservan.
 
 ### Propiedades de integridad
 
@@ -192,26 +205,28 @@ npm run build
 npm start
 ```
 
-`HOST=0.0.0.0`, `PORT=8787`, `DB_PATH=data/mediquiz.db`. Express sirve la SPA y la API. Para LAN, abrir `http://IP:8787`; para HTTPS/PWA completa, usar un proxy inverso o un túnel.
+`HOST=0.0.0.0`, `PORT=8787`, `DATABASE_URL` (Neon) o `PGLITE_PATH` local. Express sirve la SPA y la API. Para LAN, abrir `http://IP:8787`; para HTTPS/PWA completa, usar un proxy inverso o un túnel.
 
 ### Cloud
 
-La app usa SQLite local. Para que las invitaciones y el progreso funcionen sin la PC encendida hace falta:
+La app está preparada para **Render Free + Neon**:
 
-1. un host con **disco persistente** (Render, Railway, Fly.io, VPS), o
-2. migrar la capa de datos a Postgres/Turso y desplegar en un servicio serverless.
-
-El repositorio aún no está publicado porque no hay credenciales de GitHub/hosting en la sesión. Ver `README.md` → Despliegue.
+- Neon conserva la base PostgreSQL.
+- Render ejecuta el contenedor; no necesita disco persistente.
+- `render.yaml` usa `plan: free`, `DATABASE_URL` como secreto y `COOKIE_SECURE=true`.
+- El servicio puede dormir por inactividad; al despertar, Neon conserva usuarios, invitaciones y progreso.
+- `npm run migrate:sqlite` permite trasladar la base SQLite anterior antes del primer arranque.
 
 ## 10. Pruebas
 
-- `npm test`: parser, SRS y utilidades (9 pruebas).
-- `npm run test:api`: 112 verificaciones de API sobre una BD aislada; cubre autenticación, catálogo, importación, CRUD, invitaciones, flashcards estándar/expertas, quiz estándar/experto, reto diario, contrarreloj, supervivencia, juegos, estadísticas, comunidad y exportación.
+- `npm test`: parser, SRS, esquema y conversión de placeholders (12 pruebas).
+- `npm run test:api`: 113 verificaciones de API sobre PGlite aislado; cubre autenticación, catálogo, importación, CRUD, invitaciones, flashcards estándar/expertas, quiz estándar/experto, reto diario, contrarreloj, supervivencia, juegos, estadísticas, comunidad, PostgreSQL y exportación.
 - Verificación visual en escritorio y móvil con capturas en `docs/capturas/`.
 
 ## 11. Limitaciones conocidas
 
-- SQLite es un archivo único; no escala a múltiples instancias sin migración.
+- PostgreSQL/PGlite no usa archivos locales en producción; la persistencia depende de Neon.
+- El servicio Free de Render se duerme por inactividad.
 - Los juegos registran el resultado reportado por el cliente; no son anti-trampa.
 - El catálogo proviene de un documento y un compendio entregados; no es una base clínica certificada.
 - La clave `0108` sigue en conflicto documentado con el compendio y sin migrar; `1007` ya se corrigió a `1207` con nota de auditoría.

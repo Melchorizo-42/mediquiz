@@ -25,23 +25,23 @@ const upload = multer({
 adminRouter.get(
   "/overview",
   asyncRoute(async (_req, res) => {
-    const users = one<{ n: number }>("SELECT COUNT(*) AS n FROM users")?.n ?? 0;
-    const medications = one<{ n: number }>("SELECT COUNT(*) AS n FROM medications")?.n ?? 0;
+    const users = (await one<{ n: number }>("SELECT COUNT(*) AS n FROM users"))?.n ?? 0;
+    const medications = (await one<{ n: number }>("SELECT COUNT(*) AS n FROM medications"))?.n ?? 0;
     const activeToday =
-      one<{ n: number }>(
+      (await one<{ n: number }>(
         "SELECT COUNT(*) AS n FROM daily_activity WHERE day = ? AND (reviews > 0 OR seconds > 0)",
         mexicoDay(),
-      )?.n ?? 0;
+      ))?.n ?? 0;
     const attemptsToday =
-      one<{ n: number }>("SELECT COUNT(*) AS n FROM attempts WHERE day = ?", mexicoDay())?.n ?? 0;
+      (await one<{ n: number }>("SELECT COUNT(*) AS n FROM attempts WHERE day = ?", mexicoDay()))?.n ?? 0;
     const invites =
-      one<{ total: number; active: number }>(
+      (await one<{ total: number; active: number }>(
         `SELECT COUNT(*) AS total,
                 COALESCE(SUM(CASE WHEN revoked = 0 AND uses < max_uses AND (expires_at IS NULL OR expires_at > ?) THEN 1 ELSE 0 END), 0) AS active
            FROM invites`,
         nowIso(),
-      ) ?? { total: 0, active: 0 };
-    const imports = all<{
+      )) ?? { total: 0, active: 0 };
+    const imports = await all<{
       id: number;
       filename: string;
       kind: string;
@@ -55,13 +55,13 @@ adminRouter.get(
       `SELECT i.*, u.name AS user_name FROM imports i LEFT JOIN users u ON u.id = i.user_id
         ORDER BY i.created_at DESC LIMIT 5`,
     );
-    const topUsers = all<{ id: string; name: string; xp: number }>(
+    const topUsers = await all<{ id: string; name: string; xp: number }>(
       "SELECT id, name, xp FROM users ORDER BY xp DESC LIMIT 5",
     );
     res.json({
       users,
       medications,
-      incomplete: countIncompleteMedications(),
+      incomplete: await countIncompleteMedications(),
       activeToday,
       attemptsToday,
       invites,
@@ -74,7 +74,7 @@ adminRouter.get(
 adminRouter.get(
   "/users",
   asyncRoute(async (_req, res) => {
-    const users = all<{
+    const users = await all<{
       id: string;
       name: string;
       email: string;
@@ -98,7 +98,7 @@ adminRouter.get(
 adminRouter.get(
   "/invites",
   asyncRoute(async (_req, res) => {
-    const invites = all<{
+    const invites = await all<{
       code: string;
       note: string;
       max_uses: number;
@@ -135,9 +135,9 @@ adminRouter.post(
   asyncRoute(async (req, res) => {
     const body = parseBody(inviteSchema, req);
     let code = generateInviteCode();
-    while (one<{ code: string }>("SELECT code FROM invites WHERE code = ?", code)) code = generateInviteCode();
+    while (await one<{ code: string }>("SELECT code FROM invites WHERE code = ?", code)) code = generateInviteCode();
     const expiresAt = body.expiresDays > 0 ? new Date(Date.now() + body.expiresDays * 86_400_000).toISOString() : null;
-    run(
+    await run(
       "INSERT INTO invites (code, created_by, note, max_uses, uses, expires_at, revoked, created_at) VALUES (?, ?, ?, ?, 0, ?, 0, ?)",
       code,
       req.user!.id,
@@ -167,7 +167,7 @@ adminRouter.patch(
   "/invites/:code",
   asyncRoute(async (req, res) => {
     const body = parseBody(revokeSchema, req);
-    const result = run("UPDATE invites SET revoked = ? WHERE code = ?", body.revoked ? 1 : 0, req.params.code);
+    const result = await run("UPDATE invites SET revoked = ? WHERE code = ?", body.revoked ? 1 : 0, req.params.code);
     if (!result.changes) throw new ApiError(404, "Invitación no encontrada.", "NOT_FOUND");
     res.json({ ok: true });
   }),
@@ -214,7 +214,7 @@ adminRouter.post(
   "/medications",
   asyncRoute(async (req, res) => {
     const body = parseBody(createMedicationSchema, req);
-    if (one<{ id: number }>("SELECT id FROM medications WHERE clave = ?", body.clave)) {
+    if (await one<{ id: number }>("SELECT id FROM medications WHERE clave = ?", body.clave)) {
       throw new ApiError(409, "Ya existe un medicamento con esa clave.", "KEY_TAKEN");
     }
     validateSourceUrl(body.fuenteUrl);
@@ -223,10 +223,11 @@ adminRouter.post(
     }
     const now = nowIso();
     const original = body.presentacionOriginal ?? [body.concentracion, body.presentacion, body.cantidad].filter(Boolean).join(" ");
-    const result = run(
+    const result = await run(
       `INSERT INTO medications
         (clave, nombre, concentracion, presentacion, cantidad, presentacion_original, fuente, fuente_url, verificado, nota_datos, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       RETURNING id`,
       body.clave,
       body.nombre,
       body.concentracion ?? "",
@@ -240,7 +241,7 @@ adminRouter.post(
       now,
       now,
     );
-    res.status(201).json({ medication: getMedication(req.user!.id, result.lastInsertRowid) });
+    res.status(201).json({ medication: await getMedication(req.user!.id, Number(result.rows[0]?.id)) });
   }),
 );
 
@@ -249,12 +250,12 @@ adminRouter.patch(
   asyncRoute(async (req, res) => {
     const id = Number(req.params.id);
     if (!Number.isInteger(id)) throw new ApiError(400, "Identificador no válido.", "INVALID_ID");
-    const current = getRawMedication(id);
+    const current = await getRawMedication(id);
     if (!current) throw new ApiError(404, "Medicamento no encontrado.", "NOT_FOUND");
     const body = parseBody(updateMedicationSchema, req);
     if (!Object.keys(body).length) throw new ApiError(400, "No hay cambios para guardar.", "EMPTY");
     if (body.clave && body.clave !== current.clave) {
-      const taken = one<{ id: number }>("SELECT id FROM medications WHERE clave = ? AND id <> ?", body.clave, id);
+      const taken = await one<{ id: number }>("SELECT id FROM medications WHERE clave = ? AND id <> ?", body.clave, id);
       if (taken) throw new ApiError(409, "Ya existe otro medicamento con esa clave.", "KEY_TAKEN");
     }
     validateSourceUrl(body.fuenteUrl ?? "");
@@ -288,7 +289,7 @@ adminRouter.patch(
       next.presentacion !== current.presentacion ||
       next.cantidad !== current.cantidad;
     if (coreChanged && body.verificado === undefined) next.verificado = false;
-    run(
+    await run(
       `UPDATE medications SET clave = ?, nombre = ?, concentracion = ?, presentacion = ?, cantidad = ?,
          presentacion_original = ?, fuente = ?, fuente_url = ?, verificado = ?, nota_datos = ?, updated_at = ?
        WHERE id = ?`,
@@ -305,7 +306,7 @@ adminRouter.patch(
       nowIso(),
       id,
     );
-    res.json({ medication: getMedication(req.user!.id, id) });
+    res.json({ medication: await getMedication(req.user!.id, id) });
   }),
 );
 
@@ -314,7 +315,7 @@ adminRouter.delete(
   asyncRoute(async (req, res) => {
     const id = Number(req.params.id);
     if (!Number.isInteger(id)) throw new ApiError(400, "Identificador no válido.", "INVALID_ID");
-    const result = run("DELETE FROM medications WHERE id = ?", id);
+    const result = await run("DELETE FROM medications WHERE id = ?", id);
     if (!result.changes) throw new ApiError(404, "Medicamento no encontrado.", "NOT_FOUND");
     res.json({ ok: true });
   }),
@@ -352,7 +353,7 @@ adminRouter.post(
   "/import/commit",
   asyncRoute(async (req, res) => {
     const body = parseBody(commitSchema, req);
-    const result = commitImport(req.user!.id, body.filename, body.rows, body.updateExisting);
+    const result = await commitImport(req.user!.id, body.filename, body.rows, body.updateExisting);
     res.json(result);
   }),
 );
@@ -360,7 +361,7 @@ adminRouter.post(
 adminRouter.get(
   "/export.csv",
   asyncRoute(async (req, res) => {
-    const meds = getAllMedications(req.user!.id);
+    const meds = await getAllMedications(req.user!.id);
     const escape = (value: string) => `"${value.replace(/"/g, '""')}"`;
     const header = ["CLAVE", "MEDICAMENTO", "CONCENTRACION", "PRESENTACION", "CANTIDAD", "PRESENTACION_ORIGINAL", "FUENTE", "VERIFICADO"];
     const lines = [header.map(escape).join(",")];

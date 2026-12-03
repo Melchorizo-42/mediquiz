@@ -4,7 +4,7 @@ FROM node:24-slim AS base
 WORKDIR /app
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
-RUN npm install -g pnpm@11.28.5
+RUN npm install -g pnpm@12.25.1
 
 FROM base AS deps
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
@@ -19,8 +19,9 @@ FROM base AS runtime
 ENV NODE_ENV=production
 ENV HOST=0.0.0.0
 ENV PORT=8080
-ENV DB_PATH=/app/data/mediquiz.db
+ENV PGLITE_PATH=/app/data/pglite
 ENV COOKIE_SECURE=true
+ENV TRUST_PROXY=true
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/dist-server ./dist-server

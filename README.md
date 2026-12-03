@@ -10,7 +10,7 @@ Aplicación web privada (por invitación) para memorizar claves de medicamentos 
 
 ## 1. Inicio rápido
 
-Requisitos: **Node.js 24 recomendado** (mínimo 22.5, por `node:sqlite`). Funciona en Windows, macOS y Linux.
+Requisitos: **Node.js 24 recomendado**. La app usa **PostgreSQL**: Neon en producción y **PGlite** (PostgreSQL embebido) para desarrollo local sin instalar nada. Funciona en Windows, macOS y Linux.
 
 ```bash
 npm install
@@ -23,10 +23,26 @@ Abre **http://127.0.0.1:5173**. La API corre en `http://127.0.0.1:8787`.
 `npm run setup`:
 
 - crea `.env` con una contraseña aleatoria de administrador si no existe;
-- crea `data/mediquiz.db`;
+- inicializa PostgreSQL/PGlite y crea las tablas;
 - carga las **63 claves** del documento proporcionado, enriquecidas contra el compendio;
 - crea el administrador y una invitación inicial;
 - imprime las credenciales y el código de invitación en la terminal.
+
+### Base de datos
+
+- **Desarrollo local:** sin `DATABASE_URL`, se usa PGlite en `data/pglite` (por defecto). Es PostgreSQL real compilado a WebAssembly, con archivos persistentes.
+- **Producción / Neon:** define `DATABASE_URL` con la cadena de conexión de Neon. La app usa `pg` y SSL.
+- **Migrar la base SQLite anterior:**
+
+```bash
+# Con PGlite local
+npm run migrate:sqlite
+
+# O contra Neon
+DATABASE_URL="postgresql://..." npm run migrate:sqlite
+```
+
+El migrador no borra datos del destino. Está pensado para ejecutarse una vez sobre una base PostgreSQL vacía; usa `ON CONFLICT DO NOTHING` y conserva usuarios, invitaciones, catálogo, progreso, intentos, sesiones e historial.
 
 Producción local:
 
@@ -181,28 +197,30 @@ Formatos aceptados: columnas `clave`, `nombre`, `concentracion`, `presentacion`,
 
 ```bash
 npm run dev        # Vite + API con recarga
-npm run setup      # crea .env, BD, catálogo, admin e invitación
+npm run setup      # crea .env, esquema PostgreSQL, catálogo, admin e invitación
+npm run migrate:sqlite  # migra la base SQLite anterior a PostgreSQL/PGlite
 npm run build      # typecheck + servidor + SPA
 npm start          # servidor de producción
 npm test           # pruebas unitarias
-npm run test:api   # integración contra una BD aislada
+npm run test:api   # integración aislada con PGlite
+npm run test:api:external  # integración contra un servidor ya iniciado
 ```
 
-Resultado actual: **9 pruebas unitarias** y **112 verificaciones de API** correctas.
+Resultado actual: **12 pruebas unitarias** y **113 verificaciones de API** correctas.
 
 ---
 
 ## 7. Estructura
 
 ```text
-server/            API Express, SQLite, SRS, quiz, juegos, importación
+server/            API Express, PostgreSQL/PGlite, SRS, quiz, juegos, importación
 src/               SPA React + TypeScript
   pages/           catálogo, quiz, flashcards, estadísticas, admin, juegos
   pages/games/     memorama, parejas, detecta, misterioso, supervivencia
   components/      UI compartida
-data/              catálogo fuente, catálogo verificado y BD local
+data/              catálogo fuente, catálogo verificado y PGlite local
 public/            PWA, iconos, manifest, service worker
-scripts/           utilidades de datos, pruebas y capturas
+scripts/           utilidades de datos, migración PostgreSQL, pruebas y capturas
 docs/              arquitectura, datos y capturas
 ```
 
@@ -225,17 +243,20 @@ Documentación: [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) · [docs/DATOS.md](
 
 ## 9. Despliegue
 
-La app está lista para ejecutarse con Node + SQLite en un servidor con disco persistente. **Todavía no está publicada en GitHub ni en un host cloud**: esta sesión no tiene credenciales de GitHub ni de un proveedor de hosting.
+La app está lista para **Render Free + Neon PostgreSQL**. Neon conserva los datos; Render ejecuta el contenedor sin disco persistente.
 
-Opciones recomendadas:
+1. Crea un proyecto gratuito en **https://neon.tech**.
+2. Copia la cadena de conexión **pooled** de Neon (incluye `sslmode=require`).
+3. En Render: **New → Blueprint** y selecciona `Melchorizo-42/mediquiz`.
+4. Configura las variables:
+   - `DATABASE_URL`: conexión de Neon.
+   - `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME`.
+   - `APP_URL`: URL HTTPS de Render.
+5. Deploy. El arranque crea el esquema y siembra el catálogo **solo si la base está vacía**.
 
-1. **GitHub + Render/Railway/Fly.io con volumen persistente.** Es la más directa para conservar SQLite y las invitaciones sin depender de tu PC.
-2. **GitHub + Vercel/Neon o Supabase.** Requiere migrar la base a Postgres y adaptar las consultas.
-3. **Cloudflare Workers + D1.** Requiere adaptar la capa de datos a D1.
+No se necesita tarjeta para Render Free; el servicio se duerme por inactividad y se despierta con la primera visita. Neon conserva usuarios, invitaciones y progreso.
 
-Para publicar hace falta autorizar una cuenta de GitHub y elegir el host. Mientras tanto, la app funciona en local y en la red Wi-Fi.
-
-Guía paso a paso: [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md). Incluye Dockerfile, `docker-compose.yml`, `render.yaml` y la lista exacta de variables.
+Guía completa: [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md). Incluye Dockerfile, `docker-compose.yml`, `render.yaml`, variables y migración desde SQLite.
 
 ---
 

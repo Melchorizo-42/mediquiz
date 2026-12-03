@@ -2,7 +2,7 @@ services:
   - type: web
     name: mediquiz
     runtime: docker
-    plan: starter
+    plan: free
     healthCheckPath: /api/health
     autoDeploy: true
     envVars:
@@ -10,8 +10,10 @@ services:
         value: "0.0.0.0"
       - key: PORT
         value: "8080"
-      - key: DB_PATH
-        value: "/app/data/mediquiz.db"
+      - key: NODE_ENV
+        value: "production"
+      - key: DATABASE_URL
+        sync: false
       - key: COOKIE_SECURE
         value: "true"
       - key: TRUST_PROXY
@@ -24,7 +26,3 @@ services:
         value: "Administrador"
       - key: APP_URL
         sync: false
-    disk:
-      name: mediquiz-data
-      mountPath: /app/data
-      sizeGB: 1
