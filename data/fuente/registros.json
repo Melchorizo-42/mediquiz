@@ -1,0 +1,380 @@
+[
+  {
+    "fila": 1,
+    "clave": "4241",
+    "nombre": "DEXAMETASONA",
+    "presentacionOriginal": "AMPOLLETA 2 ML"
+  },
+  {
+    "fila": 2,
+    "clave": "3432",
+    "nombre": "DEXAMETASONA",
+    "presentacionOriginal": "0.5 MG 30 TABLETAS"
+  },
+  {
+    "fila": 3,
+    "clave": "2176",
+    "nombre": "DEXAMETASONA",
+    "presentacionOriginal": "GOTERO 5 ML"
+  },
+  {
+    "fila": 4,
+    "clave": "3622",
+    "nombre": "ELECTROLITOS ORALES",
+    "presentacionOriginal": "SOBRE DE 20.5 G"
+  },
+  {
+    "fila": 5,
+    "clave": "3623",
+    "nombre": "ELECTROLITOS ORALES",
+    "presentacionOriginal": "SOBRE DE 27.9 G"
+  },
+  {
+    "fila": 6,
+    "clave": "4184",
+    "nombre": "LOPERAMIDA",
+    "presentacionOriginal": "2 MG 12 TABLETAS"
+  },
+  {
+    "fila": 7,
+    "clave": "2501",
+    "nombre": "ENALAPRIL",
+    "presentacionOriginal": "10 MG 30 CAPSULAS"
+  },
+  {
+    "fila": 8,
+    "clave": "1711",
+    "nombre": "ACIDO FOLICO",
+    "presentacionOriginal": "0.4 MG 90 TABLETAS"
+  },
+  {
+    "fila": 9,
+    "clave": "1706",
+    "nombre": "ACIDO FOLICO",
+    "presentacionOriginal": "5 MG 20 TABLETAS"
+  },
+  {
+    "fila": 10,
+    "clave": "0472",
+    "nombre": "PREDNISONA",
+    "presentacionOriginal": "5 MG 20 TABLETAS"
+  },
+  {
+    "fila": 11,
+    "clave": "0473",
+    "nombre": "PREDNISONA",
+    "presentacionOriginal": "50 MG 20 TABLETAS"
+  },
+  {
+    "fila": 12,
+    "clave": "2622",
+    "nombre": "VALPROATO DE MAGNESIO",
+    "presentacionOriginal": "200 MG 40 TABLETAS"
+  },
+  {
+    "fila": 13,
+    "clave": "2623",
+    "nombre": "VALPROATO DE MAGNESIO",
+    "presentacionOriginal": "SOLUCION 40 ML"
+  },
+  {
+    "fila": 14,
+    "clave": "7033",
+    "nombre": "ACIDO TRANEXAMICO",
+    "presentacionOriginal": "AMPOLLETA 5 ML"
+  },
+  {
+    "fila": 15,
+    "clave": "5720",
+    "nombre": "PARACETAMOL",
+    "presentacionOriginal": "500 MG AMPULA 500 ML"
+  },
+  {
+    "fila": 16,
+    "clave": "5721",
+    "nombre": "PARACETAMOL",
+    "presentacionOriginal": "1 G AMPULA 100 ML"
+  },
+  {
+    "fila": 17,
+    "clave": "0104",
+    "nombre": "PARACETAMOL",
+    "presentacionOriginal": "500 MG 10 TABLETAS"
+  },
+  {
+    "fila": 18,
+    "clave": "0106",
+    "nombre": "PARACETAMOL",
+    "presentacionOriginal": "GOTERO 15 ML"
+  },
+  {
+    "fila": 19,
+    "clave": "0101",
+    "nombre": "ACIDO ACETILSALICILICO",
+    "presentacionOriginal": "500 MG 20 TABLETAS"
+  },
+  {
+    "fila": 20,
+    "clave": "0103",
+    "nombre": "ACIDO ACETILSALICILICO EFERVECENTE",
+    "presentacionOriginal": "500 MG 20 TABLETAS"
+  },
+  {
+    "fila": 21,
+    "clave": "1098",
+    "nombre": "VITAMINAS A, C Y D",
+    "presentacionOriginal": "GOTERO 15 ML"
+  },
+  {
+    "fila": 22,
+    "clave": "1006",
+    "nombre": "CALCIO",
+    "presentacionOriginal": "500 MG 12 COMPRIMIDOS"
+  },
+  {
+    "fila": 23,
+    "clave": "0022",
+    "nombre": "CASEINATO DE CALCIO",
+    "presentacionOriginal": "POLVO 100 G"
+  },
+  {
+    "fila": 24,
+    "clave": "1206",
+    "nombre": "HIOSCINA",
+    "presentacionOriginal": "10 MG 20 TABLETAS"
+  },
+  {
+    "fila": 25,
+    "clave": "1007",
+    "nombre": "HIOSCINA",
+    "presentacionOriginal": "AMPOLLETA 1 ML"
+  },
+  {
+    "fila": 26,
+    "clave": "1241",
+    "nombre": "METOCLOPRAMIDA",
+    "presentacionOriginal": "AMPOLLETA 2 ML"
+  },
+  {
+    "fila": 27,
+    "clave": "1242",
+    "nombre": "METOCLOPRAMIDA",
+    "presentacionOriginal": "10 MG 20 TABLETAS"
+  },
+  {
+    "fila": 28,
+    "clave": "1243",
+    "nombre": "METOCLOPRAMIDA",
+    "presentacionOriginal": "GOTERO"
+  },
+  {
+    "fila": 29,
+    "clave": "5941",
+    "nombre": "IBUPROFENO",
+    "presentacionOriginal": "400 MG 10 TABLETAS"
+  },
+  {
+    "fila": 30,
+    "clave": "5943",
+    "nombre": "IBUPROFENO",
+    "presentacionOriginal": "SOLUCION 120 ML"
+  },
+  {
+    "fila": 31,
+    "clave": "5944",
+    "nombre": "IBUPROFENO",
+    "presentacionOriginal": "GOTERO"
+  },
+  {
+    "fila": 32,
+    "clave": "3407",
+    "nombre": "NAPROXENO",
+    "presentacionOriginal": "250 MG 30 TABLETAS"
+  },
+  {
+    "fila": 33,
+    "clave": "2626",
+    "nombre": "OXCARBAZEPINA",
+    "presentacionOriginal": "300 MG 20 TABLETAS"
+  },
+  {
+    "fila": 34,
+    "clave": "2628",
+    "nombre": "OXCARBAZEPINA",
+    "presentacionOriginal": "SOLUCION 100 ML"
+  },
+  {
+    "fila": 35,
+    "clave": "1937",
+    "nombre": "CEFTRIAXONA",
+    "presentacionOriginal": "INYECTABLE 1 G"
+  },
+  {
+    "fila": 36,
+    "clave": "0429",
+    "nombre": "SALBUTAMOL 200 DOSIS",
+    "presentacionOriginal": "AEROSOL 100 MCG"
+  },
+  {
+    "fila": 37,
+    "clave": "0439",
+    "nombre": "SALBUTAMOL",
+    "presentacionOriginal": "SOLUCION 10 ML"
+  },
+  {
+    "fila": 38,
+    "clave": "0233",
+    "nombre": "SEVOFLURANO",
+    "presentacionOriginal": "SOLUCION 250 ML"
+  },
+  {
+    "fila": 39,
+    "clave": "0234",
+    "nombre": "DESFLURANO",
+    "presentacionOriginal": "SOLUCION 240 ML"
+  },
+  {
+    "fila": 40,
+    "clave": "4308.01",
+    "nombre": "SILDENAFIL",
+    "presentacionOriginal": "50 MG 4 TABLETAS"
+  },
+  {
+    "fila": 41,
+    "clave": "1759",
+    "nombre": "METROTEXATO",
+    "presentacionOriginal": "2.5 MG 50 TABLETAS"
+  },
+  {
+    "fila": 42,
+    "clave": "1760",
+    "nombre": "METROTEXATO",
+    "presentacionOriginal": "50 MG FRASCO AMPULA"
+  },
+  {
+    "fila": 43,
+    "clave": "6129",
+    "nombre": "RACECADOTRILO",
+    "presentacionOriginal": "10 MG 18 SOBRES"
+  },
+  {
+    "fila": 44,
+    "clave": "6130",
+    "nombre": "RACECADOTRILO",
+    "presentacionOriginal": "30 MG 18 SOBRES"
+  },
+  {
+    "fila": 45,
+    "clave": "1224",
+    "nombre": "ALUMINIO Y MAGNESIO",
+    "presentacionOriginal": "SOLUCION 240 ML"
+  },
+  {
+    "fila": 46,
+    "clave": "5165",
+    "nombre": "METFORMINA",
+    "presentacionOriginal": "850 MG 30 TABLETAS"
+  },
+  {
+    "fila": 47,
+    "clave": "2188",
+    "nombre": "BROMURO DE IPATROPIO Y SALBUTAMOL",
+    "presentacionOriginal": "AMPULA 2.5 ML"
+  },
+  {
+    "fila": 48,
+    "clave": "3422",
+    "nombre": "KETOROLACO",
+    "presentacionOriginal": "30 MG AMPULA 1 ML"
+  },
+  {
+    "fila": 49,
+    "clave": "5501",
+    "nombre": "DICLOFENACO",
+    "presentacionOriginal": "75 MG AMPOLLETA 3 ML"
+  },
+  {
+    "fila": 50,
+    "clave": "1973",
+    "nombre": "CLINDAMICINA",
+    "presentacionOriginal": "300 MG AMPOLLETA 2 ML"
+  },
+  {
+    "fila": 51,
+    "clave": "4251",
+    "nombre": "VANCOMICINA",
+    "presentacionOriginal": "500 MG FRASCO AMPULA"
+  },
+  {
+    "fila": 52,
+    "clave": "2144",
+    "nombre": "LORATADINA",
+    "presentacionOriginal": "10 MG 20 TABLETAS"
+  },
+  {
+    "fila": 53,
+    "clave": "2714",
+    "nombre": "COMPLEJO B",
+    "presentacionOriginal": "MG 30 TABLETAS"
+  },
+  {
+    "fila": 54,
+    "clave": "0108",
+    "nombre": "OXIDO DE ZINC",
+    "presentacionOriginal": "TARRO 30 G"
+  },
+  {
+    "fila": 55,
+    "clave": "3616",
+    "nombre": "SOLUCION HARTMANN",
+    "presentacionOriginal": "SOLUCION 1000 ML"
+  },
+  {
+    "fila": 56,
+    "clave": "3615",
+    "nombre": "SOLUCION HARTMANN",
+    "presentacionOriginal": "SOLUCION 500 ML"
+  },
+  {
+    "fila": 57,
+    "clave": "3610",
+    "nombre": "CLORURO DE SODIO",
+    "presentacionOriginal": "SOLUCION 1000 ML"
+  },
+  {
+    "fila": 58,
+    "clave": "3609",
+    "nombre": "CLORURO DE SODIO",
+    "presentacionOriginal": "SOLUCION 500 ML"
+  },
+  {
+    "fila": 59,
+    "clave": "3608",
+    "nombre": "CLORURO DE SODIO",
+    "presentacionOriginal": "SOLUCION 250 ML"
+  },
+  {
+    "fila": 60,
+    "clave": "3627",
+    "nombre": "CLORURO DE SODIO",
+    "presentacionOriginal": "SOLUCION 100 ML"
+  },
+  {
+    "fila": 61,
+    "clave": "3626",
+    "nombre": "CLORURO DE SODIO",
+    "presentacionOriginal": "SOLUCION 50 ML"
+  },
+  {
+    "fila": 62,
+    "clave": "3613",
+    "nombre": "CLORURO DE SODIO Y GLUCOSA",
+    "presentacionOriginal": "SOLUCION 1000 ML"
+  },
+  {
+    "fila": 63,
+    "clave": "3612",
+    "nombre": "CLORURO DE SODIO Y GLUCOSA",
+    "presentacionOriginal": "SOLUCION 500 ML"
+  }
+]

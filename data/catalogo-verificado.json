@@ -1,0 +1,1076 @@
+[
+  {
+    "fila": 1,
+    "clave": "4241",
+    "nombre": "DEXAMETASONA",
+    "presentacionOriginal": "AMPOLLETA 2 ML",
+    "concentracion": "8 mg",
+    "presentacion": "Ampolleta",
+    "cantidad": "2 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 2,
+    "clave": "3432",
+    "nombre": "DEXAMETASONA",
+    "presentacionOriginal": "0.5 MG 30 TABLETAS",
+    "concentracion": "0.5 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "30 tabletas",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 3,
+    "clave": "2176",
+    "nombre": "DEXAMETASONA",
+    "presentacionOriginal": "GOTERO 5 ML",
+    "concentracion": "0.1%",
+    "presentacion": "Gotero",
+    "cantidad": "5 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 4,
+    "clave": "3622",
+    "nombre": "ELECTROLITOS ORALES",
+    "presentacionOriginal": "SOBRE DE 20.5 G",
+    "concentracion": "Glucosa 13.5 g + cloruro de potasio 1.5 g + cloruro de sodio 2.6 g + citrato trisódico 2.9 g por sobre",
+    "presentacion": "Sobre",
+    "cantidad": "20.5 g",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 5,
+    "clave": "3623",
+    "nombre": "ELECTROLITOS ORALES",
+    "presentacionOriginal": "SOBRE DE 27.9 G",
+    "concentracion": "Glucosa 20 g + cloruro de potasio 1.5 g + cloruro de sodio 3.5 g + citrato trisódico 2.9 g por sobre",
+    "presentacion": "Sobre",
+    "cantidad": "27.9 g",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 6,
+    "clave": "4184",
+    "nombre": "LOPERAMIDA",
+    "presentacionOriginal": "2 MG 12 TABLETAS",
+    "concentracion": "2 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "12 tabletas",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 7,
+    "clave": "2501",
+    "nombre": "ENALAPRIL",
+    "presentacionOriginal": "10 MG 30 CAPSULAS",
+    "concentracion": "10 mg",
+    "presentacion": "Cápsulas",
+    "cantidad": "30 cápsulas",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 8,
+    "clave": "1711",
+    "nombre": "ACIDO FOLICO",
+    "presentacionOriginal": "0.4 MG 90 TABLETAS",
+    "concentracion": "0.4 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "90 tabletas",
+    "issues": [],
+    "fuente": "CLAVES DE COMERCIALIZADORA ASERCA (documento proporcionado)",
+    "verificado": false,
+    "fuenteUrl": "",
+    "notaDatos": "No figura en el Compendio V23092026; datos completos según el documento, clave pendiente de validación oficial."
+  },
+  {
+    "fila": 9,
+    "clave": "1706",
+    "nombre": "ACIDO FOLICO",
+    "presentacionOriginal": "5 MG 20 TABLETAS",
+    "concentracion": "5 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "20 tabletas",
+    "issues": [],
+    "fuente": "CLAVES DE COMERCIALIZADORA ASERCA (documento proporcionado)",
+    "verificado": false,
+    "fuenteUrl": "",
+    "notaDatos": "No figura en el Compendio V23092026; datos completos según el documento, clave pendiente de validación oficial."
+  },
+  {
+    "fila": 10,
+    "clave": "0472",
+    "nombre": "PREDNISONA",
+    "presentacionOriginal": "5 MG 20 TABLETAS",
+    "concentracion": "5 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "20 tabletas",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 11,
+    "clave": "0473",
+    "nombre": "PREDNISONA",
+    "presentacionOriginal": "50 MG 20 TABLETAS",
+    "concentracion": "50 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "20 tabletas",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 12,
+    "clave": "2622",
+    "nombre": "VALPROATO DE MAGNESIO",
+    "presentacionOriginal": "200 MG 40 TABLETAS",
+    "concentracion": "200 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "40 tabletas",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 13,
+    "clave": "2623",
+    "nombre": "VALPROATO DE MAGNESIO",
+    "presentacionOriginal": "SOLUCION 40 ML",
+    "concentracion": "186 mg/ml equivalentes de ácido valproico",
+    "presentacion": "Solución",
+    "cantidad": "40 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 14,
+    "clave": "7033",
+    "nombre": "ACIDO TRANEXAMICO",
+    "presentacionOriginal": "AMPOLLETA 5 ML",
+    "concentracion": "500 mg/5 ml",
+    "presentacion": "Ampolleta",
+    "cantidad": "5 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 15,
+    "clave": "5720",
+    "nombre": "PARACETAMOL",
+    "presentacionOriginal": "500 MG AMPULA 500 ML",
+    "concentracion": "500 mg/50 ml",
+    "presentacion": "Frasco",
+    "cantidad": "50 ml",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": "Presentación y cantidad corregidas a frasco de 50 ml según el compendio; el documento indicaba 500 ml."
+  },
+  {
+    "fila": 16,
+    "clave": "5721",
+    "nombre": "PARACETAMOL",
+    "presentacionOriginal": "1 G AMPULA 100 ML",
+    "concentracion": "1 g/100 ml",
+    "presentacion": "Frasco",
+    "cantidad": "100 ml",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": "Presentación ajustada a frasco de 100 ml según el compendio; el documento indicaba ampula."
+  },
+  {
+    "fila": 17,
+    "clave": "0104",
+    "nombre": "PARACETAMOL",
+    "presentacionOriginal": "500 MG 10 TABLETAS",
+    "concentracion": "500 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "10 tabletas",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 18,
+    "clave": "0106",
+    "nombre": "PARACETAMOL",
+    "presentacionOriginal": "GOTERO 15 ML",
+    "concentracion": "100 mg/ml",
+    "presentacion": "Gotero",
+    "cantidad": "15 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 19,
+    "clave": "0101",
+    "nombre": "ACIDO ACETILSALICILICO",
+    "presentacionOriginal": "500 MG 20 TABLETAS",
+    "concentracion": "500 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "20 tabletas",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 20,
+    "clave": "0103",
+    "nombre": "ACIDO ACETILSALICILICO EFERVECENTE",
+    "presentacionOriginal": "500 MG 20 TABLETAS",
+    "concentracion": "300 mg",
+    "presentacion": "Tableta efervescente",
+    "cantidad": "20 tabletas",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": "Concentración corregida de 500 mg a 300 mg según el compendio oficial."
+  },
+  {
+    "fila": 21,
+    "clave": "1098",
+    "nombre": "VITAMINAS A, C Y D",
+    "presentacionOriginal": "GOTERO 15 ML",
+    "concentracion": "",
+    "presentacion": "Gotero",
+    "cantidad": "15 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "CLAVES DE COMERCIALIZADORA ASERCA (documento proporcionado)",
+    "verificado": false,
+    "fuenteUrl": "",
+    "notaDatos": "No se localizó en el Compendio V23092026; concentración pendiente de una fuente oficial."
+  },
+  {
+    "fila": 22,
+    "clave": "1006",
+    "nombre": "CALCIO",
+    "presentacionOriginal": "500 MG 12 COMPRIMIDOS",
+    "concentracion": "500 mg",
+    "presentacion": "Comprimidos",
+    "cantidad": "12 comprimidos",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 23,
+    "clave": "0022",
+    "nombre": "CASEINATO DE CALCIO",
+    "presentacionOriginal": "POLVO 100 G",
+    "concentracion": "",
+    "presentacion": "Polvo",
+    "cantidad": "100 g",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "CLAVES DE COMERCIALIZADORA ASERCA (documento proporcionado)",
+    "verificado": false,
+    "fuenteUrl": "",
+    "notaDatos": "No se localizó en el Compendio V23092026; concentración pendiente de una fuente oficial."
+  },
+  {
+    "fila": 24,
+    "clave": "1206",
+    "nombre": "HIOSCINA",
+    "presentacionOriginal": "10 MG 20 TABLETAS",
+    "concentracion": "10 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "10 tabletas",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": "Cantidad corregida de 20 a 10 tabletas según el compendio oficial."
+  },
+  {
+    "fila": 25,
+    "clave": "1007",
+    "nombre": "HIOSCINA",
+    "presentacionOriginal": "AMPOLLETA 1 ML",
+    "concentracion": "20 mg/1 ml",
+    "presentacion": "Ampolleta",
+    "cantidad": "1 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (coincidencia por nombre)",
+    "verificado": false,
+    "fuenteUrl": "",
+    "notaDatos": "Clave conservada del documento (1007). El compendio oficial ubica hioscina 20 mg/1 ml en la clave 1207; 1007 corresponde a levotiroxina. Requiere revisión humana antes de usarla como clave oficial."
+  },
+  {
+    "fila": 26,
+    "clave": "1241",
+    "nombre": "METOCLOPRAMIDA",
+    "presentacionOriginal": "AMPOLLETA 2 ML",
+    "concentracion": "10 mg/2 ml",
+    "presentacion": "Ampolleta",
+    "cantidad": "2 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 27,
+    "clave": "1242",
+    "nombre": "METOCLOPRAMIDA",
+    "presentacionOriginal": "10 MG 20 TABLETAS",
+    "concentracion": "10 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "20 tabletas",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 28,
+    "clave": "1243",
+    "nombre": "METOCLOPRAMIDA",
+    "presentacionOriginal": "GOTERO",
+    "concentracion": "4 mg/ml",
+    "presentacion": "Gotero",
+    "cantidad": "20 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 29,
+    "clave": "5941",
+    "nombre": "IBUPROFENO",
+    "presentacionOriginal": "400 MG 10 TABLETAS",
+    "concentracion": "400 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "10 tabletas",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 30,
+    "clave": "5943",
+    "nombre": "IBUPROFENO",
+    "presentacionOriginal": "SOLUCION 120 ML",
+    "concentracion": "20 mg/ml",
+    "presentacion": "Suspensión oral",
+    "cantidad": "120 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 31,
+    "clave": "5944",
+    "nombre": "IBUPROFENO",
+    "presentacionOriginal": "GOTERO",
+    "concentracion": "40 mg/ml",
+    "presentacion": "Gotero",
+    "cantidad": "15 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 32,
+    "clave": "3407",
+    "nombre": "NAPROXENO",
+    "presentacionOriginal": "250 MG 30 TABLETAS",
+    "concentracion": "250 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "30 tabletas",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 33,
+    "clave": "2626",
+    "nombre": "OXCARBAZEPINA",
+    "presentacionOriginal": "300 MG 20 TABLETAS",
+    "concentracion": "300 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "20 tabletas",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 34,
+    "clave": "2628",
+    "nombre": "OXCARBAZEPINA",
+    "presentacionOriginal": "SOLUCION 100 ML",
+    "concentracion": "60 mg/ml",
+    "presentacion": "Suspensión oral",
+    "cantidad": "100 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 35,
+    "clave": "1937",
+    "nombre": "CEFTRIAXONA",
+    "presentacionOriginal": "INYECTABLE 1 G",
+    "concentracion": "1 g",
+    "presentacion": "Inyectable",
+    "cantidad": "1 frasco ámpula + 10 ml de diluyente",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 36,
+    "clave": "0429",
+    "nombre": "SALBUTAMOL",
+    "presentacionOriginal": "AEROSOL 100 MCG",
+    "concentracion": "100 mcg/dosis",
+    "presentacion": "Aerosol",
+    "cantidad": "200 dosis",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": "Cantidad completada con el compendio: 200 dosis. Nombre normalizado a SALBUTAMOL."
+  },
+  {
+    "fila": 37,
+    "clave": "0439",
+    "nombre": "SALBUTAMOL",
+    "presentacionOriginal": "SOLUCION 10 ML",
+    "concentracion": "5 mg/ml",
+    "presentacion": "Solución para nebulizador",
+    "cantidad": "10 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 38,
+    "clave": "0233",
+    "nombre": "SEVOFLURANO",
+    "presentacionOriginal": "SOLUCION 250 ML",
+    "concentracion": "No aplica (líquido volátil)",
+    "presentacion": "Solución",
+    "cantidad": "250 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 39,
+    "clave": "0234",
+    "nombre": "DESFLURANO",
+    "presentacionOriginal": "SOLUCION 240 ML",
+    "concentracion": "No aplica (líquido volátil)",
+    "presentacion": "Solución",
+    "cantidad": "240 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 40,
+    "clave": "4308.01",
+    "nombre": "SILDENAFIL",
+    "presentacionOriginal": "50 MG 4 TABLETAS",
+    "concentracion": "50 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "4 tabletas",
+    "issues": [
+      {
+        "code": "CLAVE_NO_ESTANDAR",
+        "label": "La clave no tiene exactamente 4 dígitos; se conserva tal como aparece",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 41,
+    "clave": "1759",
+    "nombre": "METOTREXATO",
+    "presentacionOriginal": "2.5 MG 50 TABLETAS",
+    "concentracion": "2.5 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "50 tabletas",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": "Nombre corregido a METOTREXATO según el compendio oficial."
+  },
+  {
+    "fila": 42,
+    "clave": "1760",
+    "nombre": "METOTREXATO",
+    "presentacionOriginal": "50 MG FRASCO AMPULA",
+    "concentracion": "50 mg",
+    "presentacion": "Frasco ámpula",
+    "cantidad": "1 frasco ámpula",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": "Nombre corregido a METOTREXATO según el compendio oficial."
+  },
+  {
+    "fila": 43,
+    "clave": "6129",
+    "nombre": "RACECADOTRILO",
+    "presentacionOriginal": "10 MG 18 SOBRES",
+    "concentracion": "10 mg",
+    "presentacion": "Sobre",
+    "cantidad": "18 sobres",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 44,
+    "clave": "6130",
+    "nombre": "RACECADOTRILO",
+    "presentacionOriginal": "30 MG 18 SOBRES",
+    "concentracion": "30 mg",
+    "presentacion": "Sobre",
+    "cantidad": "18 sobres",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 45,
+    "clave": "1224",
+    "nombre": "ALUMINIO Y MAGNESIO",
+    "presentacionOriginal": "SOLUCION 240 ML",
+    "concentracion": "Hidróxido de aluminio 3.7 g + hidróxido de magnesio 4 g por 100 ml",
+    "presentacion": "Suspensión oral",
+    "cantidad": "240 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 46,
+    "clave": "5165",
+    "nombre": "METFORMINA",
+    "presentacionOriginal": "850 MG 30 TABLETAS",
+    "concentracion": "850 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "30 tabletas",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 47,
+    "clave": "2188",
+    "nombre": "BROMURO DE IPRATROPIO Y SALBUTAMOL",
+    "presentacionOriginal": "AMPULA 2.5 ML",
+    "concentracion": "Bromuro de ipratropio 0.5 mg + salbutamol 2.5 mg por ampolleta",
+    "presentacion": "Ampolleta",
+    "cantidad": "2.5 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": "Nombre corregido a IPRATROPIO según el compendio oficial."
+  },
+  {
+    "fila": 48,
+    "clave": "3422",
+    "nombre": "KETOROLACO",
+    "presentacionOriginal": "30 MG AMPULA 1 ML",
+    "concentracion": "30 mg",
+    "presentacion": "Ampolleta",
+    "cantidad": "1 ml",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 49,
+    "clave": "5501",
+    "nombre": "DICLOFENACO",
+    "presentacionOriginal": "75 MG AMPOLLETA 3 ML",
+    "concentracion": "75 mg",
+    "presentacion": "Ampolleta",
+    "cantidad": "3 ml",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 50,
+    "clave": "1973",
+    "nombre": "CLINDAMICINA",
+    "presentacionOriginal": "300 MG AMPOLLETA 2 ML",
+    "concentracion": "300 mg",
+    "presentacion": "Ampolleta",
+    "cantidad": "2 ml",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 51,
+    "clave": "4251",
+    "nombre": "VANCOMICINA",
+    "presentacionOriginal": "500 MG FRASCO AMPULA",
+    "concentracion": "500 mg",
+    "presentacion": "Frasco ámpula",
+    "cantidad": "1 frasco ámpula",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 52,
+    "clave": "2144",
+    "nombre": "LORATADINA",
+    "presentacionOriginal": "10 MG 20 TABLETAS",
+    "concentracion": "10 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "20 tabletas",
+    "issues": [],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 53,
+    "clave": "2714",
+    "nombre": "COMPLEJO B",
+    "presentacionOriginal": "MG 30 TABLETAS",
+    "concentracion": "",
+    "presentacion": "Tabletas",
+    "cantidad": "30 tabletas",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "CLAVES DE COMERCIALIZADORA ASERCA (documento proporcionado)",
+    "verificado": false,
+    "fuenteUrl": "",
+    "notaDatos": "No se localizó en el Compendio V23092026; concentración pendiente de una fuente oficial."
+  },
+  {
+    "fila": 54,
+    "clave": "0108",
+    "nombre": "OXIDO DE ZINC",
+    "presentacionOriginal": "TARRO 30 G",
+    "concentracion": "25 g/100 g",
+    "presentacion": "Pasta",
+    "cantidad": "30 g",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (coincidencia por nombre)",
+    "verificado": false,
+    "fuenteUrl": "",
+    "notaDatos": "Clave conservada del documento (0108). El compendio oficial ubica óxido de zinc 25 g/100 g en la clave 0804; 0108 corresponde a metamizol. Requiere revisión humana antes de usarla como clave oficial."
+  },
+  {
+    "fila": 55,
+    "clave": "3616",
+    "nombre": "SOLUCION HARTMANN",
+    "presentacionOriginal": "SOLUCION 1000 ML",
+    "concentracion": "NaCl 0.6 g + KCl 0.03 g + CaCl₂ 0.02 g + lactato de sodio 0.31 g por 100 ml",
+    "presentacion": "Solución inyectable",
+    "cantidad": "1000 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 56,
+    "clave": "3615",
+    "nombre": "SOLUCION HARTMANN",
+    "presentacionOriginal": "SOLUCION 500 ML",
+    "concentracion": "NaCl 0.6 g + KCl 0.03 g + CaCl₂ 0.02 g + lactato de sodio 0.31 g por 100 ml",
+    "presentacion": "Solución inyectable",
+    "cantidad": "500 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 57,
+    "clave": "3610",
+    "nombre": "CLORURO DE SODIO",
+    "presentacionOriginal": "SOLUCION 1000 ML",
+    "concentracion": "0.9%",
+    "presentacion": "Solución inyectable",
+    "cantidad": "1000 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 58,
+    "clave": "3609",
+    "nombre": "CLORURO DE SODIO",
+    "presentacionOriginal": "SOLUCION 500 ML",
+    "concentracion": "0.9%",
+    "presentacion": "Solución inyectable",
+    "cantidad": "500 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 59,
+    "clave": "3608",
+    "nombre": "CLORURO DE SODIO",
+    "presentacionOriginal": "SOLUCION 250 ML",
+    "concentracion": "0.9%",
+    "presentacion": "Solución inyectable",
+    "cantidad": "250 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 60,
+    "clave": "3627",
+    "nombre": "CLORURO DE SODIO",
+    "presentacionOriginal": "SOLUCION 100 ML",
+    "concentracion": "0.9%",
+    "presentacion": "Solución inyectable",
+    "cantidad": "100 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 61,
+    "clave": "3626",
+    "nombre": "CLORURO DE SODIO",
+    "presentacionOriginal": "SOLUCION 50 ML",
+    "concentracion": "0.9%",
+    "presentacion": "Solución inyectable",
+    "cantidad": "50 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 62,
+    "clave": "3613",
+    "nombre": "CLORURO DE SODIO Y GLUCOSA",
+    "presentacionOriginal": "SOLUCION 1000 ML",
+    "concentracion": "NaCl 0.9% + glucosa 5%",
+    "presentacion": "Solución inyectable",
+    "cantidad": "1000 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  },
+  {
+    "fila": 63,
+    "clave": "3612",
+    "nombre": "CLORURO DE SODIO Y GLUCOSA",
+    "presentacionOriginal": "SOLUCION 500 ML",
+    "concentracion": "NaCl 0.9% + glucosa 5%",
+    "presentacion": "Solución inyectable",
+    "cantidad": "500 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ],
+    "fuente": "Compendio de Medicamentos V23092026 (documento proporcionado)",
+    "verificado": true,
+    "fuenteUrl": "",
+    "notaDatos": ""
+  }
+]

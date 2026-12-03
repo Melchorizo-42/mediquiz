@@ -1,0 +1,891 @@
+[
+  {
+    "clave": "4241",
+    "nombre": "DEXAMETASONA",
+    "pres": "AMPOLLETA 2 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.4241.00",
+        "insumo": "DEXAMETASONA",
+        "desc": "SOLUCIÓN INYECTABLE\n\nCada frasco ámpula o ampolleta contiene:\nFosfato sódico de dexametasona equivalente a 8 mg. de fosfato de dexametasona.\n\nEnvase con un frasco ámpula o ampolleta con 2 mL.",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "3432",
+    "nombre": "DEXAMETASONA",
+    "pres": "0.5 MG 30 TABLETAS",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.3432.00",
+        "insumo": "DEXAMETASONA",
+        "desc": "TABLETA\n\nCada tableta contiene\nDexametasona 0.5 mg.\n\nEnvase con 30 tabletas.",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "2176",
+    "nombre": "DEXAMETASONA",
+    "pres": "GOTERO 5 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.2176.00",
+        "insumo": "DEXAMETASONA",
+        "desc": "SOLUCIÓN OFTÁLMICA\n\nCada 100 mL contienen:\nFosfato de dexametasona 0.1 g.\n\nEnvase con frasco gotero con 5 mL.",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "3622",
+    "nombre": "ELECTROLITOS ORALES",
+    "pres": "SOBRE DE 20.5 G",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.3622.00",
+        "insumo": "ELECTROLITOS ORALES",
+        "desc": "POLVO (Fórmula de Osmolaridad Baja)\n\nCada sobre con polvo contiene:\nGlucosa anhidra o glucosa    13.5 g\nCloruro de potasio 1.5 g\nCloruro de sodio 2.6 g\nCitrato trisódico dihidratado     2.9 g\n\nEnvase con 20.5 g.\n",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "3623",
+    "nombre": "ELECTROLITOS ORALES",
+    "pres": "SOBRE DE 27.9 G",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.3623.00",
+        "insumo": "ELECTROLITOS ORALES",
+        "desc": "SOLUCIÓN\n\nCada sobre con polvo contiene:\nGlucosa 20.0 g\nCloruro de potasio 1.5 g\nCloruro de sodio 3.5 g\nCitrato trisódico dihidratado     2.9 g\n\nEnvase con 27.9 g\n",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "4184",
+    "nombre": "LOPERAMIDA",
+    "pres": "2 MG 12 TABLETAS",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.4184.00",
+        "insumo": "LOPERAMIDA",
+        "desc": "COMPRIMIDO, TABLETA O GRAGEA\n\nCada comprimido, tabletas o gragea contiene:\nClorhidrato de loperamida 2 mg.\n\nEnvase con 12 comprimidos, tabletas o grageas.",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "2501",
+    "nombre": "ENALAPRIL",
+    "pres": "10 MG 30 CAPSULAS",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.2501.00",
+        "insumo": "ENALAPRIL",
+        "desc": "CÁPSULA O TABLETA\n\nCada cápsula o tableta contiene:\nMaleato de enalapril  10 mg.\n\nEnvase con 30 cápsulas o tabletas.\n",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "1711",
+    "nombre": "ACIDO FOLICO",
+    "pres": "0.4 MG 90 TABLETAS",
+    "candidates": 0,
+    "top": []
+  },
+  {
+    "clave": "1706",
+    "nombre": "ACIDO FOLICO",
+    "pres": "5 MG 20 TABLETAS",
+    "candidates": 0,
+    "top": []
+  },
+  {
+    "clave": "0472",
+    "nombre": "PREDNISONA",
+    "pres": "5 MG 20 TABLETAS",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.0472.00",
+        "insumo": "PREDNISONA",
+        "desc": "TABLETA\n\nCada tableta contiene:\nPrednisona 5 mg.\n\nEnvase con 20 tabletas.\n",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "0473",
+    "nombre": "PREDNISONA",
+    "pres": "50 MG 20 TABLETAS",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.0473.00",
+        "insumo": "PREDNISONA",
+        "desc": "TABLETA\n\nCada tableta contiene:\nPrednisona 50 mg.\n\nEnvase con 20 tabletas.\n",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "2622",
+    "nombre": "VALPROATO DE MAGNESIO",
+    "pres": "200 MG 40 TABLETAS",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.2622.00",
+        "insumo": "VALPROATO DE MAGNESIO",
+        "desc": "TABLETA CON CUBIERTA O CAPA ENTÉRICA O TABLETA DE LIBERACIÓN RETARDADA\n\nCada tableta contiene:\nValproato de Magnesio 200 mg equivalente a 185.6 mg. de ácido valproico ó Valproato de magnesio 200 mg\n\nEnvase con 40 tabletas",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "2623",
+    "nombre": "VALPROATO DE MAGNESIO",
+    "pres": "SOLUCION 40 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.2623.00",
+        "insumo": "VALPROATO DE MAGNESIO",
+        "desc": "SOLUCIÓN\n\nCada mL contiene:\nValproato de magnesio equivalente a 186 mg de ácido valproico.\n\nEnvase con 40 mL.",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "7033",
+    "nombre": "ACIDO TRANEXAMICO",
+    "pres": "AMPOLLETA 5 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.7033.00",
+        "insumo": "ÁCIDO TRANEXÁMICO",
+        "desc": "SOLUCIÓN INYECTABLE\n\nCada ampolleta contiene:\nÁcido tranexámico 500 mg Vehículo c.b.p. 5mL\n\nEnvase con cinco ampolletas de 5 mL cada una",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "5720",
+    "nombre": "PARACETAMOL",
+    "pres": "500 MG AMPULA 500 ML",
+    "candidates": 3,
+    "top": [
+      {
+        "clave": "010.000.5720.00",
+        "insumo": "PARACETAMOL",
+        "desc": "SOLUCIÓN INYECTABLE\n\nCada frasco contiene:\nParacetamol  500 mg.\n\nEnvase con un frasco con 50 mL.",
+        "score": 1.75
+      },
+      {
+        "clave": "010.000.5720.01",
+        "insumo": "PARACETAMOL",
+        "desc": "SOLUCIÓN INYECTABLE\n\nCada frasco contiene:\nParacetamol  500 mg.\n\nEnvase con cuatro frascos con 50 mL.",
+        "score": 1.75
+      },
+      {
+        "clave": "010.000.5720.02",
+        "insumo": "PARACETAMOL",
+        "desc": "SOLUCIÓN INYECTABLE\n\nCada frasco contiene:\nParacetamol  500 mg.\n\nEnvase con diez frascos con 50 mL.",
+        "score": 1.75
+      }
+    ]
+  },
+  {
+    "clave": "5721",
+    "nombre": "PARACETAMOL",
+    "pres": "1 G AMPULA 100 ML",
+    "candidates": 3,
+    "top": [
+      {
+        "clave": "010.000.5721.00",
+        "insumo": "PARACETAMOL",
+        "desc": "SOLUCIÓN INYECTABLE\n\nCada frasco contiene:\nParacetamol  1 g.\n\nEnvase con un frasco con 100 mL.",
+        "score": 1.8
+      },
+      {
+        "clave": "010.000.5721.01",
+        "insumo": "PARACETAMOL",
+        "desc": "SOLUCIÓN INYECTABLE\n\nCada frasco contiene:\nParacetamol  1 g.\n\nEnvase con cuatro frascos con 100 mL.",
+        "score": 1.8
+      },
+      {
+        "clave": "010.000.5721.02",
+        "insumo": "PARACETAMOL",
+        "desc": "SOLUCIÓN INYECTABLE\n\nCada frasco contiene:\nParacetamol  1 g.\n\nEnvase con diez frascos con 100 mL.",
+        "score": 1.8
+      }
+    ]
+  },
+  {
+    "clave": "0104",
+    "nombre": "PARACETAMOL",
+    "pres": "500 MG 10 TABLETAS",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.0104.00",
+        "insumo": "PARACETAMOL",
+        "desc": "TABLETA\n\nCada tableta contiene:\nParacetamol 500 mg.\n\nEnvase con 10 tabletas.",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "0106",
+    "nombre": "PARACETAMOL",
+    "pres": "GOTERO 15 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.0106.00",
+        "insumo": "PARACETAMOL",
+        "desc": "SOLUCIÓN ORAL\n\nCada mL contiene:\nParacetamol 100 mg.\n\nEnvase con 15 mL, gotero calibrado a 0.5 y 1 mL, integrado o adjunto al envase que sirve de tapa.",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "0101",
+    "nombre": "ACIDO ACETILSALICILICO",
+    "pres": "500 MG 20 TABLETAS",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.0101.00",
+        "insumo": "ÁCIDO ACETILSALICÍLICO",
+        "desc": "TABLETA\n\nCada tableta contiene:\nÁcido acetilsalicílico 500 mg:\n\nEnvase con 20 tabletas.",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "0103",
+    "nombre": "ACIDO ACETILSALICILICO EFERVECENTE",
+    "pres": "500 MG 20 TABLETAS",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.0103.00",
+        "insumo": "ÁCIDO ACETILSALICÍLICO",
+        "desc": "TABLETA SOLUBLE O EFERVESCENTE\n\nCada tableta soluble o efervescente contiene:\nÁcido acetilsalicílico 300 mg.\n\nEnvase con 20 tabletas solubles o efervescentes.",
+        "score": 1.45
+      }
+    ]
+  },
+  {
+    "clave": "1098",
+    "nombre": "VITAMINAS A, C Y D",
+    "pres": "GOTERO 15 ML",
+    "candidates": 0,
+    "top": []
+  },
+  {
+    "clave": "1006",
+    "nombre": "CALCIO",
+    "pres": "500 MG 12 COMPRIMIDOS",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.1006.00",
+        "insumo": "CALCIO",
+        "desc": "COMPRIMIDO EFERVESCENTE\n\nCada comprimido contiene:\nLactato gluconato de calcio 2.94 g.\nCarbonato de calcio 300 mg.\nequivalente a 500 mg de calcio ionizable.\n\nEnvase con 12 comprimidos.\n",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "0022",
+    "nombre": "CASEINATO DE CALCIO",
+    "pres": "POLVO 100 G",
+    "candidates": 0,
+    "top": []
+  },
+  {
+    "clave": "1206",
+    "nombre": "HIOSCINA",
+    "pres": "10 MG 20 TABLETAS",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.1206.00",
+        "insumo": "BUTILHIOSCINA O HIOSCINA",
+        "desc": "GRAGEA O TABLETA\n\nCada gragea o tableta contiene:\nBromuro de butilhioscina o\nbutilbromuro de hioscina 10 mg.\n\nEnvase con 10 grageas o tabletas.",
+        "score": 1.45
+      }
+    ]
+  },
+  {
+    "clave": "1007",
+    "nombre": "HIOSCINA",
+    "pres": "AMPOLLETA 1 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.1007.00",
+        "insumo": "LEVOTIROXINA",
+        "desc": "TABLETA\n\nCada tableta contiene:\nLevotiroxina sódica equivalente a   100 µg de levotiroxina sódica anhidra.\n\nEnvase con 100 tabletas",
+        "score": 0.0
+      }
+    ]
+  },
+  {
+    "clave": "1241",
+    "nombre": "METOCLOPRAMIDA",
+    "pres": "AMPOLLETA 2 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.1241.00",
+        "insumo": "METOCLOPRAMIDA",
+        "desc": "SOLUCIÓN INYECTABLE\n\nCada ampolleta contiene:\nClorhidrato de metoclopramida 10 mg.\n\nEnvase con 6 ampolletas de 2 mL.",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "1242",
+    "nombre": "METOCLOPRAMIDA",
+    "pres": "10 MG 20 TABLETAS",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.1242.00",
+        "insumo": "METOCLOPRAMIDA",
+        "desc": "TABLETA\n\nCada tableta contiene:\nClorhidrato de metoclopramida 10 mg.\n\nEnvase con 20 tabletas.",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "1243",
+    "nombre": "METOCLOPRAMIDA",
+    "pres": "GOTERO",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.1243.00",
+        "insumo": "METOCLOPRAMIDA",
+        "desc": "SOLUCIÓN\n\nCada mL contiene:\nClorhidrato de metoclopramida 4 mg.\n\nEnvase frasco gotero con 20 mL.",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "5941",
+    "nombre": "IBUPROFENO",
+    "pres": "400 MG 10 TABLETAS",
+    "candidates": 5,
+    "top": [
+      {
+        "clave": "010.000.5941.00",
+        "insumo": "IBUPROFENO",
+        "desc": "TABLETA O CÁPSULA\n\nCada tableta o cápsula contiene:\nIbuprofeno 400 mg:\n\nEnvase con 10 tabletas o cápsulas.",
+        "score": 2.0
+      },
+      {
+        "clave": "010.000.5941.01",
+        "insumo": "IBUPROFENO",
+        "desc": "TABLETA O CÁPSULA\n\nCada tableta o cápsula contiene:\nIbuprofeno 400 mg:\n\nEnvase con 12 tabletas",
+        "score": 1.75
+      },
+      {
+        "clave": "010.000.5941.04",
+        "insumo": "IBUPROFENO",
+        "desc": "TABLETA O CÁPSULA\n\nCada tableta o cápsula contiene:\nIbuprofeno 400 mg:\n\nEnvase con 36 tabletas.",
+        "score": 1.75
+      }
+    ]
+  },
+  {
+    "clave": "5943",
+    "nombre": "IBUPROFENO",
+    "pres": "SOLUCION 120 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.5943.00",
+        "insumo": "IBUPROFENO",
+        "desc": "SUSPENSIÓN ORAL\n\nCada 100 mL contienen:\nIbuprofeno 2 g.\n\nEnvase con 120 mL y medida dosificadora.",
+        "score": 1.667
+      }
+    ]
+  },
+  {
+    "clave": "5944",
+    "nombre": "IBUPROFENO",
+    "pres": "GOTERO",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.5944.00",
+        "insumo": "IBUPROFENO",
+        "desc": "SUSPENSIÓN ORAL\n\nCada mililitro contiene:\nIbuprofeno 40 mg.\n\nEnvase con 15 mL con gotero calibrado, integrado o adjunto al envase que le sirve de tapa.",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "3407",
+    "nombre": "NAPROXENO",
+    "pres": "250 MG 30 TABLETAS",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.3407.00",
+        "insumo": "NAPROXENO",
+        "desc": "TABLETA\n\nCada tableta contiene:\nNaproxeno   250 mg\n\nEnvase con 30 tabletas.\n",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "2626",
+    "nombre": "OXCARBAZEPINA",
+    "pres": "300 MG 20 TABLETAS",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.2626.00",
+        "insumo": "OXCARBAZEPINA",
+        "desc": "GRAGEA O TABLETA\n\nCada gragea o tableta contiene:\nOxcarbazepina  300 mg\n\nEnvase con 20 grageas o tabletas.",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "2628",
+    "nombre": "OXCARBAZEPINA",
+    "pres": "SOLUCION 100 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.2628.00",
+        "insumo": "OXCARBAZEPINA",
+        "desc": "SUSPENSIÓN ORAL\n\nCada 100 mL contienen:\nOxcarbazepina  6 g\n    \nEnvase con 100 Ml",
+        "score": 1.667
+      }
+    ]
+  },
+  {
+    "clave": "1937",
+    "nombre": "CEFTRIAXONA",
+    "pres": "INYECTABLE 1 G",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.1937.00",
+        "insumo": "CEFTRIAXONA (Vigilancia)",
+        "desc": "SOLUCIÓN INYECTABLE\n\nCada frasco ámpula con polvo contiene:\nCeftriaxona sódica equivalente a 1 g\nde ceftriaxona.\n\nEnvase con un frasco ámpula y 10 mL de diluyente.\n",
+        "score": 1.7
+      }
+    ]
+  },
+  {
+    "clave": "0429",
+    "nombre": "SALBUTAMOL 200 DOSIS",
+    "pres": "AEROSOL 100 MCG",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.0429.00",
+        "insumo": "SALBUTAMOL",
+        "desc": "SUSPENSIÓN EN AEROSOL\n\nCada inhalador contiene: \nSalbutamol 20 mg o Sulfato de salbutamol equivalente a 20 mg de salbutamol\n\nEnvase con inhalador con 200 dosis de 100 µg.",
+        "score": 1.367
+      }
+    ]
+  },
+  {
+    "clave": "0439",
+    "nombre": "SALBUTAMOL",
+    "pres": "SOLUCION 10 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.0439.00",
+        "insumo": "SALBUTAMOL",
+        "desc": "SOLUCIÓN PARA NEBULIZADOR\n\nCada 100 mL contienen:\nSulfato de salbutamol 0.5 g.\n\nEnvase con 10 mL.",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "0233",
+    "nombre": "SEVOFLURANO",
+    "pres": "SOLUCION 250 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.0233.00",
+        "insumo": "SEVOFLURANO",
+        "desc": "LÍQUIDO O SOLUCIÓN\n\nCada envase contiene:\nSevoflurano   250 mL.\n\nEnvase con 250 mL de líquido o solución.\n",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "0234",
+    "nombre": "DESFLURANO",
+    "pres": "SOLUCION 240 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.0234.00",
+        "insumo": "DESFLURANO",
+        "desc": "LÍQUIDO\n\nCada envase contiene:\nDesflurano 240 mL.\n\nEnvase con 240 mL.\n",
+        "score": 1.667
+      }
+    ]
+  },
+  {
+    "clave": "4308.01",
+    "nombre": "SILDENAFIL",
+    "pres": "50 MG 4 TABLETAS",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.4308.01",
+        "insumo": "SILDENAFIL",
+        "desc": "TABLETA\n\nCada tableta contiene:\nCitrato de sildenafil equivalente a Sildenafil    50 mg.\n\nEnvase con 4 tableta.",
+        "score": 1.75
+      }
+    ]
+  },
+  {
+    "clave": "1759",
+    "nombre": "METROTEXATO",
+    "pres": "2.5 MG 50 TABLETAS",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.1759.00",
+        "insumo": "METOTREXATO",
+        "desc": "TABLETA\n\nCada tableta contiene:\nMetotrexato sódico equivalente a  2.5 mg. de metotrexato.\n\nEnvase con 50 tabletas.\n",
+        "score": 1.0
+      }
+    ]
+  },
+  {
+    "clave": "1760",
+    "nombre": "METROTEXATO",
+    "pres": "50 MG FRASCO AMPULA",
+    "candidates": 2,
+    "top": [
+      {
+        "clave": "010.000.1760.00",
+        "insumo": "METOTREXATO",
+        "desc": "SOLUCIÓN INYECTABLE\n\nCada frasco ámpula con liofilizado o solución contiene:\nMetotrexato sódico equivalente a  50 mg. de metotrexato.\n\nEnvase con un frasco ámpula.",
+        "score": 1.0
+      },
+      {
+        "clave": "010.000.1760.01",
+        "insumo": "METOTREXATO",
+        "desc": "SOLUCIÓN INYECTABLE\n\nCada frasco ámpula con liofilizado o solución contiene:\nMetotrexato sódico equivalente a  50 mg. de metotrexato.\n\nEnvase con 10 frascos ámpula",
+        "score": 1.0
+      }
+    ]
+  },
+  {
+    "clave": "6129",
+    "nombre": "RACECADOTRILO",
+    "pres": "10 MG 18 SOBRES",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.6129.00",
+        "insumo": "RACECADOTRILO",
+        "desc": "Granulado Oral\n\nCada sobre contiene:\nRacecadotrilo 10 mg\n\nEnvase con 18 sobres",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "6130",
+    "nombre": "RACECADOTRILO",
+    "pres": "30 MG 18 SOBRES",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.6130.00",
+        "insumo": "RACECADOTRILO",
+        "desc": "Granulado Oral\n\nCada sobre contiene:\nRacecadotrilo 30 mg\n\nEnvase con 18 sobres",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "1224",
+    "nombre": "ALUMINIO Y MAGNESIO",
+    "pres": "SOLUCION 240 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.1224.00",
+        "insumo": "ALUMINIO Y MAGNESIO",
+        "desc": "SUSPENSIÓN ORAL\n\nCada 100 mL contienen:\nHidróxido de aluminio   3.7 g.\nHidróxido de magnesio  4.0 g.\no trisilicato de magnesio: 8.9 g.\n\nEnvase con 240 mL y dosificador.",
+        "score": 1.667
+      }
+    ]
+  },
+  {
+    "clave": "5165",
+    "nombre": "METFORMINA",
+    "pres": "850 MG 30 TABLETAS",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.5165.00",
+        "insumo": "METFORMINA",
+        "desc": "TABLETA\n\nCada tableta contiene:\nClorhidrato de Metformina  850 mg.\n\nEnvase con 30 tabletas.\n",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "2188",
+    "nombre": "BROMURO DE IPATROPIO Y SALBUTAMOL",
+    "pres": "AMPULA 2.5 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.2188.00",
+        "insumo": "IPRATROPIO-SALBUTAMOL",
+        "desc": "SOLUCIÓN\n\nCada ampolleta contiene:\nBromuro de ipratropio monohidratado\nequivalente a 0.500 mg. de bromuro de ipratropio.\nSulfato de salbutamol equivalente a 2.500 mg. de salbutamol.\n\nEnvase con 10 ampolletas de 2.5 mL.",
+        "score": 0.75
+      }
+    ]
+  },
+  {
+    "clave": "3422",
+    "nombre": "KETOROLACO",
+    "pres": "30 MG AMPULA 1 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.3422.00",
+        "insumo": "KETOROLACO",
+        "desc": "SOLUCION INYECTABLE\n\nCada frasco ámpula o ampolleta contiene:\nKetorolaco-trometamina 30 mg.\n\nEnvase con 3 frascos ámpula  o 3 ampolletas de 1 mL.",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "5501",
+    "nombre": "DICLOFENACO",
+    "pres": "75 MG AMPOLLETA 3 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.5501.00",
+        "insumo": "DICLOFENACO",
+        "desc": "SOLUCIÓN INYECTABLE\n\nCada ampolleta contiene:\nDiclofenaco sódico   75 mg\n\nEnvase con 2 ampolletas con 3 mL.\n",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "1973",
+    "nombre": "CLINDAMICINA",
+    "pres": "300 MG AMPOLLETA 2 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.1973.00",
+        "insumo": "CLINDAMICINA (Acceso)",
+        "desc": "SOLUCIÓN INYECTABLE\n\nCada ampolleta contiene:\nFosfato de clindamicina equivalente a 300 mg de clindamicina.\n\nEnvase ampolleta con 2 mL.\n",
+        "score": 1.7
+      }
+    ]
+  },
+  {
+    "clave": "4251",
+    "nombre": "VANCOMICINA",
+    "pres": "500 MG FRASCO AMPULA",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.4251.00",
+        "insumo": "VANCOMICINA (Vigilancia)",
+        "desc": "SOLUCIÓN INYECTABLE\n\nCada frasco ámpula con polvo contiene:\nClorhidrato de vancomicina equivalente a 500 mg de vancomicina.\n\nEnvase con un frasco ámpula",
+        "score": 1.7
+      }
+    ]
+  },
+  {
+    "clave": "2144",
+    "nombre": "LORATADINA",
+    "pres": "10 MG 20 TABLETAS",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.2144.00",
+        "insumo": "LORATADINA",
+        "desc": "TABLETA O GRAGEA\n\nCada tableta o gragea contienen:\nLoratadina 10 mg.\n\nEnvase con 20 tabletas o grageas.",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "2714",
+    "nombre": "COMPLEJO B",
+    "pres": "MG 30 TABLETAS",
+    "candidates": 0,
+    "top": []
+  },
+  {
+    "clave": "0108",
+    "nombre": "OXIDO DE ZINC",
+    "pres": "TARRO 30 G",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.0108.00",
+        "insumo": "METAMIZOL SÓDICO",
+        "desc": "COMPRIMIDO\n\nCada comprimido contiene:\nMetamizol sódico 500 mg.\n\nEnvase con 10 comprimidos.",
+        "score": 0.0
+      }
+    ]
+  },
+  {
+    "clave": "3616",
+    "nombre": "SOLUCION HARTMANN",
+    "pres": "SOLUCION 1000 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.3616.00",
+        "insumo": "SOLUCIÓN HARTMANN ",
+        "desc": "SOLUCION INYECTABLE\n\nCada 100 mL contienen:\nCloruro de sodio 0.600 g\nCloruro de potasio 0.030 g\nCloruro de calcio\ndihidratado 0.020 g\nLactato de sodio 0.310 g\n\nEnvase con 1000 mL.\nMiliequivalentes por litro:\nSodio 130\nPotasio 4\nCalcio 2.72-3\nCloruro 109\nLactato 28\n",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "3615",
+    "nombre": "SOLUCION HARTMANN",
+    "pres": "SOLUCION 500 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.3615.00",
+        "insumo": "SOLUCIÓN HARTMANN ",
+        "desc": "SOLUCIÓN INYECTABLE\n\n\nCada 100 mL contienen:\nCloruro de sodio 0.600 g\nCloruro de potasio 0.030 g\nCloruro de calcio\ndihidratado 0.020 g\nLactato de sodio 0.310 g\n\nEnvase con 500 mL.\nMiliequivalentes por litro:\nSodio 130\nPotasio 4\nCalcio 2.72.-3\nCloruro 109\nLactato 28\n",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "3610",
+    "nombre": "CLORURO DE SODIO",
+    "pres": "SOLUCION 1000 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.3610.00",
+        "insumo": "CLORURO DE SODIO",
+        "desc": "SOLUCIÓN INYECTABLE AL 0.9%\n\nCada 100 mL contienen:\nCloruro de sodio 0.9 g / Agua inyectable 100 mL\n\nEnvase con 1 000 mL.\nContiene: Sodio 154 mEq / Cloruro 154 mEq\n",
+        "score": 1.667
+      }
+    ]
+  },
+  {
+    "clave": "3609",
+    "nombre": "CLORURO DE SODIO",
+    "pres": "SOLUCION 500 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.3609.00",
+        "insumo": "CLORURO DE SODIO",
+        "desc": "SOLUCIÓN INYECTABLE AL 0.9%\n\nCada 100 mL contienen:\nCloruro de sodio    0.9 g\nAgua inyectable    100 mL\n\nEnvase con 500 mL.\nContiene:\nSodio        77 mEq\nCloruro     77 mEq\n",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "3608",
+    "nombre": "CLORURO DE SODIO",
+    "pres": "SOLUCION 250 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.3608.00",
+        "insumo": "CLORURO DE SODIO",
+        "desc": "SOLUCIÓN INYECTABLE AL 0.9%\n\nCada 100 mL contienen:\nCloruro de sodio     0.9 g\nAgua inyectable     100 mL\n\nEnvase con 250 mL.\nContiene:\nSodio         38.5 mEq\nCloruro      38.5 mEq\n",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "3627",
+    "nombre": "CLORURO DE SODIO",
+    "pres": "SOLUCION 100 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.3627.00",
+        "insumo": "CLORURO DE SODIO",
+        "desc": "SOLUCIÓN INYECTABLE AL 0.9%\n\nCada 100 mL contienen:\nCloruro de sodio 0.9 g / Agua inyectable 100 mL\n\nEnvase con 100 mL.",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "3626",
+    "nombre": "CLORURO DE SODIO",
+    "pres": "SOLUCION 50 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.3626.00",
+        "insumo": "CLORURO DE SODIO",
+        "desc": "SOLUCIÓN INYECTABLE AL 0.9%\n\nCada 100 mL contienen:\nCloruro de sodio 0.9 g / Agua inyectable 100 mL\n\nEnvase con 50 mL",
+        "score": 2.0
+      }
+    ]
+  },
+  {
+    "clave": "3613",
+    "nombre": "CLORURO DE SODIO Y GLUCOSA",
+    "pres": "SOLUCION 1000 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.3613.00",
+        "insumo": "CLORURO DE SODIO Y GLUCOSA",
+        "desc": "SOLUCIÓN INYECTABLE\n\nCada 100 mL contienen:\nCloruro de sodio  0.9 g / Glucosa anhidra o glucosa 5.0 g    ó Glucosa monohidratada equivalente a 5.0 g de glucosa.\n\nEnvase con 1 000 mL.\nContiene: Sodio 154.0 mEq / Cloruro 154.0 mEq / Glucosa   50.0 g",
+        "score": 1.667
+      }
+    ]
+  },
+  {
+    "clave": "3612",
+    "nombre": "CLORURO DE SODIO Y GLUCOSA",
+    "pres": "SOLUCION 500 ML",
+    "candidates": 1,
+    "top": [
+      {
+        "clave": "010.000.3612.00",
+        "insumo": "CLORURO DE SODIO Y GLUCOSA",
+        "desc": "SOLUCIÓN INYECTABLE\n\nCada 100 mL contienen:\nCloruro de sodio 0.9 g\nGlucosa anhidra o glucosa      5.0 g\nó\nGlucosa monohidratada equivalente a 5.0 g de glucosa.\n\nEnvase con 500 mL.\n\nContiene:\nSodio       77 mEq\nCloruro    77 mEq\nGlucosa   25 g\n",
+        "score": 2.0
+      }
+    ]
+  }
+]

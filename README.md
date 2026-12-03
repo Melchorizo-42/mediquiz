@@ -1,0 +1,249 @@
+# MEDIQUIZ
+
+**Aprende. Practica. Memoriza. Domina.**
+
+Aplicación web privada (por invitación) para memorizar claves de medicamentos de 4 dígitos, su nombre, concentración, presentación y cantidad. Incluye catálogo, importación revisable, flashcards con repetición espaciada, quiz estándar y experto, reto diario, contrarreloj, cinco juegos, estadísticas, insignias y comunidad.
+
+> Material exclusivamente de estudio y consulta. No sustituye guías clínicas, prescripciones ni la valoración de un profesional de la salud.
+
+---
+
+## 1. Inicio rápido
+
+Requisitos: **Node.js 24 recomendado** (mínimo 22.5, por `node:sqlite`). Funciona en Windows, macOS y Linux.
+
+```bash
+npm install
+npm run setup
+npm run dev
+```
+
+Abre **http://127.0.0.1:5173**. La API corre en `http://127.0.0.1:8787`.
+
+`npm run setup`:
+
+- crea `.env` con una contraseña aleatoria de administrador si no existe;
+- crea `data/mediquiz.db`;
+- carga las **63 claves** del documento proporcionado, enriquecidas contra el compendio;
+- crea el administrador y una invitación inicial;
+- imprime las credenciales y el código de invitación en la terminal.
+
+Producción local:
+
+```bash
+npm run build
+npm start
+```
+
+Abre **http://127.0.0.1:8787**. El servidor sirve la SPA compilada y la API desde el mismo origen.
+
+> `.env` contiene la contraseña del administrador. No lo compartas ni lo subas a un repositorio. Puedes cambiarla desde **Mi perfil → Seguridad**.
+
+### Abrir en el celular (misma Wi-Fi)
+
+1. En `.env`, usa `HOST=0.0.0.0` (la entrega ya viene así). Reinicia con `npm start`.
+2. Obtén la IP local:
+   - Windows: `ipconfig` → “Dirección IPv4” del adaptador Wi-Fi.
+   - macOS/Linux: `ipconfig getifaddr en0` o `hostname -I`.
+3. Conéctate a la **misma red Wi-Fi** y abre `http://IP-DE-LA-COMPUTADORA:8787`.
+4. Si Windows bloquea la conexión, permite **Node.js** en el firewall para redes privadas o crea una regla de entrada TCP para el puerto `8787`.
+5. En Android/Chrome puedes usar “Instalar aplicación”; en iPhone/Safari, “Compartir → Añadir a pantalla de inicio”.
+
+La app funciona por HTTP en la red local. La instalación PWA completa y el modo offline requieren HTTPS (o `localhost`). Para usarla fuera de casa hace falta publicarla con HTTPS; ver **Despliegue**.
+
+### Con pnpm
+
+```bash
+pnpm install
+pnpm setup
+pnpm dev
+```
+
+El proyecto incluye `pnpm-workspace.yaml` con `nodeLinker: hoisted` para evitar problemas de enlaces en Windows.
+
+---
+
+## 2. Qué está implementado
+
+| Área | Estado |
+|---|---|
+| Catálogo con búsqueda por clave, nombre y concentración | ✅ Funcional |
+| Ficha con clave, medicamento, concentración y presentación/cantidad | ✅ Funcional |
+| Importación PDF, DOCX, XLSX, XLS, CSV y TXT con vista previa | ✅ Funcional |
+| Detección de claves duplicadas, existentes e incompletas | ✅ Funcional |
+| Edición manual antes de confirmar; nada se importa solo | ✅ Funcional |
+| Auditoría de fuente original + URL de verificación + nota de revisión | ✅ Funcional |
+| Flashcards estándar: clave ↔ producto completo | ✅ Funcional |
+| Flashcards expertas: clave → presentación/cantidad o concentración | ✅ Funcional |
+| Repetición espaciada (SM-2 simplificado) | ✅ Funcional |
+| Quiz estándar: clave ↔ producto con presentación y cantidad | ✅ Funcional |
+| Quiz experto: solo presentación/cantidad o concentración | ✅ Funcional |
+| Reto diario determinista, una vez al día | ✅ Funcional |
+| Contrarreloj de 60 segundos con récord | ✅ Funcional |
+| Memorama de 6 parejas | ✅ Funcional |
+| Relacionar parejas | ✅ Funcional |
+| Detecta el error | ✅ Funcional |
+| Medicamento misterioso | ✅ Funcional |
+| Supervivencia con 3 vidas | ✅ Funcional |
+| Estadísticas, errores, racha, tiempo y evolución | ✅ Funcional |
+| XP, niveles e insignias automáticas | ✅ Funcional |
+| Comunidad: ranking semanal/histórico y desafío | ✅ Funcional |
+| Invitaciones, roles admin/usuario, contraseñas | ✅ Funcional |
+| PWA instalable (manifest, service worker, iconos) | ✅ Funcional |
+| Despliegue en GitHub/cloud | ⏳ Pendiente de credenciales del usuario |
+
+No hay botones decorativos. Todos los juegos listados abren una pantalla funcional y registran intentos, XP y progreso.
+
+---
+
+## 3. Modo estándar y modo experto
+
+La pregunta estándar **nunca** pide solo presentación o concentración sin producto:
+
+- **Producto → clave:** se muestra `NOMBRE · concentración · presentación · cantidad` y se pregunta la clave.
+- **Clave → producto:** se muestra la clave y se pregunta el producto completo, con presentación y cantidad.
+
+El **Modo experto** es un apartado separado (`/experto`). Ahí la pregunta parte de la clave y pide solo:
+
+- presentación y cantidad; o
+- concentración.
+
+Las preguntas de concentración solo usan registros con concentración válida. Los datos pendientes o “No aplica” no se convierten en opciones ambiguas.
+
+---
+
+## 4. Catálogo y datos
+
+El catálogo parte de `data/fuente/CLAVES DE COMERCIALIZADORA ASERCA.docx` (63 filas) y se contrastó con `COMPENDIO_MEDICAMENTOS_V23092026.xlsm`.
+
+- Se conservan las claves exactamente como texto, incluida `4308.01`.
+- **63 registros** en total.
+- **56 registros verificados** contra el compendio.
+- **58 registros** con concentración válida para preguntas.
+- **3 registros** sin concentración localizada (no se inventó): `1098`, `0022`, `2714`.
+- **2 registros** con concentración “No aplica” por ser líquidos volátiles: `0233`, `0234`.
+- **7 registros sin verificar**: los 3 pendientes, los 2 ácidos fólicos que no aparecen en el compendio y los 2 conflictos de clave.
+
+### Correcciones aplicadas
+
+| Clave | Corrección |
+|---|---|
+| `0103` | Concentración 500 mg → 300 mg |
+| `1206` | Cantidad 20 → 10 tabletas |
+| `5720` | Ampolleta 500 ml → frasco 50 ml |
+| `5721` | Ampolleta → frasco de 100 ml |
+| `0429` | Cantidad completada: 200 dosis |
+| `1759`, `1760` | Nombre corregido a METOTREXATO |
+| `2188` | Nombre corregido a IPRATROPIO |
+
+### Conflictos de clave (requieren decisión humana)
+
+| Clave del documento | Producto | Observación |
+|---|---|---|
+| `1007` | HIOSCINA 20 mg/1 ml | El compendio oficial ubica hioscina en `1207`; `1007` corresponde a levotiroxina. Se conservó la clave del documento y se marcó la nota. |
+| `0108` | ÓXIDO DE ZINC 25 g/100 g | El compendio oficial ubica óxido de zinc en `0804`; `0108` corresponde a metamizol. Se conservó la clave del documento y se marcó la nota. |
+
+No se cambió ninguna clave de forma silenciosa. Los detalles completos están en [docs/DATOS.md](docs/DATOS.md).
+
+### Enriquecimiento reproducible
+
+```bash
+python scripts/enrich_catalog.py
+```
+
+Genera `data/catalogo-verificado.json` a partir de `data/catalogo-inicial.json`, aplica las correcciones revisadas y deja las notas de auditoría. `npm run setup` usa ese archivo si existe.
+
+### Flujo de revisión en administración
+
+**Administración → Catálogo** permite editar, registrar fuente/URL, marcar verificado y escribir una **nota de revisión** visible solo para administración. Si se cambia un dato después, la verificación se retira automáticamente.
+
+Fuentes de referencia:
+
+- Secretaría de Salud: https://www.gob.mx/salud
+- Diario Oficial de la Federación: https://www.dof.gob.mx
+- Búsqueda de catálogo oficial: https://www.gob.mx/buscar?q=cuadro%20basico%20medicamentos
+
+---
+
+## 5. Importar un documento
+
+1. Entra como administrador → **Administración → Importar**.
+2. Selecciona PDF, DOCX, XLSX, XLS, CSV o TXT.
+3. Revisa la vista previa: nuevas, existentes, incompletas y errores.
+4. Edita lo necesario y confirma.
+
+Formatos aceptados: columnas `clave`, `nombre`, `concentracion`, `presentacion`, `cantidad`; también detecta tablas con encabezados alternativos. Las claves se normalizan como texto para no perder ceros iniciales.
+
+---
+
+## 6. Comandos
+
+```bash
+npm run dev        # Vite + API con recarga
+npm run setup      # crea .env, BD, catálogo, admin e invitación
+npm run build      # typecheck + servidor + SPA
+npm start          # servidor de producción
+npm test           # pruebas unitarias
+npm run test:api   # integración contra una BD aislada
+```
+
+Resultado actual: **9 pruebas unitarias** y **109 verificaciones de API** correctas.
+
+---
+
+## 7. Estructura
+
+```text
+server/            API Express, SQLite, SRS, quiz, juegos, importación
+src/               SPA React + TypeScript
+  pages/           catálogo, quiz, flashcards, estadísticas, admin, juegos
+  pages/games/     memorama, parejas, detecta, misterioso, supervivencia
+  components/      UI compartida
+data/              catálogo fuente, catálogo verificado y BD local
+public/            PWA, iconos, manifest, service worker
+scripts/           utilidades de datos, pruebas y capturas
+docs/              arquitectura, datos y capturas
+```
+
+Documentación: [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) · [docs/DATOS.md](docs/DATOS.md) · [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md).
+
+---
+
+## 8. Seguridad y privacidad
+
+- Registro solo por invitación.
+- Contraseñas con `scrypt` y sal aleatoria.
+- Sesiones opacas en base de datos; cookie `HttpOnly`.
+- Roles `admin` y `user`; el rol se comprueba en el servidor.
+- Límite de intentos de acceso.
+- Importación transaccional con vista previa.
+- `.env`, bases de datos y archivos temporales excluidos de Git.
+- El servicio no es un expediente clínico ni sustituye la valoración profesional.
+
+---
+
+## 9. Despliegue
+
+La app está lista para ejecutarse con Node + SQLite en un servidor con disco persistente. **Todavía no está publicada en GitHub ni en un host cloud**: esta sesión no tiene credenciales de GitHub ni de un proveedor de hosting.
+
+Opciones recomendadas:
+
+1. **GitHub + Render/Railway/Fly.io con volumen persistente.** Es la más directa para conservar SQLite y las invitaciones sin depender de tu PC.
+2. **GitHub + Vercel/Neon o Supabase.** Requiere migrar la base a Postgres y adaptar las consultas.
+3. **Cloudflare Workers + D1.** Requiere adaptar la capa de datos a D1.
+
+Para publicar hace falta autorizar una cuenta de GitHub y elegir el host. Mientras tanto, la app funciona en local y en la red Wi-Fi.
+
+Guía paso a paso: [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md). Incluye Dockerfile, `docker-compose.yml`, `render.yaml` y la lista exacta de variables.
+
+---
+
+## 10. Capturas
+
+Las capturas de escritorio y móvil están en `docs/capturas/`. Las nuevas pantallas de Modo experto y juegos se pueden regenerar con los scripts de verificación del proyecto.
+
+---
+
+## Licencia y uso
+
+Proyecto privado de estudio. Los datos de medicamentos provienen de los documentos proporcionados y del compendio; no se inventaron concentraciones ni presentaciones. Verifica siempre contra la fuente oficial vigente antes de usar una clave en un contexto real.

@@ -1,0 +1,824 @@
+[
+  {
+    "fila": 1,
+    "clave": "4241",
+    "nombre": "DEXAMETASONA",
+    "presentacionOriginal": "AMPOLLETA 2 ML",
+    "concentracion": "",
+    "presentacion": "Ampolleta",
+    "cantidad": "2 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 2,
+    "clave": "3432",
+    "nombre": "DEXAMETASONA",
+    "presentacionOriginal": "0.5 MG 30 TABLETAS",
+    "concentracion": "0.5 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "30 tabletas",
+    "issues": []
+  },
+  {
+    "fila": 3,
+    "clave": "2176",
+    "nombre": "DEXAMETASONA",
+    "presentacionOriginal": "GOTERO 5 ML",
+    "concentracion": "",
+    "presentacion": "Gotero",
+    "cantidad": "5 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 4,
+    "clave": "3622",
+    "nombre": "ELECTROLITOS ORALES",
+    "presentacionOriginal": "SOBRE DE 20.5 G",
+    "concentracion": "",
+    "presentacion": "Sobre",
+    "cantidad": "20.5 g",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 5,
+    "clave": "3623",
+    "nombre": "ELECTROLITOS ORALES",
+    "presentacionOriginal": "SOBRE DE 27.9 G",
+    "concentracion": "",
+    "presentacion": "Sobre",
+    "cantidad": "27.9 g",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 6,
+    "clave": "4184",
+    "nombre": "LOPERAMIDA",
+    "presentacionOriginal": "2 MG 12 TABLETAS",
+    "concentracion": "2 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "12 tabletas",
+    "issues": []
+  },
+  {
+    "fila": 7,
+    "clave": "2501",
+    "nombre": "ENALAPRIL",
+    "presentacionOriginal": "10 MG 30 CAPSULAS",
+    "concentracion": "10 mg",
+    "presentacion": "Cápsulas",
+    "cantidad": "30 cápsulas",
+    "issues": []
+  },
+  {
+    "fila": 8,
+    "clave": "1711",
+    "nombre": "ACIDO FOLICO",
+    "presentacionOriginal": "0.4 MG 90 TABLETAS",
+    "concentracion": "0.4 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "90 tabletas",
+    "issues": []
+  },
+  {
+    "fila": 9,
+    "clave": "1706",
+    "nombre": "ACIDO FOLICO",
+    "presentacionOriginal": "5 MG 20 TABLETAS",
+    "concentracion": "5 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "20 tabletas",
+    "issues": []
+  },
+  {
+    "fila": 10,
+    "clave": "0472",
+    "nombre": "PREDNISONA",
+    "presentacionOriginal": "5 MG 20 TABLETAS",
+    "concentracion": "5 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "20 tabletas",
+    "issues": []
+  },
+  {
+    "fila": 11,
+    "clave": "0473",
+    "nombre": "PREDNISONA",
+    "presentacionOriginal": "50 MG 20 TABLETAS",
+    "concentracion": "50 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "20 tabletas",
+    "issues": []
+  },
+  {
+    "fila": 12,
+    "clave": "2622",
+    "nombre": "VALPROATO DE MAGNESIO",
+    "presentacionOriginal": "200 MG 40 TABLETAS",
+    "concentracion": "200 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "40 tabletas",
+    "issues": []
+  },
+  {
+    "fila": 13,
+    "clave": "2623",
+    "nombre": "VALPROATO DE MAGNESIO",
+    "presentacionOriginal": "SOLUCION 40 ML",
+    "concentracion": "",
+    "presentacion": "Solución",
+    "cantidad": "40 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 14,
+    "clave": "7033",
+    "nombre": "ACIDO TRANEXAMICO",
+    "presentacionOriginal": "AMPOLLETA 5 ML",
+    "concentracion": "",
+    "presentacion": "Ampolleta",
+    "cantidad": "5 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 15,
+    "clave": "5720",
+    "nombre": "PARACETAMOL",
+    "presentacionOriginal": "500 MG AMPULA 500 ML",
+    "concentracion": "500 mg",
+    "presentacion": "Ampolleta",
+    "cantidad": "500 ml",
+    "issues": []
+  },
+  {
+    "fila": 16,
+    "clave": "5721",
+    "nombre": "PARACETAMOL",
+    "presentacionOriginal": "1 G AMPULA 100 ML",
+    "concentracion": "1 g",
+    "presentacion": "Ampolleta",
+    "cantidad": "100 ml",
+    "issues": []
+  },
+  {
+    "fila": 17,
+    "clave": "0104",
+    "nombre": "PARACETAMOL",
+    "presentacionOriginal": "500 MG 10 TABLETAS",
+    "concentracion": "500 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "10 tabletas",
+    "issues": []
+  },
+  {
+    "fila": 18,
+    "clave": "0106",
+    "nombre": "PARACETAMOL",
+    "presentacionOriginal": "GOTERO 15 ML",
+    "concentracion": "",
+    "presentacion": "Gotero",
+    "cantidad": "15 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 19,
+    "clave": "0101",
+    "nombre": "ACIDO ACETILSALICILICO",
+    "presentacionOriginal": "500 MG 20 TABLETAS",
+    "concentracion": "500 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "20 tabletas",
+    "issues": []
+  },
+  {
+    "fila": 20,
+    "clave": "0103",
+    "nombre": "ACIDO ACETILSALICILICO EFERVECENTE",
+    "presentacionOriginal": "500 MG 20 TABLETAS",
+    "concentracion": "500 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "20 tabletas",
+    "issues": []
+  },
+  {
+    "fila": 21,
+    "clave": "1098",
+    "nombre": "VITAMINAS A, C Y D",
+    "presentacionOriginal": "GOTERO 15 ML",
+    "concentracion": "",
+    "presentacion": "Gotero",
+    "cantidad": "15 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 22,
+    "clave": "1006",
+    "nombre": "CALCIO",
+    "presentacionOriginal": "500 MG 12 COMPRIMIDOS",
+    "concentracion": "500 mg",
+    "presentacion": "Comprimidos",
+    "cantidad": "12 comprimidos",
+    "issues": []
+  },
+  {
+    "fila": 23,
+    "clave": "0022",
+    "nombre": "CASEINATO DE CALCIO",
+    "presentacionOriginal": "POLVO 100 G",
+    "concentracion": "",
+    "presentacion": "Polvo",
+    "cantidad": "100 g",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 24,
+    "clave": "1206",
+    "nombre": "HIOSCINA",
+    "presentacionOriginal": "10 MG 20 TABLETAS",
+    "concentracion": "10 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "20 tabletas",
+    "issues": []
+  },
+  {
+    "fila": 25,
+    "clave": "1007",
+    "nombre": "HIOSCINA",
+    "presentacionOriginal": "AMPOLLETA 1 ML",
+    "concentracion": "",
+    "presentacion": "Ampolleta",
+    "cantidad": "1 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 26,
+    "clave": "1241",
+    "nombre": "METOCLOPRAMIDA",
+    "presentacionOriginal": "AMPOLLETA 2 ML",
+    "concentracion": "",
+    "presentacion": "Ampolleta",
+    "cantidad": "2 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 27,
+    "clave": "1242",
+    "nombre": "METOCLOPRAMIDA",
+    "presentacionOriginal": "10 MG 20 TABLETAS",
+    "concentracion": "10 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "20 tabletas",
+    "issues": []
+  },
+  {
+    "fila": 28,
+    "clave": "1243",
+    "nombre": "METOCLOPRAMIDA",
+    "presentacionOriginal": "GOTERO",
+    "concentracion": "",
+    "presentacion": "Gotero",
+    "cantidad": "",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 29,
+    "clave": "5941",
+    "nombre": "IBUPROFENO",
+    "presentacionOriginal": "400 MG 10 TABLETAS",
+    "concentracion": "400 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "10 tabletas",
+    "issues": []
+  },
+  {
+    "fila": 30,
+    "clave": "5943",
+    "nombre": "IBUPROFENO",
+    "presentacionOriginal": "SOLUCION 120 ML",
+    "concentracion": "",
+    "presentacion": "Solución",
+    "cantidad": "120 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 31,
+    "clave": "5944",
+    "nombre": "IBUPROFENO",
+    "presentacionOriginal": "GOTERO",
+    "concentracion": "",
+    "presentacion": "Gotero",
+    "cantidad": "",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 32,
+    "clave": "3407",
+    "nombre": "NAPROXENO",
+    "presentacionOriginal": "250 MG 30 TABLETAS",
+    "concentracion": "250 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "30 tabletas",
+    "issues": []
+  },
+  {
+    "fila": 33,
+    "clave": "2626",
+    "nombre": "OXCARBAZEPINA",
+    "presentacionOriginal": "300 MG 20 TABLETAS",
+    "concentracion": "300 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "20 tabletas",
+    "issues": []
+  },
+  {
+    "fila": 34,
+    "clave": "2628",
+    "nombre": "OXCARBAZEPINA",
+    "presentacionOriginal": "SOLUCION 100 ML",
+    "concentracion": "",
+    "presentacion": "Solución",
+    "cantidad": "100 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 35,
+    "clave": "1937",
+    "nombre": "CEFTRIAXONA",
+    "presentacionOriginal": "INYECTABLE 1 G",
+    "concentracion": "1 g",
+    "presentacion": "Inyectable",
+    "cantidad": "",
+    "issues": []
+  },
+  {
+    "fila": 36,
+    "clave": "0429",
+    "nombre": "SALBUTAMOL 200 DOSIS",
+    "presentacionOriginal": "AEROSOL 100 MCG",
+    "concentracion": "100 mcg",
+    "presentacion": "Aerosol",
+    "cantidad": "",
+    "issues": []
+  },
+  {
+    "fila": 37,
+    "clave": "0439",
+    "nombre": "SALBUTAMOL",
+    "presentacionOriginal": "SOLUCION 10 ML",
+    "concentracion": "",
+    "presentacion": "Solución",
+    "cantidad": "10 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 38,
+    "clave": "0233",
+    "nombre": "SEVOFLURANO",
+    "presentacionOriginal": "SOLUCION 250 ML",
+    "concentracion": "",
+    "presentacion": "Solución",
+    "cantidad": "250 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 39,
+    "clave": "0234",
+    "nombre": "DESFLURANO",
+    "presentacionOriginal": "SOLUCION 240 ML",
+    "concentracion": "",
+    "presentacion": "Solución",
+    "cantidad": "240 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 40,
+    "clave": "4308.01",
+    "nombre": "SILDENAFIL",
+    "presentacionOriginal": "50 MG 4 TABLETAS",
+    "concentracion": "50 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "4 tabletas",
+    "issues": [
+      {
+        "code": "CLAVE_NO_ESTANDAR",
+        "label": "La clave no tiene exactamente 4 dígitos; se conserva tal como aparece",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 41,
+    "clave": "1759",
+    "nombre": "METROTEXATO",
+    "presentacionOriginal": "2.5 MG 50 TABLETAS",
+    "concentracion": "2.5 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "50 tabletas",
+    "issues": []
+  },
+  {
+    "fila": 42,
+    "clave": "1760",
+    "nombre": "METROTEXATO",
+    "presentacionOriginal": "50 MG FRASCO AMPULA",
+    "concentracion": "50 mg",
+    "presentacion": "Frasco ámpula",
+    "cantidad": "",
+    "issues": []
+  },
+  {
+    "fila": 43,
+    "clave": "6129",
+    "nombre": "RACECADOTRILO",
+    "presentacionOriginal": "10 MG 18 SOBRES",
+    "concentracion": "10 mg",
+    "presentacion": "Sobre",
+    "cantidad": "18 sobres",
+    "issues": []
+  },
+  {
+    "fila": 44,
+    "clave": "6130",
+    "nombre": "RACECADOTRILO",
+    "presentacionOriginal": "30 MG 18 SOBRES",
+    "concentracion": "30 mg",
+    "presentacion": "Sobre",
+    "cantidad": "18 sobres",
+    "issues": []
+  },
+  {
+    "fila": 45,
+    "clave": "1224",
+    "nombre": "ALUMINIO Y MAGNESIO",
+    "presentacionOriginal": "SOLUCION 240 ML",
+    "concentracion": "",
+    "presentacion": "Solución",
+    "cantidad": "240 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 46,
+    "clave": "5165",
+    "nombre": "METFORMINA",
+    "presentacionOriginal": "850 MG 30 TABLETAS",
+    "concentracion": "850 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "30 tabletas",
+    "issues": []
+  },
+  {
+    "fila": 47,
+    "clave": "2188",
+    "nombre": "BROMURO DE IPATROPIO Y SALBUTAMOL",
+    "presentacionOriginal": "AMPULA 2.5 ML",
+    "concentracion": "",
+    "presentacion": "Ampolleta",
+    "cantidad": "2.5 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 48,
+    "clave": "3422",
+    "nombre": "KETOROLACO",
+    "presentacionOriginal": "30 MG AMPULA 1 ML",
+    "concentracion": "30 mg",
+    "presentacion": "Ampolleta",
+    "cantidad": "1 ml",
+    "issues": []
+  },
+  {
+    "fila": 49,
+    "clave": "5501",
+    "nombre": "DICLOFENACO",
+    "presentacionOriginal": "75 MG AMPOLLETA 3 ML",
+    "concentracion": "75 mg",
+    "presentacion": "Ampolleta",
+    "cantidad": "3 ml",
+    "issues": []
+  },
+  {
+    "fila": 50,
+    "clave": "1973",
+    "nombre": "CLINDAMICINA",
+    "presentacionOriginal": "300 MG AMPOLLETA 2 ML",
+    "concentracion": "300 mg",
+    "presentacion": "Ampolleta",
+    "cantidad": "2 ml",
+    "issues": []
+  },
+  {
+    "fila": 51,
+    "clave": "4251",
+    "nombre": "VANCOMICINA",
+    "presentacionOriginal": "500 MG FRASCO AMPULA",
+    "concentracion": "500 mg",
+    "presentacion": "Frasco ámpula",
+    "cantidad": "",
+    "issues": []
+  },
+  {
+    "fila": 52,
+    "clave": "2144",
+    "nombre": "LORATADINA",
+    "presentacionOriginal": "10 MG 20 TABLETAS",
+    "concentracion": "10 mg",
+    "presentacion": "Tabletas",
+    "cantidad": "20 tabletas",
+    "issues": []
+  },
+  {
+    "fila": 53,
+    "clave": "2714",
+    "nombre": "COMPLEJO B",
+    "presentacionOriginal": "MG 30 TABLETAS",
+    "concentracion": "",
+    "presentacion": "Tabletas",
+    "cantidad": "30 tabletas",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 54,
+    "clave": "0108",
+    "nombre": "OXIDO DE ZINC",
+    "presentacionOriginal": "TARRO 30 G",
+    "concentracion": "",
+    "presentacion": "Tarro",
+    "cantidad": "30 g",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 55,
+    "clave": "3616",
+    "nombre": "SOLUCION HARTMANN",
+    "presentacionOriginal": "SOLUCION 1000 ML",
+    "concentracion": "",
+    "presentacion": "Solución",
+    "cantidad": "1000 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 56,
+    "clave": "3615",
+    "nombre": "SOLUCION HARTMANN",
+    "presentacionOriginal": "SOLUCION 500 ML",
+    "concentracion": "",
+    "presentacion": "Solución",
+    "cantidad": "500 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 57,
+    "clave": "3610",
+    "nombre": "CLORURO DE SODIO",
+    "presentacionOriginal": "SOLUCION 1000 ML",
+    "concentracion": "",
+    "presentacion": "Solución",
+    "cantidad": "1000 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 58,
+    "clave": "3609",
+    "nombre": "CLORURO DE SODIO",
+    "presentacionOriginal": "SOLUCION 500 ML",
+    "concentracion": "",
+    "presentacion": "Solución",
+    "cantidad": "500 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 59,
+    "clave": "3608",
+    "nombre": "CLORURO DE SODIO",
+    "presentacionOriginal": "SOLUCION 250 ML",
+    "concentracion": "",
+    "presentacion": "Solución",
+    "cantidad": "250 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 60,
+    "clave": "3627",
+    "nombre": "CLORURO DE SODIO",
+    "presentacionOriginal": "SOLUCION 100 ML",
+    "concentracion": "",
+    "presentacion": "Solución",
+    "cantidad": "100 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 61,
+    "clave": "3626",
+    "nombre": "CLORURO DE SODIO",
+    "presentacionOriginal": "SOLUCION 50 ML",
+    "concentracion": "",
+    "presentacion": "Solución",
+    "cantidad": "50 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 62,
+    "clave": "3613",
+    "nombre": "CLORURO DE SODIO Y GLUCOSA",
+    "presentacionOriginal": "SOLUCION 1000 ML",
+    "concentracion": "",
+    "presentacion": "Solución",
+    "cantidad": "1000 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "fila": 63,
+    "clave": "3612",
+    "nombre": "CLORURO DE SODIO Y GLUCOSA",
+    "presentacionOriginal": "SOLUCION 500 ML",
+    "concentracion": "",
+    "presentacion": "Solución",
+    "cantidad": "500 ml",
+    "issues": [
+      {
+        "code": "SIN_CONCENTRACION",
+        "label": "Concentración no indicada en el documento",
+        "severity": "warning"
+      }
+    ]
+  }
+]

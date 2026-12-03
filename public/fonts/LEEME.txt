@@ -1,0 +1,9 @@
+Tipografía Nunito
+=================
+
+Nunito es una tipografía de código abierto diseñada por Vernon Adams,
+Cyreal y Jacques Le Bailly. Se distribuye bajo la SIL Open Font License 1.1.
+
+Archivo auto-hospedado: nunito-latin.woff2 (subset latino).
+Sitio: https://fonts.google.com/specimen/Nunito
+Licencia: https://openfontlicense.org
